@@ -1,0 +1,157 @@
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { m, useReducedMotion } from 'motion/react';
+import { CheckCircle2, Clock, FilePlus2, HelpCircle, MapPin, Search } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { Input } from '@/components/ui/Input';
+import { HeroPanel } from '@/components/ui/HeroPanel';
+import { FADE_UP_IN_VIEW, MOTION_DURATIONS, MOTION_EASE_OUT } from '@/tokens/motion';
+
+const TRACK_BAR_LABEL = 'public.trackComplaintLabel';
+
+export const LandingPage: React.FC = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [token, setToken] = useState('');
+  const reduce = useReducedMotion();
+
+  const handleTrack = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = token.trim();
+    if (cleaned) {
+      navigate(`/track/${encodeURIComponent(cleaned)}`);
+    }
+  };
+
+  const heroStagger = (idx: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 12 },
+          animate: {
+            opacity: 1,
+            y: 0,
+            transition: {
+              duration: MOTION_DURATIONS.normal,
+              ease: MOTION_EASE_OUT,
+              delay: idx * 0.06,
+            },
+          },
+        };
+
+  const steps = [
+    {
+      tileClass: 'civic-tile-coral',
+      icon: <MapPin className="h-5 w-5" aria-hidden="true" />,
+      title: t('public.step1Title', '1. Pin & submit'),
+      desc: t(
+        'public.step1Desc',
+        'Choose a category, confirm the map pin, and attach up to 3 photos.'
+      ),
+    },
+    {
+      tileClass: 'civic-tile-sky',
+      icon: <Clock className="h-5 w-5" aria-hidden="true" />,
+      title: t('public.step2Title', '2. Automatic SLA routing'),
+      desc: t(
+        'public.step2Desc',
+        'Your report routes to the ward officer with live 75% and 90% escalation timers.'
+      ),
+    },
+    {
+      tileClass: 'civic-tile-mint',
+      icon: <CheckCircle2 className="h-5 w-5" aria-hidden="true" />,
+      title: t('public.step3Title', '3. Verified resolution'),
+      desc: t(
+        'public.step3Desc',
+        'Officers must upload an AFTER photo before resolving; you can confirm closure or reopen.'
+      ),
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-10 py-6">
+      <HeroPanel
+        tagline={t('public.heroTagline', 'Municipal Civic Resolution')}
+        title={t('public.heroTitle', 'Report civic issues and track every SLA deadline.')}
+        subtitle={t(
+          'public.heroSubtitle',
+          'Pin street lighting, road, water, or sanitation issues in your ward with transparent escalation timelines.'
+        )}
+        showCivicTiles
+        actions={
+          <>
+            <Link to="/citizen/report">
+              <Button variant="primary">
+                <FilePlus2 className="h-4 w-4" aria-hidden="true" />
+                {t('citizen.reportIssueCta', 'Report an issue')}
+              </Button>
+            </Link>
+            <Link to="/public/sla-report">
+              <Button variant="secondary">
+                {t('public.viewSlaReport', 'Public SLA report')}
+              </Button>
+            </Link>
+            <Link to="/help" className="civic-text-link px-2 text-sm">
+              <HelpCircle className="h-4 w-4 text-[var(--accent-solid)]" aria-hidden="true" />
+              <span>{t('public.helpLink', 'Help & privacy')}</span>
+            </Link>
+          </>
+        }
+      >
+        <m.div {...heroStagger(3)}>
+          <form
+            onSubmit={handleTrack}
+            className="flex max-w-xl flex-col gap-3 rounded-[22px] border border-border bg-[var(--shell)]/92 p-4 shadow-card backdrop-blur-md sm:flex-row sm:items-end sm:px-5"
+          >
+            <div className="flex-1">
+              <Input
+                id="landing-track-token"
+                label={t(TRACK_BAR_LABEL, 'Track a complaint by token')}
+                value={token}
+                onChange={(e) => setToken(e.target.value)}
+                placeholder="demo-track-1"
+              />
+            </div>
+            <Button type="submit" variant="primary" className="shrink-0">
+              <Search className="h-4 w-4" aria-hidden="true" />
+              {t('public.trackButton', 'Track')}
+            </Button>
+          </form>
+        </m.div>
+      </HeroPanel>
+
+      <section aria-label={t('public.howItWorksTitle', 'How it works')} className="space-y-5">
+        <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+          {t('public.howItWorksTitle', 'How it works')}
+        </h2>
+        <div className="grid gap-5 sm:grid-cols-3">
+          {steps.map((step, idx) => (
+            <m.div
+              key={step.title}
+              initial={reduce ? false : FADE_UP_IN_VIEW.initial}
+              whileInView={reduce ? undefined : FADE_UP_IN_VIEW.whileInView}
+              viewport={FADE_UP_IN_VIEW.viewport}
+              transition={{
+                duration: MOTION_DURATIONS.normal,
+                ease: MOTION_EASE_OUT,
+                delay: reduce ? 0 : idx * 0.06,
+              }}
+              className="civic-card space-y-3 p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-floating"
+            >
+              <div
+                className={`${step.tileClass} flex h-11 w-11 items-center justify-center rounded-[14px]`}
+              >
+                {step.icon}
+              </div>
+              <h3 className="font-display text-base font-bold text-ink">{step.title}</h3>
+              <p className="text-sm leading-relaxed text-ink-muted">{step.desc}</p>
+            </m.div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};
+export default LandingPage;
