@@ -903,10 +903,11 @@ export const AdminUsersPanel: React.FC = () => {
       >
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="civic-drawer-overlay fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" />
-          <DialogPrimitive.Content className="civic-drawer-content fixed inset-y-0 right-0 z-50 flex w-full max-w-xl flex-col rounded-l-[24px] border-l border-border bg-surface shadow-floating focus:outline-none dark:border-white/[0.08]">
-            <div className="flex items-start justify-between gap-3 border-b border-border p-5 dark:border-white/[0.08]">
-              <div>
-                <DialogPrimitive.Title className="text-lg font-bold text-ink">
+          <DialogPrimitive.Content className="civic-drawer-content civic-ai-drawer fixed z-50 flex w-full flex-col overflow-hidden border border-border bg-surface shadow-floating focus:outline-none dark:border-white/[0.08] max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[86dvh] max-sm:rounded-t-[24px] max-sm:border-x-0 max-sm:border-b-0 max-sm:pb-[env(safe-area-inset-bottom)] sm:inset-y-0 sm:right-0 sm:left-auto sm:max-w-xl sm:rounded-l-[24px] sm:border-y-0 sm:border-r-0">
+            <div aria-hidden="true" className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-border-strong/60 sm:hidden" />
+            <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3.5 sm:p-5 dark:border-white/[0.08]">
+              <div className="min-w-0">
+                <DialogPrimitive.Title className="text-base font-bold text-ink sm:text-lg">
                   {t('admin.users.drawerTitle', 'User account details')}
                 </DialogPrimitive.Title>
                 <DialogPrimitive.Description className="mt-1 text-xs text-ink-muted">
@@ -918,22 +919,22 @@ export const AdminUsersPanel: React.FC = () => {
               </div>
               <DialogPrimitive.Close
                 aria-label="Close drawer"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink sm:h-11 sm:w-11"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </DialogPrimitive.Close>
             </div>
 
-            <div className="flex-1 space-y-5 overflow-y-auto p-5 text-sm">
+            <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 text-sm sm:space-y-5 sm:p-5">
               {detailLoading || !userDetail ? (
                 <Skeleton className="h-56 w-full rounded-3xl" />
               ) : (
                 <>
                   {/* Identity & status */}
-                  <section className="space-y-3 rounded-3xl border border-border bg-surface-muted/30 p-4 shadow-card dark:border-white/[0.08]">
+                  <section className="space-y-3 rounded-2xl border border-border bg-surface-muted/30 p-3.5 shadow-card sm:rounded-3xl sm:p-4 dark:border-white/[0.08]">
                     <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-base font-bold text-ink">{userDetail.fullName}</h3>
+                      <div className="min-w-0">
+                        <h3 className="break-words text-base font-bold text-ink">{userDetail.fullName}</h3>
                         <p className="text-xs text-ink-muted">
                           {userDetail.role === 'ADMIN'
                             ? t('nav.superAdmin', 'Super admin')
@@ -961,10 +962,10 @@ export const AdminUsersPanel: React.FC = () => {
                       </span>
                     </div>
 
-                    <dl className="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2">
-                      <div>
+                    <dl className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2 sm:gap-2">
+                      <div className="min-w-0">
                         <dt className="text-ink-muted">{t('admin.users.colContact', 'Masked contact')}</dt>
-                        <dd className="mt-0.5 font-ticket text-ink">
+                        <dd className="mt-0.5 break-all font-ticket text-ink">
                           <div>{userDetail.maskedEmail ?? '-'}</div>
                           <div>{userDetail.maskedMobile ?? '-'}</div>
                         </dd>
@@ -1000,7 +1001,7 @@ export const AdminUsersPanel: React.FC = () => {
                         <div className="font-semibold text-brand">
                           {t('admin.users.revealedHeading', 'Unmasked contact (logged)')}
                         </div>
-                        <div className="mt-1 space-y-0.5 font-ticket text-ink">
+                        <div className="mt-1 space-y-0.5 break-all font-ticket text-ink">
                           <div>{revealedContact.email ?? '-'}</div>
                           <div>{revealedContact.mobile ?? '-'}</div>
                         </div>
@@ -1033,11 +1034,12 @@ export const AdminUsersPanel: React.FC = () => {
 
                   {/* Actions */}
                   {!isProtectedAdmin && !isAnonymized && (
-                    <section className="flex flex-wrap gap-2">
+                    <section className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap">
                       <Button
                         type="button"
                         size="sm"
                         variant="secondary"
+                        className="max-sm:w-full"
                         onClick={() => openActionDialog('reveal')}
                       >
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1049,6 +1051,7 @@ export const AdminUsersPanel: React.FC = () => {
                           type="button"
                           size="sm"
                           variant="danger"
+                          className="max-sm:w-full"
                           onClick={() => openActionDialog('suspend')}
                         >
                           <Ban className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1059,6 +1062,7 @@ export const AdminUsersPanel: React.FC = () => {
                           type="button"
                           size="sm"
                           variant="primary"
+                          className="max-sm:w-full"
                           onClick={() => openActionDialog('reactivate')}
                         >
                           <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1073,6 +1077,7 @@ export const AdminUsersPanel: React.FC = () => {
                             type="button"
                             size="sm"
                             variant="secondary"
+                            className="max-sm:w-full"
                             onClick={() => openActionDialog('restrict')}
                           >
                             <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1083,6 +1088,7 @@ export const AdminUsersPanel: React.FC = () => {
                             type="button"
                             size="sm"
                             variant="secondary"
+                            className="max-sm:w-full"
                             onClick={() => openActionDialog('allow')}
                           >
                             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1095,6 +1101,7 @@ export const AdminUsersPanel: React.FC = () => {
                           type="button"
                           size="sm"
                           variant="secondary"
+                          className="max-sm:w-full"
                           onClick={() => openActionDialog('reset')}
                         >
                           <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1106,7 +1113,7 @@ export const AdminUsersPanel: React.FC = () => {
                         type="button"
                         size="sm"
                         variant="ghost"
-                        className="text-crimson hover:bg-crimson-bg"
+                        className="text-crimson hover:bg-crimson-bg max-sm:w-full min-[380px]:max-sm:col-span-2"
                         onClick={() => openActionDialog('anonymize')}
                       >
                         <UserX className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1117,7 +1124,7 @@ export const AdminUsersPanel: React.FC = () => {
 
                   {/* Aggregate complaint counts */}
                   <section className="space-y-2">
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <h4 className="font-bold text-ink">
                         {t(
                           'admin.users.complaintCountsTitle',
@@ -1134,14 +1141,14 @@ export const AdminUsersPanel: React.FC = () => {
                         {t('admin.users.noComplaints', 'No complaint records found.')}
                       </p>
                     ) : (
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                      <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:grid-cols-3">
                         {countEntries.map(([stKey, cnt]) => (
                           <div
                             key={stKey}
-                            className="flex items-center justify-between rounded-2xl border border-border px-3 py-1.5 text-xs dark:border-white/[0.08]"
+                            className="flex min-w-0 items-center justify-between gap-2 rounded-2xl border border-border px-3 py-1.5 text-xs dark:border-white/[0.08]"
                           >
-                            <span className="text-ink-muted">{stKey}</span>
-                            <span className="font-ticket font-semibold text-ink">{cnt}</span>
+                            <span className="min-w-0 truncate text-ink-muted">{stKey}</span>
+                            <span className="shrink-0 font-ticket font-semibold text-ink">{cnt}</span>
                           </div>
                         ))}
                       </div>
@@ -1164,7 +1171,7 @@ export const AdminUsersPanel: React.FC = () => {
                       <ul className="divide-y divide-border rounded-2xl border border-border text-xs dark:divide-white/[0.06] dark:border-white/[0.08]">
                         {(recentAudit?.content ?? []).map((entry) => (
                           <li key={entry.id} className="space-y-0.5 p-3">
-                            <div className="flex items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
                               <span className="font-ticket font-semibold text-ink">
                                 {entry.action}
                               </span>
@@ -1174,8 +1181,8 @@ export const AdminUsersPanel: React.FC = () => {
                                   : '-'}
                               </span>
                             </div>
-                            {entry.reason && <div className="text-ink">{entry.reason}</div>}
-                            <div className="text-[11px] text-ink-muted">
+                            {entry.reason && <div className="break-words text-ink">{entry.reason}</div>}
+                            <div className="break-all text-[11px] text-ink-muted">
                               {entry.actorEmail ?? '-'}
                             </div>
                           </li>
