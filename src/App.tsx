@@ -60,6 +60,7 @@ const LandingPage = lazy(() => import('@/pages/public/LandingPage'));
 const PublicTrackPage = lazy(() => import('@/pages/public/PublicTrackPage'));
 const PublicSlaReportPage = lazy(() => import('@/pages/public/PublicSlaReportPage'));
 const HelpAboutPage = lazy(() => import('@/pages/public/HelpAboutPage'));
+const OtpVerifyDemoPage = lazy(() => import('@/pages/dev/OtpVerifyDemoPage'));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -190,6 +191,9 @@ const AnimatedRoutes: React.FC = () => {
                 </ProtectedRoute>
               }
             />
+            {import.meta.env.DEV && (
+              <Route path="/dev/otp-verify" element={<OtpVerifyDemoPage />} />
+            )}
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
