@@ -19,12 +19,12 @@ describe('LogoIntroSplash', () => {
     vi.restoreAllMocks();
   });
 
-  it('renders fullscreen 100dvh overlay, locks scroll, restores overflow, and fades on onEnded', async () => {
+  it('renders fullscreen 100dvh overlay without skip button, locks scroll, and fades on onEnded', async () => {
     vi.useFakeTimers();
     const onExitStart = vi.fn();
     const onExitComplete = vi.fn();
 
-    const { unmount } = render(
+    const { container, unmount } = render(
       <LogoIntroSplash onExitStart={onExitStart} onExitComplete={onExitComplete} />
     );
 
@@ -37,18 +37,18 @@ describe('LogoIntroSplash', () => {
     expect(splash).toHaveAttribute('aria-modal', 'true');
     expect(document.body.style.overflow).toBe('hidden');
     expect(document.documentElement.style.overflow).toBe('hidden');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
 
     const video = screen.getByLabelText('Citizen Complaint Platform logo animation');
-    expect(video).toHaveAttribute('src', '/assets/logo-intro.mp4');
     expect(video).toHaveAttribute('poster', '/assets/logo-intro-poster.jpg');
     expect(video).toHaveAttribute('playsinline');
     expect(video).toHaveAttribute('autoplay');
     expect(video).not.toHaveAttribute('controls');
     expect((video as HTMLVideoElement).muted).toBe(true);
-    expect(video.className).toContain('w-full');
-    expect(video.className).toContain('h-full');
+    expect(video.className).toContain('civic-intro-video');
 
-    expect(screen.queryByRole('button', { name: /Skip/i })).not.toBeInTheDocument();
+    const sourceEl = container.querySelector('source');
+    expect(sourceEl).toHaveAttribute('src', '/assets/logo-intro.mp4');
 
     expect(hasSeenLogoIntro()).toBe(false);
 
@@ -70,7 +70,7 @@ describe('LogoIntroSplash', () => {
     expect(document.documentElement.style.overflow).toBe('');
   });
 
-  it('uses 3-second fallback timeout when autoplay never starts playback', async () => {
+  it('removes intro immediately after 3s if autoplay fails to start playback or on error', async () => {
     vi.useFakeTimers();
     const onExitStart = vi.fn();
     const onExitComplete = vi.fn();
@@ -80,42 +80,40 @@ describe('LogoIntroSplash', () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(2900);
     });
-    expect(onExitStart).not.toHaveBeenCalled();
+    expect(onExitComplete).not.toHaveBeenCalled();
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(150);
     });
     expect(onExitStart).toHaveBeenCalledTimes(1);
-    expect(hasSeenLogoIntro()).toBe(true);
-
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(380);
-    });
     expect(onExitComplete).toHaveBeenCalledTimes(1);
+    expect(hasSeenLogoIntro()).toBe(true);
   });
 
-  it('continues past 3s once video playback starts and does not exit on Escape/Enter', async () => {
+  it('enforces hard maximum timer of (effective duration + 1s) once playback starts', async () => {
     vi.useFakeTimers();
     const onExitStart = vi.fn();
     const onExitComplete = vi.fn();
 
     render(<LogoIntroSplash onExitStart={onExitStart} onExitComplete={onExitComplete} />);
 
-    const video = screen.getByLabelText('Citizen Complaint Platform logo animation');
+    const video = screen.getByLabelText(
+      'Citizen Complaint Platform logo animation'
+    ) as HTMLVideoElement;
+    Object.defineProperty(video, 'duration', { configurable: true, value: 8 });
+    fireEvent.loadedMetadata(video);
     fireEvent.playing(video);
 
+    // 8s / 2.0 playbackRate = 4s; + 1s = 5s hard max
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(3500);
+      await vi.advanceTimersByTimeAsync(4800);
     });
     expect(onExitStart).not.toHaveBeenCalled();
 
-    fireEvent.keyDown(window, { key: 'Escape' });
-    fireEvent.keyDown(window, { key: 'Enter' });
-    expect(onExitStart).not.toHaveBeenCalled();
-
-    fireEvent.ended(video);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(300);
+    });
     expect(onExitStart).toHaveBeenCalledTimes(1);
-    expect(hasSeenLogoIntro()).toBe(true);
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(380);

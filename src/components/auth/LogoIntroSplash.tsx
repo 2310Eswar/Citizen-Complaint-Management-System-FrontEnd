@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 export const INTRO_SEEN_STORAGE_KEY = 'civiccare_intro_seen';
 const AUTOPLAY_BLOCKED_FALLBACK_MS = 3000;
-const MAX_PLAYBACK_SAFETY_MS = 12000;
+const DEFAULT_MAX_PLAYBACK_MS = 6500;
+const INTRO_PLAYBACK_RATE = 2.0;
 const FADE_OUT_DURATION_MS = 350;
 
 export function prefersReducedMotionIntro(): boolean {
@@ -34,7 +35,7 @@ export function markLogoIntroSeen(): void {
 export interface LogoIntroSplashProps {
   /** Called immediately when exiting starts */
   onExitStart?: () => void;
-  /** Called after the 350ms CSS fade-out completes so the overlay unmounts */
+  /** Called after the 350ms CSS fade-out completes (or immediately on failsafe) to unmount */
   onExitComplete: () => void;
   /** Optional src override for tests */
   videoSrc?: string;
@@ -43,8 +44,8 @@ export interface LogoIntroSplashProps {
 }
 
 /**
- * Full-screen edge-to-edge intro overlay playing /assets/logo-intro.mp4 once per session,
- * with scroll lock and 350ms CSS fade-out on completion.
+ * Full-screen intro overlay playing /assets/logo-intro.mp4 once per browser session,
+ * with portrait radial-feathered zoom, scroll lock, 3s autoplay failsafe, and (duration + 1s) cap.
  */
 export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
   onExitStart,
@@ -56,9 +57,18 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
   const exitedRef = useRef(false);
   const playingStartedRef = useRef(false);
   const fadeTimerRef = useRef<number | null>(null);
+  const hardMaxTimerRef = useRef<number | null>(null);
   const [fadingOut, setFadingOut] = useState(false);
 
-  const beginExit = useCallback(() => {
+  const removeImmediately = useCallback(() => {
+    if (exitedRef.current) return;
+    exitedRef.current = true;
+    markLogoIntroSeen();
+    onExitStart?.();
+    onExitComplete();
+  }, [onExitComplete, onExitStart]);
+
+  const beginFadeExit = useCallback(() => {
     if (exitedRef.current) return;
     exitedRef.current = true;
     markLogoIntroSeen();
@@ -69,18 +79,14 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
     }, FADE_OUT_DURATION_MS);
   }, [onExitComplete, onExitStart]);
 
-  // Skip immediately on mount if user prefers reduced motion
+  // Skip immediately if user prefers reduced motion
   useEffect(() => {
     if (prefersReducedMotionIntro()) {
-      markLogoIntroSeen();
-      onExitStart?.();
-      onExitComplete();
-      return undefined;
+      removeImmediately();
     }
-    return undefined;
-  }, [onExitComplete, onExitStart]);
+  }, [removeImmediately]);
 
-  // Lock page scroll while the intro is visible and restore it afterwards
+  // Lock page scroll while intro is visible and restore afterwards
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
@@ -95,20 +101,29 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
     };
   }, []);
 
-  // Cleanup fade timer on unmount
+  // Cleanup fade + hard-max timers on unmount
   useEffect(() => {
     return () => {
       if (fadeTimerRef.current !== null) {
         window.clearTimeout(fadeTimerRef.current);
       }
+      if (hardMaxTimerRef.current !== null) {
+        window.clearTimeout(hardMaxTimerRef.current);
+      }
     };
   }, []);
 
-  // Autoplay + 3s blocked/error failsafe
+  // Autoplay + 3s blocked/error failsafe + hard max duration cap
   useEffect(() => {
     const videoEl = videoRef.current;
     if (videoEl) {
       videoEl.muted = true;
+      try {
+        videoEl.defaultPlaybackRate = INTRO_PLAYBACK_RATE;
+        videoEl.playbackRate = INTRO_PLAYBACK_RATE;
+      } catch {
+        // Ignore in stubbed environments
+      }
       if (typeof videoEl.play === 'function') {
         try {
           const playPromise = videoEl.play();
@@ -125,19 +140,36 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
 
     const blockedTimer = window.setTimeout(() => {
       if (!playingStartedRef.current) {
-        beginExit();
+        removeImmediately();
       }
     }, AUTOPLAY_BLOCKED_FALLBACK_MS);
 
-    const safetyTimer = window.setTimeout(() => {
-      beginExit();
-    }, MAX_PLAYBACK_SAFETY_MS);
+    hardMaxTimerRef.current = window.setTimeout(() => {
+      beginFadeExit();
+    }, DEFAULT_MAX_PLAYBACK_MS);
 
     return () => {
       window.clearTimeout(blockedTimer);
-      window.clearTimeout(safetyTimer);
     };
-  }, [beginExit]);
+  }, [beginFadeExit, removeImmediately]);
+
+  const handleLoadedMetadata = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const v = e.currentTarget;
+    try {
+      v.playbackRate = INTRO_PLAYBACK_RATE;
+    } catch {
+      // Ignore in stubbed environments
+    }
+    if (Number.isFinite(v.duration) && v.duration > 0) {
+      const effectiveMs = Math.ceil((v.duration / INTRO_PLAYBACK_RATE) * 1000) + 1000;
+      if (hardMaxTimerRef.current !== null) {
+        window.clearTimeout(hardMaxTimerRef.current);
+      }
+      hardMaxTimerRef.current = window.setTimeout(() => {
+        beginFadeExit();
+      }, effectiveMs);
+    }
+  };
 
   const handlePlaying = () => {
     playingStartedRef.current = true;
@@ -150,7 +182,12 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
       aria-modal="true"
       aria-label="CivicCare intro animation"
       style={{
-        background: 'linear-gradient(180deg, #dfdfdf 0%, #eaeaea 55%, #ededed 100%)',
+        background:
+          'radial-gradient(ellipse 88% 48% at 50% 50%, #f2f2f2 0%, #eaeaea 55%, #e3e3e3 100%)',
+        paddingTop: 'env(safe-area-inset-top)',
+        paddingBottom: 'env(safe-area-inset-bottom)',
+        paddingLeft: 'env(safe-area-inset-left)',
+        paddingRight: 'env(safe-area-inset-right)',
       }}
       className={`fixed inset-0 z-[9999] h-[100dvh] w-screen overflow-hidden transition-opacity duration-[350ms] ease-out ${
         fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
@@ -158,19 +195,21 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
     >
       <video
         ref={videoRef}
-        src={videoSrc}
         poster={posterSrc}
         autoPlay
         muted
         playsInline
         preload="auto"
+        onLoadedMetadata={handleLoadedMetadata}
         onPlaying={handlePlaying}
         onTimeUpdate={handlePlaying}
-        onEnded={beginExit}
-        onError={beginExit}
-        className="civic-intro-video h-full w-full select-none object-contain sm:object-cover"
+        onEnded={beginFadeExit}
+        onError={removeImmediately}
+        className="civic-intro-video select-none"
         aria-label="Citizen Complaint Platform logo animation"
-      />
+      >
+        <source src={videoSrc} type="video/mp4" />
+      </video>
     </div>
   );
 };
