@@ -253,7 +253,7 @@ export const AiDescriptionAssistant: React.FC<AiDescriptionAssistantProps> = ({
         <DialogPrimitive.Overlay className="civic-dialog-overlay fixed inset-0 z-40 bg-black/45 backdrop-blur-sm" />
         <DialogPrimitive.Content
           data-testid="ai-assistant-drawer"
-          className="civic-ai-drawer fixed z-50 flex flex-col overflow-hidden border border-border bg-[var(--shell)] shadow-floating focus:outline-none dark:border-white/[0.1] max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[88vh] max-sm:rounded-t-[20px] max-sm:pb-[env(safe-area-inset-bottom)] sm:inset-y-3 sm:left-auto sm:right-3 sm:w-[440px] sm:rounded-[20px]"
+          className="civic-ai-drawer fixed z-50 flex flex-col overflow-hidden border border-border bg-[var(--shell)] shadow-floating focus:outline-none dark:border-white/[0.1] max-sm:inset-x-0 max-sm:bottom-0 max-sm:top-auto max-sm:max-h-[88vh] max-sm:rounded-t-[20px] sm:inset-y-3 sm:left-auto sm:right-3 sm:w-[440px] sm:rounded-[20px]"
         >
           {/* Drawer Header */}
           <div className="flex items-start justify-between gap-3 border-b border-border bg-[var(--hero-tint)]/55 px-4 py-3.5 dark:border-white/[0.08]">
@@ -442,15 +442,15 @@ export const AiDescriptionAssistant: React.FC<AiDescriptionAssistantProps> = ({
           </div>
 
           {/* Quick-action chips */}
-          <div className="border-t border-border/70 bg-[var(--surface-2)]/65 px-3 py-2.5 dark:border-white/[0.06]">
-            <div className="admin-tabs-scroll flex gap-1.5 overflow-x-auto pb-0.5">
+          <div className="border-t border-border/70 bg-[var(--surface-2)]/65 px-3.5 py-2.5 dark:border-white/[0.06]">
+            <div className="flex flex-wrap gap-1.5">
               {quickChips.map((chip) => (
                 <button
                   key={chip.id}
                   type="button"
                   disabled={loading}
                   onClick={() => void handleSend(chip.prompt)}
-                  className="inline-flex min-h-[32px] shrink-0 items-center rounded-full border border-border bg-[var(--shell)] px-3 py-1 text-xs font-medium text-ink transition hover:border-[var(--accent)]/50 hover:text-[var(--accent-solid)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/[0.1]"
+                  className="inline-flex min-h-[32px] items-center rounded-full border border-border bg-[var(--shell)] px-3 py-1 text-xs font-medium text-ink transition hover:border-[var(--accent)]/50 hover:text-[var(--accent-solid)] disabled:cursor-not-allowed disabled:opacity-50 dark:border-white/[0.1]"
                 >
                   {chip.label}
                 </button>
@@ -464,11 +464,11 @@ export const AiDescriptionAssistant: React.FC<AiDescriptionAssistantProps> = ({
               e.preventDefault();
               void handleSend();
             }}
-            className="flex items-end gap-2 border-t border-border bg-[var(--shell)] px-3.5 py-3 dark:border-white/[0.08]"
+            className="flex items-end gap-2 border-t border-border bg-[var(--shell)] px-3.5 py-3 max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] dark:border-white/[0.08]"
           >
             <textarea
               ref={inputRef}
-              rows={1}
+              rows={2}
               maxLength={2000}
               value={draftInput}
               disabled={loading}
@@ -484,7 +484,7 @@ export const AiDescriptionAssistant: React.FC<AiDescriptionAssistantProps> = ({
                   void handleSend();
                 }
               }}
-              className="max-h-28 min-h-[44px] flex-1 resize-none rounded-[18px] border border-border bg-[var(--surface-2)] px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/65 focus:border-[var(--accent)] focus:bg-[var(--shell)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)] disabled:opacity-60"
+              className="max-h-28 min-h-[54px] flex-1 resize-none rounded-[18px] border border-border bg-[var(--surface-2)] px-3.5 py-2.5 text-sm leading-snug text-ink placeholder:text-ink-muted/65 focus:border-[var(--accent)] focus:bg-[var(--shell)] focus:outline-none focus:ring-[3px] focus:ring-[var(--accent-soft)] disabled:opacity-60 sm:min-h-[48px]"
             />
             <button
               type="submit"

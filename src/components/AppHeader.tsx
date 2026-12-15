@@ -99,9 +99,6 @@ export const AppHeader: React.FC = () => {
         : 'text-ink-muted hover:bg-surface-muted hover:text-ink'
     }`;
 
-  const squareIconBtnClass =
-    'inline-flex h-10 min-w-[40px] shrink-0 items-center justify-center gap-1.5 rounded-[14px] border border-border bg-[var(--shell)] px-2.5 text-xs font-medium text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100';
-
   const setLanguage = (lang: 'en' | 'ta') => {
     void i18n.changeLanguage(lang);
     setLangMenuOpen(false);
@@ -143,20 +140,20 @@ export const AppHeader: React.FC = () => {
             : 'border-b border-transparent bg-[var(--shell)]/78'
         }`}
       >
-        <div className="mx-auto flex items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-3 sm:px-8 sm:py-3">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <div className="mx-auto flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-8 sm:py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <Link
               to="/"
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-full px-1 font-display text-base font-extrabold tracking-tight text-ink transition-opacity hover:opacity-90 sm:min-h-[44px] sm:gap-2.5 sm:text-lg"
+              className="inline-flex min-h-[40px] min-w-0 items-center gap-2 rounded-full px-0.5 font-display text-base font-extrabold tracking-tight text-ink transition-opacity hover:opacity-90 sm:min-h-[44px] sm:gap-2.5 sm:px-1 sm:text-lg"
             >
               <span className="civic-tile-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] sm:h-10 sm:w-10 sm:rounded-[14px]">
                 <ShieldCheck className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
               </span>
-              <span className="inline-flex items-baseline truncate">
-                {t('app.title')}
+              <span className="inline-flex min-w-0 items-baseline truncate">
+                <span className="truncate">{t('app.title')}</span>
                 <span
                   aria-hidden="true"
-                  className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
+                  className="ml-0.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
                 />
               </span>
             </Link>
@@ -224,7 +221,7 @@ export const AppHeader: React.FC = () => {
               aria-label={`${t('theme.label')}: ${t(`theme.${preference}`)}`}
               title={`${t('theme.label')}: ${t(`theme.${preference}`)}`}
               data-testid="theme-toggle"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--shell)]/90 text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--shell)]/90 text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:h-10 sm:w-10"
             >
               <span className="relative h-4 w-4 shrink-0" aria-hidden="true">
                 <Moon
@@ -248,7 +245,7 @@ export const AppHeader: React.FC = () => {
                 aria-haspopup="menu"
                 onClick={() => setLangMenuOpen((o) => !o)}
                 data-testid="lang-toggle"
-                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-border bg-[var(--shell)]/90 px-2.5 text-xs font-semibold text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:gap-1.5 sm:px-3.5"
+                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-border bg-[var(--shell)]/90 px-2 text-xs font-semibold text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:gap-1.5 sm:px-3.5"
               >
                 <Languages className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                 <span className="sm:hidden">{i18n.language?.startsWith('ta') ? 'த' : 'EN'}</span>
@@ -306,8 +303,9 @@ export const AppHeader: React.FC = () => {
                     type="button"
                     aria-expanded={menuOpen}
                     aria-haspopup="menu"
+                    aria-label={t('nav.accountMenu', 'Account menu')}
                     onClick={() => setMenuOpen((o) => !o)}
-                    className={squareIconBtnClass}
+                    className="inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center gap-1 rounded-[12px] border border-border bg-[var(--shell)] px-2 text-xs font-medium text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:h-10 sm:min-w-[40px] sm:gap-1.5 sm:rounded-[14px] sm:px-2.5"
                   >
                     <UserIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                     <ChevronDown
@@ -368,6 +366,18 @@ export const AppHeader: React.FC = () => {
                         <KeyRound className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                         <span>{t('nav.changePassword')}</span>
                       </Link>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setMenuOpen(false);
+                          void handleLogout();
+                        }}
+                        className="mt-1 flex min-h-[42px] w-full items-center gap-2 rounded-[14px] border-t border-border/70 px-3 pt-1 text-left text-xs font-semibold text-crimson transition-colors hover:bg-crimson-bg sm:hidden"
+                      >
+                        <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t('app.logout')}</span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -380,9 +390,9 @@ export const AppHeader: React.FC = () => {
                   aria-label={t('app.logout')}
                   title={t('app.logout')}
                   leftIcon={<LogOut className="h-4 w-4" aria-hidden="true" />}
-                  className="shrink-0 whitespace-nowrap hover:!bg-crimson-bg hover:!text-crimson max-sm:!h-9 max-sm:!min-h-[36px] max-sm:!w-9 max-sm:!px-0"
+                  className="hidden shrink-0 whitespace-nowrap hover:!bg-crimson-bg hover:!text-crimson sm:inline-flex"
                 >
-                  <span className="hidden sm:inline">{t('app.logout')}</span>
+                  <span>{t('app.logout')}</span>
                 </Button>
               </>
             ) : (

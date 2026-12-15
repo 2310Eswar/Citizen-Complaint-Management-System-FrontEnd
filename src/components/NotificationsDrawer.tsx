@@ -77,7 +77,7 @@ export const NotificationsDrawer: React.FC = () => {
         aria-label={t('notifications.openLabel', 'Notifications ({{count}} unread)', {
           count: unread,
         })}
-        className="civic-tile-accent relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] transition-[transform,box-shadow] duration-150 hover:-translate-y-px hover:shadow-accent active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
+        className="civic-tile-accent relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] transition-[transform,box-shadow] duration-150 hover:-translate-y-px hover:shadow-accent active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:h-10 sm:w-10 sm:rounded-[14px]"
       >
         <Bell className={`h-4.5 w-4.5 text-white ${shakeBell ? 'civic-bell-shake' : ''}`} aria-hidden="true" />
         <span className="sr-only">
