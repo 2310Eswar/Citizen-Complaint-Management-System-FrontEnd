@@ -180,10 +180,10 @@ export const DepartmentsPanel: React.FC = () => {
             <tbody className="divide-y divide-border/70 max-sm:block max-sm:space-y-3 max-sm:divide-y-0 max-sm:p-3">
               {(data?.content ?? []).map((d) => (
                 <tr key={d.id} className="transition-colors hover:bg-surface-muted/35 max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-[var(--border)] max-sm:bg-[var(--surface-2)]/45 max-sm:p-4">
-                  <td data-label="Code" className="px-4 py-3 font-ticket font-semibold max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.code}</td>
-                  <td data-label="Name" className="px-4 py-3 text-ink font-medium max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.name}</td>
-                  <td data-label="Head" className="px-4 py-3 text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.headOfficerName || '-'}</td>
-                  <td data-label="Status" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
+                  <td data-label="Code" className="px-4 py-3 font-ticket font-semibold max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.code}</td>
+                  <td data-label="Name" className="px-4 py-3 text-ink font-medium max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.name}</td>
+                  <td data-label="Head" className="px-4 py-3 text-ink-muted max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:pt-0.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.headOfficerName || '-'}</td>
+                  <td data-label="Status" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <span className={d.active ? 'inline-flex items-center rounded-full border border-success/40 bg-success-bg px-2.5 py-0.5 text-[11px] font-semibold text-success' : 'inline-flex items-center rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted'}>
                       {d.active ? 'Active' : 'Inactive'}
                     </span>
@@ -882,32 +882,34 @@ export const WardsPanel: React.FC = () => {
                               isSelected ? 'bg-brand-soft/40 max-sm:border-[var(--accent)]/45' : ''
                             }`}
                           >
-                            <td data-label="Ward #" className="px-4 py-3 font-ticket font-semibold max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{w.wardNumber}</td>
-                            <td data-label="Name" className="px-4 py-3 font-medium text-ink max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
-                              <div>
-                                <span>{w.name}</span>
-                                {isProtected && (
-                                  <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
-                                    <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                                    Protected
-                                  </span>
-                                )}
-                                {w.active === false && (
-                                  <span className="ml-2 inline-flex items-center rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
-                                    Inactive
-                                  </span>
+                            <td data-label="Ward #" className="px-4 py-3 font-ticket font-semibold max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{w.wardNumber}</td>
+                            <td data-label="Name" className="px-4 py-3 font-medium text-ink max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:pt-0.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
+                              <div className="min-w-0 max-sm:text-right">
+                                <div>
+                                  <span>{w.name}</span>
+                                  {isProtected && (
+                                    <span className="ml-2 inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
+                                      <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                                      Protected
+                                    </span>
+                                  )}
+                                  {w.active === false && (
+                                    <span className="ml-2 inline-flex items-center rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
+                                      Inactive
+                                    </span>
+                                  )}
+                                </div>
+                                {w.ulbName && (
+                                  <div className="text-[11px] font-normal text-ink-muted">
+                                    {w.ulbName}
+                                    {w.districtName ? ` · ${w.districtName}` : ''}
+                                  </div>
                                 )}
                               </div>
-                              {w.ulbName && (
-                                <div className="text-[11px] font-normal text-ink-muted">
-                                  {w.ulbName}
-                                  {w.districtName ? ` · ${w.districtName}` : ''}
-                                </div>
-                              )}
                             </td>
                             <td
                               data-label="Area (sq km)"
-                              className="px-4 py-3 font-ticket text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]"
+                              className="px-4 py-3 font-ticket text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]"
                               title={w.areaSqKm != null ? `${w.areaSqKm} sq km` : undefined}
                             >
                               {w.areaSqKm != null ? Number(w.areaSqKm).toFixed(2) : '-'}
@@ -1478,18 +1480,20 @@ export const OfficersPanel: React.FC = () => {
             <tbody className="divide-y divide-border/70 max-sm:block max-sm:space-y-3 max-sm:divide-y-0 max-sm:p-3">
               {(officersPage?.content ?? []).map((o) => (
                 <tr key={o.id} className="transition-colors hover:bg-surface-muted/35 max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-[var(--border)] max-sm:bg-[var(--surface-2)]/45 max-sm:p-4">
-                  <td data-label="Name" className="px-4 py-3 font-medium text-ink max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
-                    <div>{o.fullName}</div>
-                    <div className="text-[11px] text-ink-muted">{o.designation}</div>
+                  <td data-label="Name" className="px-4 py-3 font-medium text-ink max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:pt-0.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
+                    <div className="min-w-0 max-sm:text-right">
+                      <div>{o.fullName}</div>
+                      <div className="text-[11px] text-ink-muted">{o.designation}</div>
+                    </div>
                   </td>
-                  <td data-label="Level" className="px-4 py-3 font-ticket max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
+                  <td data-label="Level" className="px-4 py-3 font-ticket max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand">
                       L{o.level}
                     </span>
                   </td>
-                  <td data-label="Department" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{o.departmentName}</td>
-                  <td data-label="Ward" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{o.wardName ?? '-'}</td>
-                  <td data-label="Status" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
+                  <td data-label="Department" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{o.departmentName}</td>
+                  <td data-label="Ward" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{o.wardName ?? '-'}</td>
+                  <td data-label="Status" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <span className={o.active ? 'inline-flex items-center rounded-full border border-success/40 bg-success-bg px-2.5 py-0.5 text-[11px] font-semibold text-success' : 'inline-flex items-center rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted'}>
                       {o.active ? 'Active' : 'Inactive'}
                     </span>

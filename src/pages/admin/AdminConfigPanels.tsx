@@ -266,24 +266,26 @@ export const SlaPoliciesPanel: React.FC = () => {
       {isLoading ? (
         <Skeleton className="h-56 w-full rounded-2xl" />
       ) : (
-        <div className="civic-table-wrap">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Category</th>
-                {priorities.map((pr) => (
-                  <th key={pr} className="px-4 py-3 font-semibold font-ticket">{pr}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border/70">
-              {categories.map((cat) => (
-                <tr key={cat} className="transition-colors hover:bg-surface-muted/35">
-                  <td className="px-4 py-3 font-medium text-ink">{cat}</td>
+        <>
+          {/* Mobile (<640px) stacked SLA cards so 4 priorities never wrap/clip horizontally */}
+          <div className="space-y-3 sm:hidden">
+            {categories.map((cat) => (
+              <div
+                key={cat}
+                className="civic-card space-y-3 p-4"
+              >
+                <div className="text-sm font-semibold text-ink">{cat}</div>
+                <div className="grid grid-cols-2 gap-2.5">
                   {priorities.map((pr) => {
                     const cell = policies.find((p) => p.categoryName === cat && p.priority === pr);
                     return (
-                      <td key={pr} className="px-4 py-3">
+                      <div
+                        key={pr}
+                        className="flex flex-col gap-1.5 rounded-[14px] border border-border bg-[var(--surface-2)]/65 p-2.5 dark:border-white/[0.08]"
+                      >
+                        <span className="font-ticket text-[10px] font-semibold tracking-wider text-ink-muted">
+                          {pr}
+                        </span>
                         {cell ? (
                           <button
                             type="button"
@@ -293,21 +295,65 @@ export const SlaPoliciesPanel: React.FC = () => {
                               setResHours(String(cell.resolutionHours ?? 24));
                               setEscHours(String(cell.escalationHours ?? 8));
                             }}
-                            className="min-h-[36px] rounded-full border border-border bg-surface px-3 py-1 font-ticket text-[11px] font-medium transition-colors hover:border-brand hover:bg-brand-soft/40"
+                            className="inline-flex min-h-[36px] w-full items-center justify-center whitespace-nowrap rounded-full border border-border bg-[var(--shell)] px-2.5 py-1 font-ticket text-xs font-semibold text-ink transition-colors hover:border-brand hover:bg-brand-soft/40"
                           >
                             {cell.resolutionHours}h / {cell.escalationHours}h
                           </button>
                         ) : (
-                          '-'
+                          <span className="font-ticket text-xs text-ink-muted">-</span>
                         )}
-                      </td>
+                      </div>
                     );
                   })}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop & Tablet (>=640px) matrix table */}
+          <div className="civic-table-wrap hidden sm:block">
+            <table className="w-full text-left text-xs">
+              <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
+                <tr>
+                  <th className="px-4 py-3 font-semibold">Category</th>
+                  {priorities.map((pr) => (
+                    <th key={pr} className="px-4 py-3 font-semibold font-ticket">{pr}</th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-border/70">
+                {categories.map((cat) => (
+                  <tr key={cat} className="transition-colors hover:bg-surface-muted/35">
+                    <td className="px-4 py-3 font-medium text-ink">{cat}</td>
+                    {priorities.map((pr) => {
+                      const cell = policies.find((p) => p.categoryName === cat && p.priority === pr);
+                      return (
+                        <td key={pr} className="px-4 py-3">
+                          {cell ? (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setConflictErr(null);
+                                setEditing(cell);
+                                setResHours(String(cell.resolutionHours ?? 24));
+                                setEscHours(String(cell.escalationHours ?? 8));
+                              }}
+                              className="min-h-[36px] whitespace-nowrap rounded-full border border-border bg-surface px-3 py-1 font-ticket text-[11px] font-medium transition-colors hover:border-brand hover:bg-brand-soft/40"
+                            >
+                              {cell.resolutionHours}h / {cell.escalationHours}h
+                            </button>
+                          ) : (
+                            '-'
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
 
       <Dialog
@@ -508,8 +554,8 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
             <Skeleton className="h-48 w-full rounded-2xl" />
           ) : (
             <div className="civic-table-wrap">
-              <table className="w-full text-left text-xs">
-                <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
+              <table className="w-full text-left text-xs max-sm:block">
+                <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Time</th>
                     <th className="px-4 py-3 font-semibold">Action</th>
@@ -519,26 +565,26 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
                     <th className="px-4 py-3 font-semibold">{t('admin.audit.ip', 'IP')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/70">
+                <tbody className="divide-y divide-border/70 max-sm:block max-sm:space-y-3 max-sm:divide-y-0 max-sm:p-3">
                   {(auditLog?.content ?? []).length === 0 ? (
-                    <tr>
-                      <td colSpan={6} className="px-4 py-8 text-center text-ink-muted">
+                    <tr className="max-sm:block">
+                      <td colSpan={6} className="px-4 py-8 text-center text-ink-muted max-sm:block">
                         {t('admin.audit.empty', 'No audit entries match the current filters.')}
                       </td>
                     </tr>
                   ) : (
                     (auditLog?.content ?? []).map((row) => (
-                      <tr key={row.id} className="transition-colors hover:bg-surface-muted/35">
-                        <td className="px-4 py-3 font-ticket text-ink-muted">
+                      <tr key={row.id} className="transition-colors hover:bg-surface-muted/35 max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-[var(--border)] max-sm:bg-[var(--surface-2)]/45 max-sm:p-4">
+                        <td data-label="Time" className="px-4 py-3 font-ticket text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                           {row.createdAt ? new Date(row.createdAt).toLocaleString() : '-'}
                         </td>
-                        <td className="px-4 py-3 font-ticket font-semibold text-ink">{row.action}</td>
-                        <td className="px-4 py-3 text-ink-muted">{row.entityType}</td>
-                        <td className="max-w-xs truncate px-4 py-3 text-ink" title={row.reason ?? ''}>
+                        <td data-label="Action" className="px-4 py-3 font-ticket font-semibold text-ink max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{row.action}</td>
+                        <td data-label="Entity" className="px-4 py-3 text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{row.entityType}</td>
+                        <td data-label={t('admin.audit.reason', 'Reason')} className="max-w-xs truncate px-4 py-3 text-ink max-sm:flex max-sm:max-w-none max-sm:items-start max-sm:justify-between max-sm:gap-4 max-sm:whitespace-normal max-sm:break-words max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:pt-0.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]" title={row.reason ?? ''}>
                           {row.reason ?? '-'}
                         </td>
-                        <td className="px-4 py-3 text-ink-muted">{row.actorEmail ?? '-'}</td>
-                        <td className="px-4 py-3 font-ticket text-ink-muted">{row.ipAddress ?? '-'}</td>
+                        <td data-label="Actor" className="px-4 py-3 text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:break-all max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{row.actorEmail ?? '-'}</td>
+                        <td data-label={t('admin.audit.ip', 'IP')} className="px-4 py-3 font-ticket text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-4 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:shrink-0 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{row.ipAddress ?? '-'}</td>
                       </tr>
                     ))
                   )}

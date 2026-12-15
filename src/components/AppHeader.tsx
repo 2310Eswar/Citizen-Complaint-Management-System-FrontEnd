@@ -136,8 +136,8 @@ export const AppHeader: React.FC = () => {
         ref={headerRef}
         className={`sticky top-0 z-30 backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-200 sm:rounded-t-[32px] ${
           scrolled
-            ? 'border-b border-border bg-[var(--shell)]/94 shadow-sm backdrop-blur-xl'
-            : 'border-b border-transparent bg-[var(--shell)]/78'
+            ? 'border-b border-border bg-[var(--shell)]/94 shadow-sm backdrop-blur-xl max-sm:bg-[var(--shell)]'
+            : 'border-b border-transparent bg-[var(--shell)]/78 max-sm:bg-[var(--shell)]/95'
         }`}
       >
         <div className="mx-auto flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-8 sm:py-3">
