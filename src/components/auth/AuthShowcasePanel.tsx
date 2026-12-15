@@ -100,9 +100,9 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
           />
           <span>
             {mode === 'login'
-              ? t('auth.showcaseLive', '24/7 Civic SLA')
+              ? t('auth.showcaseSimplePill', 'Easy 3-step reporting')
               : verified
-                ? t('auth.showcaseVerified', 'Pass activated')
+                ? t('auth.showcaseVerified', 'Account verified!')
                 : t('auth.showcaseLivePreview', 'Live preview')}
           </span>
         </span>
@@ -111,7 +111,7 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
       {/* Center Stage */}
       {mode === 'login' ? (
         <div className="relative z-10 my-5 flex flex-1 flex-col justify-center gap-4 md:my-6">
-          {/* Drifting floating civic preview cards */}
+          {/* Drifting simple project-overview cards */}
           <div className="relative mx-auto grid w-full max-w-[340px] grid-cols-2 gap-3">
             <m.div
               animate={reduce ? undefined : { y: [-4, 4, -4], rotate: [-1.5, 0.5, -1.5] }}
@@ -119,12 +119,12 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
               className="rounded-2xl border border-white/25 bg-white/15 p-3 shadow-lg backdrop-blur-md"
             >
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-amber-400/90 text-slate-900">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-amber-400/90 text-slate-900">
                   <Lightbulb className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold">Streetlight</p>
-                  <p className="text-[10px] text-white/80">Resolved · 4h</p>
+                  <p className="truncate text-xs font-bold">1. Report Issue</p>
+                  <p className="text-[10px] text-white/85">Photo & map pin</p>
                 </div>
               </div>
             </m.div>
@@ -135,12 +135,12 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
               className="mt-3 rounded-2xl border border-white/25 bg-white/15 p-3 shadow-lg backdrop-blur-md"
             >
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-sky-300/90 text-slate-900">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-sky-300/90 text-slate-900">
                   <Droplets className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-xs font-bold">Water Line</p>
-                  <p className="text-[10px] text-white/80">Ward 14 · On SLA</p>
+                  <p className="truncate text-xs font-bold">2. Track Live</p>
+                  <p className="text-[10px] text-white/85">Sent to ward officer</p>
                 </div>
               </div>
             </m.div>
@@ -150,23 +150,26 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
               transition={{ duration: 5.6, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
               className="col-span-2 rounded-2xl border border-white/30 bg-white/95 p-3.5 text-slate-900 shadow-2xl"
             >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white">
+              <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start gap-2.5">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
                     <Wrench className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
                     <p className="text-xs font-extrabold text-slate-900">
-                      {t('auth.showcaseTicketTitle', 'Pothole Repair #CMP-2026')}
+                      {t('auth.showcaseSimpleCardTitle', 'What this app does')}
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="mt-0.5 text-[11px] leading-snug text-slate-600">
                       <MapPin className="mr-0.5 inline h-3 w-3 text-indigo-600" aria-hidden="true" />
-                      Chennai · Auto-routed to Ward Officer
+                      {t(
+                        'auth.showcaseSimpleCardBody',
+                        'Report potholes, broken streetlights, water leaks or garbage, and follow updates until fixed.'
+                      )}
                     </p>
                   </div>
                 </div>
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
-                  98% SLA
+                <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                  Free
                 </span>
               </div>
             </m.div>
@@ -182,7 +185,7 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
             className="pointer-events-none absolute -left-1 top-2 hidden rounded-2xl border border-white/25 bg-white/15 px-3 py-2 text-[11px] font-semibold backdrop-blur-md lg:flex lg:items-center lg:gap-1.5"
           >
             <MapPin className="h-3.5 w-3.5 text-amber-300" />
-            <span>Ward Auto-Routing</span>
+            <span>Pin Location on Map</span>
           </m.div>
 
           <m.div
@@ -192,7 +195,7 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
             className="pointer-events-none absolute -right-1 bottom-2 hidden rounded-2xl border border-white/25 bg-white/15 px-3 py-2 text-[11px] font-semibold backdrop-blur-md lg:flex lg:items-center lg:gap-1.5"
           >
             <Sparkles className="h-3.5 w-3.5 text-emerald-300" />
-            <span>AI Issue Assistant</span>
+            <span>Track Until Fixed</span>
           </m.div>
 
           {/* Celebratory confetti burst on verified */}
@@ -266,26 +269,26 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
                   {verified
                     ? t('auth.previewStatusVerified', '✓ Verified citizen')
                     : step === 'VERIFY'
-                      ? t('auth.previewStatusVerifying', 'Cutting verification key…')
-                      : t('auth.previewStatusDraft', 'Citizen Pass · Draft')}
+                      ? t('auth.previewStatusVerifying', 'Entering 6-digit code…')
+                      : t('auth.previewStatusDraft', 'New citizen account')}
                 </span>
               </div>
             </div>
 
             <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl bg-slate-50 p-2.5 text-center">
               <div>
-                <p className="font-mono text-sm font-bold text-slate-900">6</p>
-                <p className="text-[10px] text-slate-500">Steps</p>
+                <p className="font-mono text-xs font-bold text-slate-900">Snap</p>
+                <p className="text-[10px] text-slate-500">Add photo</p>
               </div>
               <div>
-                <p className="font-mono text-sm font-bold text-slate-900">Auto</p>
-                <p className="text-[10px] text-slate-500">Ward Pin</p>
+                <p className="font-mono text-xs font-bold text-slate-900">Pin</p>
+                <p className="text-[10px] text-slate-500">Pick on map</p>
               </div>
               <div>
-                <p className="font-mono text-sm font-bold text-emerald-600">
-                  {verified ? '100%' : 'Live'}
+                <p className="font-mono text-xs font-bold text-emerald-600">
+                  {verified ? 'Ready' : 'Track'}
                 </p>
-                <p className="text-[10px] text-slate-500">SLA</p>
+                <p className="text-[10px] text-slate-500">See fixes</p>
               </div>
             </div>
 
@@ -293,8 +296,8 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
               <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
                 <span>
                   {verified
-                    ? t('auth.previewReady', 'Profile complete!')
-                    : t('auth.previewBuilding', 'Your pass builds as you type')}
+                    ? t('auth.previewReady', 'Account ready! Sign in to report issues.')
+                    : t('auth.previewBuilding', 'Your preview updates as you type')}
                 </span>
                 <span className="font-mono font-bold text-indigo-600">{progressPct}%</span>
               </div>
@@ -314,35 +317,35 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
         </div>
       )}
 
-      {/* Bottom Copy & Stats */}
+      {/* Bottom Copy & Simple How-It-Works Summary */}
       <div className="relative z-10 space-y-3">
         <div>
           <h2 className="font-display text-xl font-extrabold leading-tight tracking-tight md:text-2xl">
             {mode === 'login'
-              ? t('auth.showcaseLoginTitle', 'Where citizens resolve local issues fast.')
-              : t('auth.showcaseSignupTitle', 'Create your CivicCare account in seconds.')}
+              ? t('auth.showcaseLoginTitle', 'Report local civic problems in minutes.')
+              : t('auth.showcaseSignupTitle', 'Create your free citizen account.')}
           </h2>
-          <p className="mt-1 hidden text-xs leading-relaxed text-white/85 md:block">
+          <p className="mt-1 hidden text-xs leading-relaxed text-white/90 md:block">
             {subtitle ||
               t(
-                'landing.heroSubtitle',
-                'Track municipal repairs, transparent SLA deadlines, and field inspections in real time.'
+                'auth.showcaseSimpleSubtitle',
+                'Take a photo of a street, water, or garbage issue, pin it on the map, and track live progress until your local officer fixes it.'
               )}
           </p>
         </div>
 
         <div className="hidden items-center gap-5 border-t border-white/20 pt-3 text-xs md:flex">
           <div>
-            <p className="font-mono text-base font-extrabold">24h</p>
-            <p className="text-[11px] text-white/80">SLA response</p>
+            <p className="font-mono text-sm font-extrabold">1. Snap &amp; Pin</p>
+            <p className="text-[11px] text-white/85">Add photo &amp; map location</p>
           </div>
           <div>
-            <p className="font-mono text-base font-extrabold">200+</p>
-            <p className="text-[11px] text-white/80">Tamil Nadu ULBs</p>
+            <p className="font-mono text-sm font-extrabold">2. Ward Team</p>
+            <p className="text-[11px] text-white/85">Sent to your local officer</p>
           </div>
           <div>
-            <p className="font-mono text-base font-extrabold">98%</p>
-            <p className="text-[11px] text-white/80">Verified tracking</p>
+            <p className="font-mono text-sm font-extrabold">3. Fixed</p>
+            <p className="text-[11px] text-white/85">Follow live status updates</p>
           </div>
         </div>
       </div>

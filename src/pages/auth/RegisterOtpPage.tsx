@@ -415,10 +415,6 @@ export const RegisterOtpPage: React.FC = () => {
             contact={targetIdentifier || watchedEmail || watchedMobile}
             step={step}
             verified={Boolean(verifiedNotice)}
-            subtitle={t(
-              'landing.heroSubtitle',
-              'Track municipal repairs, transparent SLA deadlines, and field inspections in real time.'
-            )}
           />
         </m.div>
       </div>
