@@ -62,6 +62,20 @@ export interface OtpVerifyProps {
     state: OtpVerifyState;
     brandName: string;
   }) => React.ReactNode;
+  /** Render inside an existing parent card without full-bleed blue background wrapper */
+  embedded?: boolean;
+  /** Top badge label (default: "Two-step sign-in") */
+  badgeText?: string;
+  /** Primary verify button label (default: "Verify") */
+  verifyButtonLabel?: string;
+  /** Optional custom DOM id on the first digit input */
+  firstInputId?: string;
+  /** Optional test id on the resend button */
+  resendButtonTestId?: string;
+  /** Optional external error description override */
+  errorMessage?: string | null;
+  /** Optional simulated/prefilled autofill trigger { code, nonce } for demos */
+  autofillTrigger?: { code: string; nonce: number } | null;
   className?: string;
 }
 
@@ -101,6 +115,13 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
   onStateChange,
   renderKey,
   renderPadlock,
+  embedded = false,
+  badgeText = 'Two-step sign-in',
+  verifyButtonLabel = 'Verify',
+  firstInputId,
+  resendButtonTestId,
+  errorMessage,
+  autofillTrigger,
   className = '',
 }) => {
   const palette = { ...DEFAULT_COLORS, ...colors };
@@ -378,7 +399,15 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
   const attemptsText =
     ctx.attemptsLeft !== null
       ? `Wrong code · ${ctx.attemptsLeft} ${ctx.attemptsLeft === 1 ? 'attempt' : 'attempts'} left`
-      : 'Wrong code';
+      : errorMessage || 'Wrong code';
+
+  // Support external SMS-autofill demo trigger (staggered notch cutting + auto verify)
+  const lastAutofillNonceRef = useRef<number>(0);
+  useEffect(() => {
+    if (!autofillTrigger || autofillTrigger.nonce === lastAutofillNonceRef.current) return;
+    lastAutofillNonceRef.current = autofillTrigger.nonce;
+    applyBulkDigits(autofillTrigger.code, 0);
+  }, [autofillTrigger, applyBulkDigits]);
 
   return (
     <LazyMotion features={domAnimation}>
@@ -386,8 +415,12 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
         <div
           data-testid="otp-verify-screen"
           data-state={ctx.state}
-          style={{ background: palette.background }}
-          className={`flex min-h-[540px] w-full items-center justify-center p-4 ${className}`}
+          style={embedded ? undefined : { background: palette.background }}
+          className={
+            embedded
+              ? `flex w-full items-center justify-center ${className}`
+              : `flex min-h-[540px] w-full items-center justify-center p-4 ${className}`
+          }
         >
           <m.section
             key={`card-shake-${ctx.errorSequence}`}
@@ -397,14 +430,22 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
                 : { x: 0 }
             }
             transition={{ duration: 0.42, ease: 'easeInOut' }}
-            style={{ backgroundColor: palette.card, color: palette.ink }}
-            className="w-full max-w-[368px] rounded-[28px] border border-white/80 p-6 shadow-[0_20px_50px_rgba(15,23,42,0.1)]"
+            style={
+              embedded
+                ? { color: palette.ink }
+                : { backgroundColor: palette.card, color: palette.ink }
+            }
+            className={
+              embedded
+                ? 'w-full max-w-[390px] rounded-[24px] border border-slate-200/85 bg-white p-5 shadow-sm'
+                : 'w-full max-w-[368px] rounded-[28px] border border-white/80 p-6 shadow-[0_20px_50px_rgba(15,23,42,0.1)]'
+            }
           >
             {/* Top Pill Badge */}
             <div className="flex justify-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs">
                 {logo ?? <DefaultBrandLogo color={palette.primary} />}
-                <span>Two-step sign-in</span>
+                <span>{badgeText}</span>
               </div>
             </div>
 
@@ -564,6 +605,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
                           className="relative"
                         >
                           <input
+                            id={idx === 0 ? firstInputId : undefined}
                             ref={(el) => {
                               inputRefs.current[idx] = el;
                             }}
@@ -642,7 +684,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
                             {active && (
                               <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-y-0 w-4 bg-gradient-to-b from-indigo-500/25 via-indigo-400/10 to-transparent blur-[1px]"
+                                className="pointer-events-none absolute inset-y-0 w-6 bg-gradient-to-b from-indigo-500/30 via-indigo-400/12 to-transparent blur-[1.5px]"
                               />
                             )}
                             <span
@@ -756,7 +798,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
                   className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-sm font-semibold shadow-sm transition-[background-color,transform] duration-150 enabled:hover:opacity-95 enabled:active:scale-[0.98] disabled:cursor-not-allowed"
                 >
                   <KeyRound className="h-4 w-4" aria-hidden="true" />
-                  <span>Verify</span>
+                  <span>{verifyButtonLabel}</span>
                 </button>
               )}
             </div>
@@ -766,12 +808,18 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
               <div className="mt-4 text-center text-xs" style={{ color: palette.muted }}>
                 <span>Didn't get it? </span>
                 {cooldown > 0 ? (
-                  <span className="font-semibold text-slate-500">
+                  <button
+                    type="button"
+                    disabled
+                    data-testid={resendButtonTestId}
+                    className="cursor-not-allowed font-semibold text-slate-500"
+                  >
                     Resend code in {cooldown}s
-                  </span>
+                  </button>
                 ) : (
                   <button
                     type="button"
+                    data-testid={resendButtonTestId}
                     onClick={() => void handleResendClick()}
                     style={{ color: palette.primary }}
                     className="font-semibold hover:underline"

@@ -37,20 +37,26 @@ const SPARK_VECTORS = [
 ];
 
 const SHARD_SPECS = [
-  { x: -78, y: -58, rot: -145, w: 14, h: 10, tone: 'gold' as const },
-  { x: -56, y: -82, rot: -92, w: 12, h: 14, tone: 'dark' as const },
-  { x: -18, y: -92, rot: 48, w: 15, h: 9, tone: 'gold' as const },
-  { x: 24, y: -88, rot: 118, w: 13, h: 11, tone: 'dark' as const },
-  { x: 64, y: -64, rot: 165, w: 16, h: 10, tone: 'gold' as const },
-  { x: 86, y: -22, rot: 85, w: 11, h: 13, tone: 'dark' as const },
-  { x: 76, y: 34, rot: 210, w: 14, h: 12, tone: 'gold' as const },
-  { x: 42, y: 68, rot: 132, w: 12, h: 9, tone: 'dark' as const },
-  { x: -6, y: 74, rot: -42, w: 15, h: 10, tone: 'gold' as const },
-  { x: -52, y: 62, rot: -160, w: 13, h: 12, tone: 'dark' as const },
-  { x: -84, y: 24, rot: -112, w: 14, h: 9, tone: 'gold' as const },
-  { x: -34, y: -44, rot: -65, w: 10, h: 8, tone: 'gold' as const },
-  { x: 38, y: -38, rot: 74, w: 10, h: 9, tone: 'dark' as const },
-  { x: 18, y: 42, rot: 154, w: 11, h: 8, tone: 'gold' as const },
+  { x: -94, y: -66, rot: -155, w: 16, h: 11, tone: 'gold' as const },
+  { x: -72, y: -96, rot: -92, w: 14, h: 15, tone: 'dark' as const },
+  { x: -34, y: -106, rot: 48, w: 17, h: 10, tone: 'gold' as const },
+  { x: 14, y: -102, rot: 118, w: 15, h: 12, tone: 'dark' as const },
+  { x: 58, y: -88, rot: 165, w: 18, h: 11, tone: 'gold' as const },
+  { x: 96, y: -52, rot: 85, w: 13, h: 14, tone: 'dark' as const },
+  { x: 108, y: -8, rot: 140, w: 16, h: 10, tone: 'gold' as const },
+  { x: 94, y: 44, rot: 210, w: 15, h: 13, tone: 'dark' as const },
+  { x: 64, y: 78, rot: 132, w: 16, h: 11, tone: 'gold' as const },
+  { x: 18, y: 88, rot: -42, w: 14, h: 12, tone: 'dark' as const },
+  { x: -28, y: 84, rot: -118, w: 17, h: 10, tone: 'gold' as const },
+  { x: -72, y: 66, rot: -160, w: 14, h: 13, tone: 'dark' as const },
+  { x: -102, y: 24, rot: -112, w: 15, h: 10, tone: 'gold' as const },
+  { x: -98, y: -22, rot: -74, w: 13, h: 11, tone: 'dark' as const },
+  { x: -46, y: -54, rot: -65, w: 11, h: 9, tone: 'gold' as const },
+  { x: 46, y: -48, rot: 74, w: 12, h: 10, tone: 'dark' as const },
+  { x: 42, y: 46, rot: 154, w: 12, h: 9, tone: 'gold' as const },
+  { x: -44, y: 44, rot: -145, w: 11, h: 10, tone: 'dark' as const },
+  { x: 0, y: -74, rot: 28, w: 12, h: 9, tone: 'gold' as const },
+  { x: 0, y: 66, rot: -28, w: 12, h: 9, tone: 'dark' as const },
 ];
 
 /** Compute exact X centers for N notch columns aligned to 78% blade span (0..234 of 300). */
@@ -215,21 +221,29 @@ export const DefaultGoldKeySvg: React.FC<GoldKeySvgProps> = ({
         />
       )}
 
-      {/* Gold spark/dust burst on newly cut notch */}
+      {/* Gold spark/dust burst + warm radial cut flash on newly cut notch */}
       <AnimatePresence>
         {!reducedMotion && state === 'typing' && sparkX !== null && cutNonce > 0 && (
-          <g key={`spark-${cutNonce}`} transform={`translate(${sparkX}, 24)`}>
+          <g key={`spark-${cutNonce}`} transform={`translate(${sparkX}, 25)`}>
+            <m.circle
+              r={15}
+              fill="#fde047"
+              initial={{ opacity: 0.72, scale: 0.25 }}
+              animate={{ opacity: 0, scale: 1.5 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.32, ease: 'easeOut' }}
+            />
             {SPARK_VECTORS.map((sp, i) => (
               <m.circle
                 key={i}
                 r={sp.r}
-                fill="#fde047"
+                fill="#fef08a"
                 stroke="#f59e0b"
-                strokeWidth="0.5"
-                initial={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                animate={{ opacity: 0, x: sp.x, y: sp.y, scale: 0.3 }}
+                strokeWidth="0.6"
+                initial={{ opacity: 1, x: 0, y: 0, scale: 1.1 }}
+                animate={{ opacity: 0, x: sp.x, y: sp.y, scale: 0.25 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.38, ease: 'easeOut' }}
+                transition={{ duration: 0.4, ease: 'easeOut' }}
               />
             ))}
           </g>
@@ -368,16 +382,29 @@ export const DefaultGoldPadlockSvg: React.FC<GoldPadlockSvgProps> = ({
           strokeWidth="1.2"
         />
 
-        {/* Corner Rivets */}
+        {/* Perimeter & Corner Micro-Rivets */}
         {[
           [30, 56],
+          [56, 54],
+          [82, 54],
+          [110, 54],
+          [138, 54],
+          [164, 54],
           [190, 56],
+          [26, 76],
+          [26, 98],
+          [194, 76],
+          [194, 98],
           [30, 124],
+          [56, 126],
+          [82, 126],
+          [138, 126],
+          [164, 126],
           [190, 124],
         ].map(([rx, ry], idx) => (
           <g key={idx}>
-            <circle cx={rx} cy={ry} r="3" fill={isError ? '#450a0a' : '#78350f'} opacity="0.55" />
-            <circle cx={rx - 0.6} cy={ry - 0.6} r="1.2" fill="#fef9c3" opacity="0.7" />
+            <circle cx={rx} cy={ry} r="2.2" fill={isError ? '#450a0a' : '#78350f'} opacity="0.52" />
+            <circle cx={rx - 0.5} cy={ry - 0.5} r="0.9" fill="#fef9c3" opacity="0.68" />
           </g>
         ))}
 
@@ -419,10 +446,22 @@ export const DefaultGoldPadlockSvg: React.FC<GoldPadlockSvgProps> = ({
 
             return (
               <g key={idx}>
+                {/* Individual recessed vertical pin channel */}
+                <rect
+                  x={cx - 7.5}
+                  y="66"
+                  width="15"
+                  height="40"
+                  rx="4.5"
+                  fill={isError ? '#3b0707' : '#09090b'}
+                  stroke={isError ? '#991b1b' : isSuccess ? '#15803d' : '#27272a'}
+                  strokeWidth="0.75"
+                />
+
                 {/* Digit label above its pin */}
                 <text
                   x={cx}
-                  y="73.5"
+                  y="74.5"
                   textAnchor="middle"
                   fill={isSuccess ? '#86efac' : isError ? '#fca5a5' : '#fef08a'}
                   fontSize="8.5"
@@ -589,54 +628,72 @@ export const VerifiedScallopedSeal: React.FC<VerifiedSealProps> = ({
   }, []);
 
   return (
-    <div className="relative flex h-24 w-24 items-center justify-center">
-      {!reducedMotion && (
-        <>
-          <m.span
-            aria-hidden="true"
-            initial={{ scale: 0.7, opacity: 0.65 }}
-            animate={{ scale: 1.65, opacity: 0 }}
-            transition={{ duration: 0.9, ease: 'easeOut' }}
-            style={{ borderColor: successColor }}
-            className="absolute inset-2 rounded-full border-2"
-          />
-          <m.span
-            aria-hidden="true"
-            initial={{ scale: 0.7, opacity: 0.5 }}
-            animate={{ scale: 1.95, opacity: 0 }}
-            transition={{ duration: 1.05, ease: 'easeOut', delay: 0.16 }}
-            style={{ borderColor: successColor }}
-            className="absolute inset-2 rounded-full border-2"
-          />
-        </>
-      )}
+    <div className="flex flex-col items-center">
+      <div className="relative flex h-24 w-24 items-center justify-center">
+        {!reducedMotion && (
+          <>
+            <m.span
+              aria-hidden="true"
+              initial={{ scale: 0.7, opacity: 0.65 }}
+              animate={{ scale: 1.65, opacity: 0 }}
+              transition={{ duration: 0.9, ease: 'easeOut' }}
+              style={{ borderColor: successColor }}
+              className="absolute inset-2 rounded-full border-2"
+            />
+            <m.span
+              aria-hidden="true"
+              initial={{ scale: 0.7, opacity: 0.5 }}
+              animate={{ scale: 1.95, opacity: 0 }}
+              transition={{ duration: 1.05, ease: 'easeOut', delay: 0.16 }}
+              style={{ borderColor: successColor }}
+              className="absolute inset-2 rounded-full border-2"
+            />
+          </>
+        )}
 
-      <m.svg
-        viewBox="0 0 80 80"
-        className="relative h-20 w-20 overflow-visible"
-        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.45, rotate: -15 }}
-        animate={{ opacity: 1, scale: 1, rotate: 0 }}
-        transition={
-          reducedMotion
-            ? { duration: 0.2 }
-            : { type: 'spring', stiffness: 360, damping: 20, delay: 0.12 }
-        }
-        aria-hidden="true"
+        <m.svg
+          viewBox="0 0 80 80"
+          className="relative h-20 w-20 overflow-visible drop-shadow-[0_10px_20px_rgba(22,163,74,0.28)]"
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.45, rotate: -15 }}
+          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          transition={
+            reducedMotion
+              ? { duration: 0.2 }
+              : { type: 'spring', stiffness: 360, damping: 20, delay: 0.12 }
+          }
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="seal-grad" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stopColor="#4ade80" />
+              <stop offset="55%" stopColor={successColor} />
+              <stop offset="100%" stopColor="#15803d" />
+            </radialGradient>
+          </defs>
+          <path d={rosettePath} fill="url(#seal-grad)" />
+          <circle cx="40" cy="40" r="22" fill="none" stroke="#ffffff" strokeOpacity="0.34" strokeWidth="1.5" />
+          <m.path
+            d="M 29.5 40.5 L 36.5 47.5 L 51 33"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="4.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            initial={reducedMotion ? { opacity: 1 } : { pathLength: 0 }}
+            animate={{ pathLength: 1 }}
+            transition={{ duration: 0.35, ease: 'easeOut', delay: 0.24 }}
+          />
+        </m.svg>
+      </div>
+
+      <m.span
+        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22, delay: 0.26 }}
+        className="mt-1 inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-xs font-semibold text-emerald-700"
       >
-        <path d={rosettePath} fill={successColor} />
-        <circle cx="40" cy="40" r="22" fill="none" stroke="#ffffff" strokeOpacity="0.28" strokeWidth="1.5" />
-        <m.path
-          d="M 29.5 40.5 L 36.5 47.5 L 51 33"
-          fill="none"
-          stroke="#ffffff"
-          strokeWidth="4.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={reducedMotion ? { opacity: 1 } : { pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 0.35, ease: 'easeOut', delay: 0.24 }}
-        />
-      </m.svg>
+        Verified
+      </m.span>
     </div>
   );
 };

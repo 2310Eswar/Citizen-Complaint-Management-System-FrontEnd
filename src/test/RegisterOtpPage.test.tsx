@@ -55,15 +55,16 @@ describe('RegisterOtpPage Validation & OTP States', () => {
     fireEvent.click(screen.getByRole('button', { name: /Send Verification OTP/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Verify 6-Digit OTP/i)).toBeInTheDocument();
+      expect(screen.getByText('Enter your code')).toBeInTheDocument();
     });
 
     const resendBtn = screen.getByTestId('resend-otp-btn');
     expect(resendBtn).toBeDisabled();
-    expect(resendBtn).toHaveTextContent(/Resend available in/i);
+    expect(resendBtn).toHaveTextContent(/Resend code in 60s/i);
 
-    fireEvent.change(screen.getByLabelText(/Verification Code/i), { target: { value: '123456' } });
-    fireEvent.click(screen.getByRole('button', { name: /Verify & Activate Account/i }));
+    fireEvent.paste(screen.getByLabelText(/Digit 1 of 6/i), {
+      clipboardData: { getData: () => '123456' },
+    });
 
     await waitFor(() => {
       expect(authApi.verifyOtp).toHaveBeenCalledWith({
@@ -71,7 +72,7 @@ describe('RegisterOtpPage Validation & OTP States', () => {
         otp: '123456',
         purpose: 'SIGNUP',
       });
-      expect(screen.getByText(/Account verified!/i)).toBeInTheDocument();
+      expect(screen.getByText("You're in")).toBeInTheDocument();
     });
   });
 });

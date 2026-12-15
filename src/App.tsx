@@ -191,9 +191,8 @@ const AnimatedRoutes: React.FC = () => {
                 </ProtectedRoute>
               }
             />
-            {import.meta.env.DEV && (
-              <Route path="/dev/otp-verify" element={<OtpVerifyDemoPage />} />
-            )}
+            <Route path="/otp-verify" element={<OtpVerifyDemoPage />} />
+            <Route path="/dev/otp-verify" element={<OtpVerifyDemoPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
