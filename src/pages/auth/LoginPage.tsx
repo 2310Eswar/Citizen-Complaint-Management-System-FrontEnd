@@ -63,8 +63,8 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto grid max-w-5xl items-stretch gap-6 py-8 lg:grid-cols-2">
-      <div className="civic-card flex flex-col justify-center p-6 sm:p-8">
+    <div className="mx-auto grid max-w-5xl items-stretch gap-6 py-4 sm:py-8 lg:grid-cols-2">
+      <div className="civic-card flex min-w-0 flex-col justify-center p-5 sm:p-8">
         <h1 className="font-display text-2xl font-extrabold tracking-tight text-ink">
           {t('auth.loginTitle')}
         </h1>

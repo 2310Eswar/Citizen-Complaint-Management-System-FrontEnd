@@ -78,6 +78,7 @@ export const CategoriesPanel: React.FC = () => {
           type="button"
           size="sm"
           variant="primary"
+          className="w-full sm:w-auto"
           onClick={() => {
             setEditing(null);
             setName('');
@@ -95,8 +96,8 @@ export const CategoriesPanel: React.FC = () => {
         <Skeleton className="h-48 w-full rounded-2xl" />
       ) : (
         <div className="civic-table-wrap">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
+          <table className="w-full text-left text-xs max-sm:block">
+            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
               <tr>
                 <th className="px-4 py-3 font-semibold">Category</th>
                 <th className="px-4 py-3 font-semibold">Department</th>
@@ -105,18 +106,18 @@ export const CategoriesPanel: React.FC = () => {
                 <th className="px-4 py-3 font-semibold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/70">
+            <tbody className="divide-y divide-border/70 max-sm:block max-sm:space-y-3 max-sm:divide-y-0 max-sm:p-3">
               {(catsPage?.content ?? []).map((c) => (
-                <tr key={c.id} className="transition-colors hover:bg-surface-muted/35">
-                  <td className="px-4 py-3 font-medium text-ink">{c.name}</td>
-                  <td className="px-4 py-3 text-ink-muted">{c.departmentName}</td>
-                  <td className="px-4 py-3 font-ticket">{c.defaultPriority}</td>
-                  <td className="px-4 py-3">
+                <tr key={c.id} className="transition-colors hover:bg-surface-muted/35 max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-[var(--border)] max-sm:bg-[var(--surface-2)]/45 max-sm:p-4">
+                  <td data-label="Category" className="px-4 py-3 font-medium text-ink max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{c.name}</td>
+                  <td data-label="Department" className="px-4 py-3 text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{c.departmentName}</td>
+                  <td data-label="Default priority" className="px-4 py-3 font-ticket max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{c.defaultPriority}</td>
+                  <td data-label="Status" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <span className={c.active ? 'inline-flex items-center rounded-full border border-success/40 bg-success-bg px-2.5 py-0.5 text-[11px] font-semibold text-success' : 'inline-flex items-center rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted'}>
                       {c.active ? 'Active' : 'Inactive'}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right space-x-2">
+                  <td className="px-4 py-3 text-right space-x-2 max-sm:mt-2 max-sm:flex max-sm:justify-end max-sm:border-t max-sm:border-border/50 max-sm:px-0 max-sm:pb-0 max-sm:pt-3">
                     <Button
                       type="button"
                       size="sm"
@@ -445,9 +446,9 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
                 e.preventDefault();
                 scaleMutation.mutate(Number(scaleInput));
               }}
-              className="flex items-end gap-2"
+              className="flex flex-col gap-3 sm:flex-row sm:items-end sm:gap-2"
             >
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <Input
                   id="sla-scale-input"
                   label="sla_time_scale (0.001 - 10.0)"
@@ -459,7 +460,7 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
                   onChange={(e) => setScaleInput(e.target.value)}
                 />
               </div>
-              <Button type="submit" variant="primary" loading={scaleMutation.isPending}>
+              <Button type="submit" variant="primary" loading={scaleMutation.isPending} className="w-full sm:w-auto">
                 Apply
               </Button>
             </form>
@@ -470,7 +471,7 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
               <Activity className="h-4 w-4 text-brand" aria-hidden="true" />
               <span>Scheduler health</span>
             </div>
-            <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="grid grid-cols-1 gap-2.5 text-xs sm:grid-cols-2">
               <div>Last run: <span className="font-ticket">{scheduler?.lastRunAt ? new Date(scheduler.lastRunAt).toLocaleTimeString() : 'Never'}</span></div>
               <div>Batch checked: <span className="font-ticket font-semibold">{scheduler?.lastBatchChecked ?? 0}</span></div>
               <div>75% / 90% warns: <span className="font-ticket font-semibold">{scheduler?.lastWarnings75Sent ?? 0} / {scheduler?.lastWarnings90Sent ?? 0}</span></div>
@@ -490,7 +491,7 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
               aria-label="Entity filter"
               value={entityType}
               onChange={(e) => { setAuditPage(0); setEntityType(e.target.value); }}
-              className="civic-select w-auto min-h-[38px] text-xs"
+              className="civic-select w-full min-h-[38px] text-xs sm:w-auto"
             >
               <option value="">{t('admin.audit.allEntities', 'All entities')}</option>
               <option value="USER">USER</option>
@@ -547,7 +548,7 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
           )}
 
           {(auditLog?.totalPages ?? 0) > 1 && (
-            <div className="flex justify-end gap-2">
+            <div className="flex flex-wrap justify-end gap-2">
               <Button type="button" size="sm" variant="secondary" disabled={auditLog?.first} onClick={() => setAuditPage((p) => p - 1)}>Previous</Button>
               <Button type="button" size="sm" variant="secondary" disabled={auditLog?.last} onClick={() => setAuditPage((p) => p + 1)}>Next</Button>
             </div>

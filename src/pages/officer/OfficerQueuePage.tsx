@@ -449,7 +449,7 @@ export const OfficerQueuePage: React.FC = () => {
   const listEpoch = `${ticketNo}-${scopeFilter}-${status}-${priority}-${wardId}-${categoryId}-${escalationLevel}-${page}`;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 py-6">
+    <div className="mx-auto max-w-6xl space-y-5 py-4 sm:space-y-6 sm:py-6">
       {/* Orchestrated step 1: Compact Pale-Aqua Hero Page Header */}
       <m.header
         {...ADMIN_SECTION_ENTER(0, reduce)}
@@ -477,7 +477,7 @@ export const OfficerQueuePage: React.FC = () => {
         </div>
 
         {/* Unified height workload filter buttons */}
-        <div className="relative z-10 flex flex-wrap items-center gap-2">
+        <div className="relative z-10 grid grid-cols-1 gap-2 min-[440px]:flex min-[440px]:flex-wrap min-[440px]:items-center">
           <Button
             type="button"
             size="sm"
@@ -1035,7 +1035,7 @@ export const OfficerQueuePage: React.FC = () => {
                                 ticket: item.ticketNo,
                               })}
                               title={t('common.copy', 'Copy')}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-ink-muted opacity-0 transition-opacity duration-150 hover:bg-surface-muted hover:text-ink focus-visible:opacity-100 group-hover/qcard:opacity-100"
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-full text-ink-muted opacity-0 transition-opacity duration-150 hover:bg-surface-muted hover:text-ink focus-visible:opacity-100 group-hover/qcard:opacity-100 max-sm:opacity-100"
                             >
                               {copiedId === item.id ? (
                                 <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
@@ -1121,7 +1121,7 @@ export const OfficerQueuePage: React.FC = () => {
                       </div>
 
                       <div
-                        className="flex flex-col items-start gap-3 lg:items-end"
+                        className="flex w-full flex-col items-start gap-3 lg:w-auto lg:items-end"
                         onClick={(e) => e.stopPropagation()}
                       >
                         {item.slaState && (
@@ -1144,7 +1144,7 @@ export const OfficerQueuePage: React.FC = () => {
                           </div>
                         )}
 
-                        <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                        <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:justify-end">
                           {canAccept && item.id && (
                             <Button
                               type="button"
@@ -1225,13 +1225,14 @@ export const OfficerQueuePage: React.FC = () => {
           </ul>
 
           {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
               <Button
                 type="button"
                 variant="secondary"
                 size="sm"
                 disabled={queuePage?.first}
                 onClick={() => setPage((p) => Math.max(0, p - 1))}
+                className="max-sm:px-3"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                 {t('common.previous', 'Previous')}
@@ -1248,6 +1249,7 @@ export const OfficerQueuePage: React.FC = () => {
                 size="sm"
                 disabled={queuePage?.last}
                 onClick={() => setPage((p) => p + 1)}
+                className="max-sm:px-3"
               >
                 {t('common.next', 'Next')}
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />

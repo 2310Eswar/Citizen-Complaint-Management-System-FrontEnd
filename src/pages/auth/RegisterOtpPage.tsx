@@ -169,19 +169,19 @@ export const RegisterOtpPage: React.FC = () => {
         </div>
 
         {/* Right Glassmorphic Auth Card */}
-        <div className="flex items-center md:col-span-7">
-          <div className="w-full rounded-[24px] border border-border/80 bg-[var(--shell)]/90 p-6 shadow-card backdrop-blur-xl dark:border-white/[0.1] sm:p-8">
+        <div className="flex min-w-0 items-center md:col-span-7">
+          <div className="w-full min-w-0 rounded-[24px] border border-border/80 bg-[var(--shell)]/90 p-4 shadow-card backdrop-blur-xl dark:border-white/[0.1] sm:p-8">
             {/* Step Progress Indicator (Register -> Verify -> Done) */}
-            <nav aria-label="Registration steps" className="mb-6">
-              <ol className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap">
+            <nav aria-label="Registration steps" className="mb-5 sm:mb-6">
+              <ol className="flex items-center justify-between gap-1.5 sm:gap-2">
                 {steps.map((s, idx) => {
                   const isDone = idx < activeStepIdx || Boolean(verifiedNotice);
                   const isCurrent = idx === activeStepIdx && !verifiedNotice;
                   return (
-                    <li key={s.key} className="flex flex-1 items-center gap-2 last:flex-none">
+                    <li key={s.key} className="flex flex-1 items-center gap-1.5 last:flex-none sm:gap-2">
                       <span
                         aria-current={isCurrent ? 'step' : undefined}
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors duration-200 ${
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold whitespace-nowrap transition-colors duration-200 sm:gap-1.5 sm:px-2.5 sm:text-xs ${
                           isDone
                             ? 'bg-success-bg text-success'
                             : isCurrent

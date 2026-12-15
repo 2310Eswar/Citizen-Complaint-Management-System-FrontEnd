@@ -671,8 +671,8 @@ export const ReportIssuePage: React.FC = () => {
             )}
           </div>
 
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Button type="button" variant="secondary" onClick={() => void handleCopyTicket()}>
+          <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
+            <Button type="button" variant="secondary" onClick={() => void handleCopyTicket()} className="w-full sm:w-auto">
               <Copy className="h-4 w-4" aria-hidden="true" />
               {t('report.copyTicket', 'Copy ticket')}
             </Button>
@@ -682,16 +682,17 @@ export const ReportIssuePage: React.FC = () => {
               loading={downloadingReceipt}
               data-testid="download-submission-btn"
               onClick={() => void handleDownloadSubmissionReceipt()}
+              className="w-full sm:w-auto"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               {t('report.downloadReceipt', 'Download complaint details')}
             </Button>
-            <Button type="button" variant="secondary" onClick={() => void handleShareTicket()}>
+            <Button type="button" variant="secondary" onClick={() => void handleShareTicket()} className="w-full sm:w-auto">
               <Share2 className="h-4 w-4" aria-hidden="true" />
               {t('report.shareTicket', 'Share')}
             </Button>
-            <Link to={`/citizen/complaints/${submittedResult.id}`}>
-              <Button variant="primary" className="civic-btn-shine">
+            <Link to={`/citizen/complaints/${submittedResult.id}`} className="w-full sm:w-auto">
+              <Button variant="primary" className="civic-btn-shine w-full sm:w-auto">
                 {t('report.viewComplaint', 'View complaint')}
               </Button>
             </Link>
@@ -725,7 +726,7 @@ export const ReportIssuePage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 py-6">
+    <div className="mx-auto max-w-3xl space-y-5 py-4 sm:space-y-6 sm:py-6">
       {/* Orchestrated step 1: Page Header + Draft indicator */}
       <m.header
         {...ADMIN_SECTION_ENTER(0, reduce)}
@@ -964,7 +965,7 @@ export const ReportIssuePage: React.FC = () => {
                   {t('report.searchAddressLabel', 'Address search')}
                 </label>
                 <form onSubmit={handleGeoSearch} className="flex items-center gap-2">
-                  <div className="relative flex min-h-[48px] flex-1 items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-4 transition-[border-color,box-shadow,background-color] duration-200 hover:border-border-strong focus-within:border-[var(--accent)] focus-within:bg-[var(--shell)] focus-within:ring-[3px] focus-within:ring-[var(--accent-soft)]">
+                  <div className="relative flex min-h-[48px] min-w-0 flex-1 items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-4 transition-[border-color,box-shadow,background-color] duration-200 hover:border-border-strong focus-within:border-[var(--accent)] focus-within:bg-[var(--shell)] focus-within:ring-[3px] focus-within:ring-[var(--accent-soft)]">
                     <Search className="mr-2.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
                     <input
                       id="geo-search"
@@ -1316,7 +1317,7 @@ export const ReportIssuePage: React.FC = () => {
                 {photoError && <p className="text-xs font-medium text-crimson">{photoError}</p>}
 
                 {photos.length > 0 && (
-                  <div className="grid grid-cols-3 gap-3 pt-2">
+                  <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
                     {photos.map((p) => (
                       <div
                         key={p.id}
@@ -1371,7 +1372,7 @@ export const ReportIssuePage: React.FC = () => {
                     />
                   </div>
                   <span
-                    className={`font-ticket text-xs ${
+                    className={`ml-auto font-ticket text-xs ${
                       descLen < 10 ? 'text-amber-text' : 'text-ink-muted'
                     }`}
                   >
@@ -1419,7 +1420,7 @@ export const ReportIssuePage: React.FC = () => {
                 </label>
               </div>
 
-              <div className="flex justify-between pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <Button
                   type="button"
                   variant="secondary"
@@ -1510,7 +1511,7 @@ export const ReportIssuePage: React.FC = () => {
                 </div>
               </dl>
 
-              <div className="flex justify-between pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                 <Button
                   type="button"
                   variant="secondary"

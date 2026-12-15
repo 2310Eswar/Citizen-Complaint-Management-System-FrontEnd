@@ -303,7 +303,7 @@ export const ComplaintDetailPage: React.FC = () => {
   const heroStatusGlow = STATUS_HERO_GLOW[effectiveStatus] ?? STATUS_HERO_GLOW.SUBMITTED;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-7 py-6">
+    <div className="mx-auto max-w-4xl space-y-5 py-4 sm:space-y-7 sm:py-6">
       <StickyMiniHeader
         visible={showStickyBar}
         ticketNo={complaint.ticketNo}
@@ -388,7 +388,7 @@ export const ComplaintDetailPage: React.FC = () => {
         />
 
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-          <div className="space-y-3">
+          <div className="min-w-0 flex-1 space-y-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="font-ticket text-2xl font-bold tracking-tight text-ink sm:text-[26px]">
                 {complaint.ticketNo}
@@ -431,9 +431,9 @@ export const ComplaintDetailPage: React.FC = () => {
                 </span>
               )}
               {rawAddress && (
-                <span className="inline-flex items-start gap-1.5">
+                <span className="inline-flex min-w-0 items-start gap-1.5">
                   <Navigation className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted/80" aria-hidden="true" />
-                  <span>
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">
                     {isLongAddress && !addressExpanded
                       ? `${rawAddress.slice(0, 68)}…`
                       : rawAddress}
@@ -768,7 +768,7 @@ export const ComplaintDetailPage: React.FC = () => {
                             </time>
                           )}
                         </div>
-                        <p className="whitespace-pre-wrap text-[15px] leading-relaxed text-ink">
+                        <p className="whitespace-pre-wrap break-words text-[15px] leading-relaxed text-ink [overflow-wrap:anywhere]">
                           {c.message}
                         </p>
                       </div>
@@ -823,7 +823,7 @@ export const ComplaintDetailPage: React.FC = () => {
                       <Send className="h-4 w-4" aria-hidden="true" />
                     )
                   }
-                  className="civic-btn-shine shrink-0"
+                  className="civic-btn-shine w-full shrink-0 sm:w-auto"
                 >
                   {t('detail.postComment', 'Post comment')}
                 </Button>

@@ -28,7 +28,7 @@ export const StickyMiniHeader: React.FC<StickyMiniHeaderProps> = ({
     <div
       aria-hidden={!visible}
       style={{ top: 'calc(var(--navbar-height, 68px) + 8px)' }}
-      className="pointer-events-none fixed inset-x-0 z-20 px-4 sm:px-6"
+      className="pointer-events-none fixed inset-x-0 z-20 px-3.5 sm:px-6"
     >
       <div className="mx-auto max-w-4xl">
         <AnimatePresence>
@@ -38,7 +38,7 @@ export const StickyMiniHeader: React.FC<StickyMiniHeaderProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: 0.2, ease: MOTION_EASE_OUT }}
-              className="pointer-events-auto flex flex-wrap items-center justify-between gap-3 rounded-full border border-border bg-[var(--shell)]/92 px-4 py-2 shadow-floating backdrop-blur-md dark:border-white/[0.12]"
+              className="pointer-events-auto flex flex-wrap items-center justify-between gap-2 rounded-[20px] border border-border bg-[var(--shell)]/92 px-3.5 py-2 shadow-floating backdrop-blur-md dark:border-white/[0.12] sm:gap-3 sm:rounded-full sm:px-4"
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 {ticketNo && (

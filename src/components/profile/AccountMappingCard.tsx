@@ -170,7 +170,7 @@ export const AccountMappingCard: React.FC<AccountMappingCardProps> = ({
                 onClick={() => void handleCopy('email', profile.email!)}
                 aria-label={t('profile.copyEmailAria', 'Copy email address')}
                 title={t('common.copy', 'Copy')}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-surface hover:text-ink focus-visible:opacity-100 group-hover/tile:opacity-100"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-surface hover:text-ink focus-visible:opacity-100 group-hover/tile:opacity-100 max-sm:opacity-100"
               >
                 {copiedField === 'email' ? (
                   <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
@@ -224,7 +224,7 @@ export const AccountMappingCard: React.FC<AccountMappingCardProps> = ({
                 onClick={() => void handleCopy('mobile', profile.mobile!)}
                 aria-label={t('profile.copyMobileAria', 'Copy mobile number')}
                 title={t('common.copy', 'Copy')}
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-surface hover:text-ink focus-visible:opacity-100 group-hover/tile:opacity-100"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-surface hover:text-ink focus-visible:opacity-100 group-hover/tile:opacity-100 max-sm:opacity-100"
               >
                 {copiedField === 'mobile' ? (
                   <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />

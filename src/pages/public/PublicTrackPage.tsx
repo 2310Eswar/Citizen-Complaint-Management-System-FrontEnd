@@ -30,8 +30,8 @@ export const PublicTrackPage: React.FC = () => {
   });
 
   return (
-    <div className="mx-auto max-w-lg space-y-5 py-8">
-      <div className="flex items-center justify-between">
+    <div className="mx-auto max-w-lg space-y-5 py-4 sm:py-8">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>{t('public.backHome', 'Back to home')}</span>
@@ -81,7 +81,7 @@ export const PublicTrackPage: React.FC = () => {
             finalBreached={Boolean(data.finalBreachAt)}
           />
 
-          <dl className="grid grid-cols-2 gap-3 border-t border-border pt-4 text-xs">
+          <dl className="grid grid-cols-1 gap-3 border-t border-border pt-4 text-xs sm:grid-cols-2">
             <div>
               <dt className="text-ink-muted">{t('public.filedAt', 'Filed')}</dt>
               <dd className="mt-0.5 font-medium text-ink">

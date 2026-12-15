@@ -130,8 +130,8 @@ export const DepartmentsPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="w-64">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <div className="w-full sm:w-64">
           <Input
             id="dept-search"
             label={t('common.search', 'Search')}
@@ -147,6 +147,7 @@ export const DepartmentsPanel: React.FC = () => {
           type="button"
           variant="primary"
           size="sm"
+          className="w-full sm:w-auto"
           onClick={() => {
             setConflictErr(null);
             setFormErr(null);
@@ -166,8 +167,8 @@ export const DepartmentsPanel: React.FC = () => {
         <Skeleton className="h-48 w-full rounded-2xl" />
       ) : (
         <div className="civic-table-wrap">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
+          <table className="w-full text-left text-xs max-sm:block">
+            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
               <tr>
                 <th className="px-4 py-3 font-semibold">Code</th>
                 <th className="px-4 py-3 font-semibold">Name</th>
@@ -176,18 +177,18 @@ export const DepartmentsPanel: React.FC = () => {
                 <th className="px-4 py-3 font-semibold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/70">
+            <tbody className="divide-y divide-border/70 max-sm:block max-sm:space-y-3 max-sm:divide-y-0 max-sm:p-3">
               {(data?.content ?? []).map((d) => (
-                <tr key={d.id} className="transition-colors hover:bg-surface-muted/35">
-                  <td className="px-4 py-3 font-ticket font-semibold">{d.code}</td>
-                  <td className="px-4 py-3 text-ink font-medium">{d.name}</td>
-                  <td className="px-4 py-3 text-ink-muted">{d.headOfficerName || '-'}</td>
-                  <td className="px-4 py-3">
+                <tr key={d.id} className="transition-colors hover:bg-surface-muted/35 max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-[var(--border)] max-sm:bg-[var(--surface-2)]/45 max-sm:p-4">
+                  <td data-label="Code" className="px-4 py-3 font-ticket font-semibold max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.code}</td>
+                  <td data-label="Name" className="px-4 py-3 text-ink font-medium max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.name}</td>
+                  <td data-label="Head" className="px-4 py-3 text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{d.headOfficerName || '-'}</td>
+                  <td data-label="Status" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <span className={d.active ? 'inline-flex items-center rounded-full border border-success/40 bg-success-bg px-2.5 py-0.5 text-[11px] font-semibold text-success' : 'inline-flex items-center rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted'}>
                       {d.active ? 'Active' : 'Inactive'}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-right space-x-2">
+                  <td className="px-4 py-3 text-right space-x-2 max-sm:mt-2 max-sm:flex max-sm:justify-end max-sm:border-t max-sm:border-border/50 max-sm:px-0 max-sm:pb-0 max-sm:pt-3">
                     <Button type="button" size="sm" variant="ghost" aria-label={`Edit ${d.name}`} onClick={() => openEdit(d)}>
                       <Edit2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </Button>
@@ -780,7 +781,7 @@ export const WardsPanel: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
         <div className="flex min-w-0 flex-1 flex-wrap items-end gap-3">
           {allUlbs.length > 0 && (
             <>
@@ -838,8 +839,8 @@ export const WardsPanel: React.FC = () => {
             />
           </div>
         </div>
-        <div className="shrink-0">
-          <Button type="button" variant="primary" size="sm" onClick={openCreateWard}>
+        <div className="w-full sm:w-auto sm:shrink-0">
+          <Button type="button" variant="primary" size="sm" onClick={openCreateWard} className="w-full sm:w-auto">
             <Plus className="h-4 w-4" aria-hidden="true" />
             {t('admin.addWard', 'Add ward')}
           </Button>
@@ -853,8 +854,8 @@ export const WardsPanel: React.FC = () => {
           ) : (
             <>
               <div className="civic-table-wrap">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
+                <table className="w-full text-left text-xs max-sm:block">
+                  <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Ward #</th>
                       <th className="px-4 py-3 font-semibold">Name</th>
@@ -862,10 +863,10 @@ export const WardsPanel: React.FC = () => {
                       <th className="px-4 py-3 font-semibold text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-border/70">
+                  <tbody className="divide-y divide-border/70 max-sm:block max-sm:space-y-3 max-sm:divide-y-0 max-sm:p-3">
                     {wards.length === 0 ? (
-                      <tr>
-                        <td colSpan={4} className="px-4 py-8 text-center text-ink-muted">
+                      <tr className="max-sm:block">
+                        <td colSpan={4} className="px-4 py-8 text-center text-ink-muted max-sm:block">
                           {t('admin.noWardsMatch', 'No wards match the selected filter.')}
                         </td>
                       </tr>
@@ -877,12 +878,12 @@ export const WardsPanel: React.FC = () => {
                           <tr
                             key={w.id}
                             onClick={() => setSelectedWard(w)}
-                            className={`cursor-pointer transition-colors hover:bg-surface-muted/40 ${
-                              isSelected ? 'bg-brand-soft/40' : ''
+                            className={`cursor-pointer transition-colors hover:bg-surface-muted/40 max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-[var(--border)] max-sm:bg-[var(--surface-2)]/45 max-sm:p-4 ${
+                              isSelected ? 'bg-brand-soft/40 max-sm:border-[var(--accent)]/45' : ''
                             }`}
                           >
-                            <td className="px-4 py-3 font-ticket font-semibold">{w.wardNumber}</td>
-                            <td className="px-4 py-3 font-medium text-ink">
+                            <td data-label="Ward #" className="px-4 py-3 font-ticket font-semibold max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{w.wardNumber}</td>
+                            <td data-label="Name" className="px-4 py-3 font-medium text-ink max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                               <div>
                                 <span>{w.name}</span>
                                 {isProtected && (
@@ -905,12 +906,13 @@ export const WardsPanel: React.FC = () => {
                               )}
                             </td>
                             <td
-                              className="px-4 py-3 font-ticket text-ink-muted"
+                              data-label="Area (sq km)"
+                              className="px-4 py-3 font-ticket text-ink-muted max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]"
                               title={w.areaSqKm != null ? `${w.areaSqKm} sq km` : undefined}
                             >
                               {w.areaSqKm != null ? Number(w.areaSqKm).toFixed(2) : '-'}
                             </td>
-                            <td className="px-4 py-3 text-right">
+                            <td className="px-4 py-3 text-right max-sm:mt-2 max-sm:flex max-sm:justify-end max-sm:border-t max-sm:border-border/50 max-sm:px-0 max-sm:pb-0 max-sm:pt-3">
                               {!isProtected && (
                                 <div className="inline-flex items-center justify-end gap-1">
                                   <Button
@@ -952,7 +954,7 @@ export const WardsPanel: React.FC = () => {
               </div>
 
               {totalPages > 1 && (
-                <div className="flex items-center justify-between text-xs text-ink-muted">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
                   <span>
                     Page {page + 1} of {totalPages} · {totalElements} wards
                   </span>
@@ -1056,7 +1058,7 @@ export const WardsPanel: React.FC = () => {
           )}
 
           {createOpen && allUlbs.length > 0 && (
-            <div className="grid grid-cols-2 gap-2 rounded-full border border-border bg-surface-muted/40 p-1">
+            <div className="grid grid-cols-1 gap-2 rounded-2xl border border-border bg-surface-muted/40 p-1 sm:grid-cols-2 sm:rounded-full">
               <button
                 type="button"
                 onClick={() => {
@@ -1452,7 +1454,7 @@ export const OfficersPanel: React.FC = () => {
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <Button type="button" size="sm" variant="primary" onClick={() => setCreateOpen(true)}>
+        <Button type="button" size="sm" variant="primary" onClick={() => setCreateOpen(true)} className="w-full sm:w-auto">
           <Plus className="h-4 w-4" aria-hidden="true" />
           Provision officer
         </Button>
@@ -1462,8 +1464,8 @@ export const OfficersPanel: React.FC = () => {
         <Skeleton className="h-48 w-full rounded-2xl" />
       ) : (
         <div className="civic-table-wrap">
-          <table className="w-full text-left text-xs">
-            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
+          <table className="w-full text-left text-xs max-sm:block">
+            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
               <tr>
                 <th className="px-4 py-3 font-semibold">Name</th>
                 <th className="px-4 py-3 font-semibold">Level</th>
@@ -1473,26 +1475,26 @@ export const OfficersPanel: React.FC = () => {
                 <th className="px-4 py-3 font-semibold text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/70">
+            <tbody className="divide-y divide-border/70 max-sm:block max-sm:space-y-3 max-sm:divide-y-0 max-sm:p-3">
               {(officersPage?.content ?? []).map((o) => (
-                <tr key={o.id} className="transition-colors hover:bg-surface-muted/35">
-                  <td className="px-4 py-3 font-medium text-ink">
+                <tr key={o.id} className="transition-colors hover:bg-surface-muted/35 max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-[var(--border)] max-sm:bg-[var(--surface-2)]/45 max-sm:p-4">
+                  <td data-label="Name" className="px-4 py-3 font-medium text-ink max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <div>{o.fullName}</div>
                     <div className="text-[11px] text-ink-muted">{o.designation}</div>
                   </td>
-                  <td className="px-4 py-3 font-ticket">
+                  <td data-label="Level" className="px-4 py-3 font-ticket max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand">
                       L{o.level}
                     </span>
                   </td>
-                  <td className="px-4 py-3">{o.departmentName}</td>
-                  <td className="px-4 py-3">{o.wardName ?? '-'}</td>
-                  <td className="px-4 py-3">
+                  <td data-label="Department" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{o.departmentName}</td>
+                  <td data-label="Ward" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:text-right max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">{o.wardName ?? '-'}</td>
+                  <td data-label="Status" className="px-4 py-3 max-sm:flex max-sm:items-center max-sm:justify-between max-sm:gap-3 max-sm:px-0 max-sm:py-1.5 max-sm:before:text-[11px] max-sm:before:font-semibold max-sm:before:uppercase max-sm:before:tracking-wider max-sm:before:text-ink-muted max-sm:before:content-[attr(data-label)]">
                     <span className={o.active ? 'inline-flex items-center rounded-full border border-success/40 bg-success-bg px-2.5 py-0.5 text-[11px] font-semibold text-success' : 'inline-flex items-center rounded-full border border-border bg-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-ink-muted'}>
                       {o.active ? 'Active' : 'Inactive'}
                     </span>
                   </td>
-                  <td className="px-3 py-2.5 text-right space-x-2">
+                  <td className="px-3 py-2.5 text-right space-x-2 max-sm:mt-2 max-sm:flex max-sm:justify-end max-sm:border-t max-sm:border-border/50 max-sm:px-0 max-sm:pb-0 max-sm:pt-3">
                     <Button
                       type="button"
                       size="sm"
@@ -1533,7 +1535,7 @@ export const OfficersPanel: React.FC = () => {
           <Input id="o-email" label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
           <Input id="o-mobile" label="Mobile" required value={mobile} onChange={(e) => setMobile(e.target.value)} placeholder="+919876543210" />
           <Input id="o-desig" label="Designation" required value={designation} onChange={(e) => setDesignation(e.target.value)} />
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-medium">Level</label>
               <select value={level} onChange={(e) => setLevel(e.target.value)} className="civic-select text-sm">

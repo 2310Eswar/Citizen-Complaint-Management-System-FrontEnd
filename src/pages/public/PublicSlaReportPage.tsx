@@ -25,7 +25,7 @@ export const PublicSlaReportPage: React.FC = () => {
   });
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 py-8">
+    <div className="mx-auto max-w-5xl space-y-6 py-4 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline">
@@ -50,7 +50,7 @@ export const PublicSlaReportPage: React.FC = () => {
         <Skeleton className="h-64 w-full" />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             <div className="civic-card p-4">
               <div className="text-xs text-ink-muted">{t('admin.slaCompliance', 'SLA compliance')}</div>
               <div className="mt-1 font-ticket text-2xl font-bold text-brand">

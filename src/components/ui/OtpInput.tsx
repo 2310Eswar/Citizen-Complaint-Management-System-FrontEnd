@@ -118,7 +118,7 @@ export const OtpInput: React.FC<OtpInputProps> = ({
   return (
     <div
       key={shakeKey}
-      className={`flex max-w-full flex-wrap items-center gap-2 sm:gap-2.5 ${
+      className={`grid w-full max-w-[348px] grid-cols-6 gap-1.5 sm:flex sm:max-w-full sm:flex-wrap sm:items-center sm:gap-2.5 ${
         error && !reduceMotion ? 'civic-otp-shake' : ''
       }`}
     >
@@ -148,8 +148,8 @@ export const OtpInput: React.FC<OtpInputProps> = ({
           onFocus={(e) => e.target.select()}
           className={`${
             size === 'lg'
-              ? 'h-[52px] w-[44px] rounded-[16px] border-2 text-2xl sm:h-[56px] sm:w-[52px]'
-              : 'h-12 w-11 rounded-[16px] border-2 text-xl sm:h-[52px] sm:w-12'
+              ? 'h-12 w-full rounded-[14px] border-2 text-xl sm:h-[56px] sm:w-[52px] sm:rounded-[16px] sm:text-2xl'
+              : 'h-11 w-full rounded-[14px] border-2 text-lg sm:h-[52px] sm:w-12 sm:rounded-[16px] sm:text-xl'
           } bg-[var(--surface-2)] text-center font-stat font-bold text-ink transition-[border-color,box-shadow,background-color,transform] duration-150 focus:scale-[1.03] focus:bg-[var(--shell)] focus:outline-none motion-reduce:transform-none ${
             error
               ? 'border-crimson ring-1 ring-crimson/35 focus:border-crimson focus:ring-crimson/40'

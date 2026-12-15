@@ -202,7 +202,7 @@ export const CitizenComplaintsPage: React.FC = () => {
   ).length;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-7 py-6">
+    <div className="mx-auto max-w-5xl space-y-6 py-4 sm:space-y-7 sm:py-6">
       {/* Orchestrated step 1: Pale-aqua Hero Panel */}
       <m.div {...ADMIN_SECTION_ENTER(0, reduce)}>
         <HeroPanel
@@ -261,7 +261,7 @@ export const CitizenComplaintsPage: React.FC = () => {
           className="civic-card grid gap-3 p-4 sm:grid-cols-12 sm:items-end"
         >
           <form onSubmit={handleSearchSubmit} className="flex items-end gap-2 sm:col-span-5">
-            <div className="flex-1 space-y-1.5">
+            <div className="min-w-0 flex-1 space-y-1.5">
               <label
                 htmlFor="ticket-search"
                 className="block text-xs font-semibold tracking-wide text-ink-muted"
@@ -321,9 +321,9 @@ export const CitizenComplaintsPage: React.FC = () => {
             </Button>
           </form>
 
-          {/* Horizontally scrollable filter dropdown row on mobile (<640px), grid columns on sm+ */}
-          <div className="admin-tabs-scroll flex snap-x gap-2.5 overflow-x-auto pb-0.5 sm:contents">
-            <div className="min-w-[165px] shrink-0 snap-start sm:col-span-3 sm:min-w-0">
+          {/* Responsive filter grid on mobile (<640px), 12-col grid on sm+ */}
+          <div className="grid grid-cols-1 gap-3 min-[440px]:grid-cols-2 sm:contents">
+            <div className="min-w-0 min-[440px]:col-span-2 sm:col-span-3">
               <Select
                 id="citizen-status-filter"
                 label={t('citizen.filterStatusLabel', 'Status')}
@@ -336,7 +336,7 @@ export const CitizenComplaintsPage: React.FC = () => {
               />
             </div>
 
-            <div className="min-w-[155px] shrink-0 snap-start sm:col-span-2 sm:min-w-0">
+            <div className="min-w-0 sm:col-span-2">
               <Select
                 id="citizen-sort-by"
                 label={t('citizen.sortByLabel', 'Sort by')}
@@ -349,7 +349,7 @@ export const CitizenComplaintsPage: React.FC = () => {
               />
             </div>
 
-            <div className="min-w-[155px] shrink-0 snap-start sm:col-span-2 sm:min-w-0">
+            <div className="min-w-0 sm:col-span-2">
               <Select
                 id="citizen-sort-direction"
                 label={t('citizen.sortDirectionLabel', 'Order')}
@@ -620,7 +620,7 @@ export const CitizenComplaintsPage: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-3.5">
+                        <div className="flex w-full items-center justify-between gap-3.5 border-t border-border/60 pt-3 sm:w-auto sm:justify-end sm:border-t-0 sm:pt-0 dark:border-white/[0.06]">
                           {item.slaState && (
                             <SLARing
                               slaState={item.slaState}
@@ -645,18 +645,19 @@ export const CitizenComplaintsPage: React.FC = () => {
             </ul>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <Button
                   type="button"
                   variant="secondary"
                   size="sm"
                   disabled={data?.first}
                   onClick={() => setPage((p) => Math.max(0, p - 1))}
+                  className="max-sm:px-3"
                 >
                   <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                   {t('common.previous', 'Previous')}
                 </Button>
-                <span className="rounded-full border border-border bg-surface/80 px-3.5 py-1 font-ticket text-xs text-ink-muted dark:border-white/[0.08]">
+                <span className="rounded-full border border-border bg-surface/80 px-3 py-1 font-ticket text-xs text-ink-muted dark:border-white/[0.08]">
                   {t('common.pageOf', 'Page {{page}} of {{total}}', {
                     page: page + 1,
                     total: totalPages,
@@ -668,6 +669,7 @@ export const CitizenComplaintsPage: React.FC = () => {
                   size="sm"
                   disabled={data?.last}
                   onClick={() => setPage((p) => p + 1)}
+                  className="max-sm:px-3"
                 >
                   {t('common.next', 'Next')}
                   <ChevronRight className="h-4 w-4" aria-hidden="true" />

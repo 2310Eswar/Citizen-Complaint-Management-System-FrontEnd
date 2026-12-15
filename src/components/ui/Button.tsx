@@ -54,7 +54,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={isDisabled}
         aria-busy={loading || undefined}
-        className={`group/btn inline-flex items-center justify-center gap-2 font-semibold tracking-[0.01em] transition-[transform,opacity,background-color,border-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0 disabled:active:scale-100 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+        className={`group/btn inline-flex max-w-full items-center justify-center gap-2 font-semibold tracking-[0.01em] transition-[transform,opacity,background-color,border-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:translate-y-0 disabled:active:scale-100 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
         {...rest}
       >
         {loading && !showCircleArrow ? (
@@ -62,7 +62,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           leftIcon && <span className="inline-flex shrink-0 items-center">{leftIcon}</span>
         )}
-        <span className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+        <span className="inline-flex items-center justify-center gap-1.5 text-center max-sm:whitespace-normal sm:whitespace-nowrap">
           {children}
         </span>
         {showCircleArrow && (

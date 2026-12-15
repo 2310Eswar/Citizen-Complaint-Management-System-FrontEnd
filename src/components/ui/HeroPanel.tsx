@@ -57,8 +57,8 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
         />
       </svg>
 
-      <div className="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl space-y-3">
+      <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        <div className="min-w-0 max-w-2xl space-y-3">
           <div className="flex flex-wrap items-center gap-2.5">
             {tagline && <span className="civic-tagline">{tagline}</span>}
             {badge}
@@ -69,7 +69,7 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: MOTION_EASE_OUT }}
           >
-            <h1 className="font-display text-3xl font-extrabold leading-[1.12] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[44px]">
+            <h1 className="font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-ink break-words sm:text-4xl lg:text-[44px]">
               {title}
             </h1>
           </m.div>
@@ -85,7 +85,11 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
             </m.p>
           )}
 
-          {actions && <div className="flex flex-wrap items-center gap-3 pt-1">{actions}</div>}
+          {actions && (
+            <div className="flex flex-col items-stretch gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              {actions}
+            </div>
+          )}
         </div>
 
         {showCivicTiles && (

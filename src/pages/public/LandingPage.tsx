@@ -71,7 +71,7 @@ export const LandingPage: React.FC = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 py-6">
+    <div className="mx-auto max-w-6xl space-y-8 py-4 sm:space-y-10 sm:py-6">
       <HeroPanel
         tagline={t('public.heroTagline', 'Municipal Civic Resolution')}
         title={t('public.heroTitle', 'Report civic issues and track every SLA deadline.')}
@@ -82,18 +82,18 @@ export const LandingPage: React.FC = () => {
         showCivicTiles
         actions={
           <>
-            <Link to="/citizen/report">
-              <Button variant="primary">
+            <Link to="/citizen/report" className="w-full sm:w-auto">
+              <Button variant="primary" className="w-full sm:w-auto">
                 <FilePlus2 className="h-4 w-4" aria-hidden="true" />
                 {t('citizen.reportIssueCta', 'Report an issue')}
               </Button>
             </Link>
-            <Link to="/public/sla-report">
-              <Button variant="secondary">
+            <Link to="/public/sla-report" className="w-full sm:w-auto">
+              <Button variant="secondary" className="w-full sm:w-auto">
                 {t('public.viewSlaReport', 'Public SLA report')}
               </Button>
             </Link>
-            <Link to="/help" className="civic-text-link px-2 text-sm">
+            <Link to="/help" className="civic-text-link inline-flex min-h-[44px] items-center justify-center gap-1.5 px-2 text-sm sm:justify-start">
               <HelpCircle className="h-4 w-4 text-[var(--accent-solid)]" aria-hidden="true" />
               <span>{t('public.helpLink', 'Help & privacy')}</span>
             </Link>
@@ -105,7 +105,7 @@ export const LandingPage: React.FC = () => {
             onSubmit={handleTrack}
             className="flex max-w-xl flex-col gap-3 rounded-[22px] border border-border bg-[var(--shell)]/92 p-4 shadow-card backdrop-blur-md sm:flex-row sm:items-end sm:px-5"
           >
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <Input
                 id="landing-track-token"
                 label={t(TRACK_BAR_LABEL, 'Track a complaint by token')}
@@ -114,7 +114,7 @@ export const LandingPage: React.FC = () => {
                 placeholder="demo-track-1"
               />
             </div>
-            <Button type="submit" variant="primary" className="shrink-0">
+            <Button type="submit" variant="primary" className="w-full shrink-0 sm:w-auto">
               <Search className="h-4 w-4" aria-hidden="true" />
               {t('public.trackButton', 'Track')}
             </Button>

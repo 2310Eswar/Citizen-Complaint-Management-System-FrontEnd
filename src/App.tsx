@@ -200,11 +200,11 @@ const AnimatedRoutes: React.FC = () => {
 
 export const AppRoutes: React.FC = () => {
   return (
-    <div className="min-h-screen px-0 pt-2 text-ink sm:px-5 sm:py-6 md:px-7">
+    <div className="min-h-screen px-0 text-ink sm:px-5 sm:py-6 md:px-7">
       <div className="civic-shell">
         <AppHeader />
         <OfflineBanner />
-        <main id="main-content" className="flex-1 px-4 pb-12 sm:px-8">
+        <main id="main-content" className="flex-1 px-3.5 pb-10 sm:px-8 sm:pb-12">
           <ErrorBoundary>
             <AnimatedRoutes />
           </ErrorBoundary>

@@ -215,7 +215,7 @@ export const QrCodeSlot: React.FC<QrCodeSlotProps> = ({
         </button>
 
         {/* Right column: title, helper text, copyable ticket, shared download & guarded regenerate */}
-        <div className="flex-1 space-y-3">
+        <div className="min-w-0 flex-1 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-base font-semibold text-ink">
               <QrCode className="h-4.5 w-4.5 text-[var(--accent-solid)]" aria-hidden="true" />

@@ -500,7 +500,7 @@ export const OfficerWorkspacePage: React.FC = () => {
   const isInternalMode = commentVis === 'INTERNAL';
 
   return (
-    <div className="mx-auto max-w-5xl space-y-7 py-6">
+    <div className="mx-auto max-w-5xl space-y-5 py-4 sm:space-y-7 sm:py-6">
       <StickyMiniHeader
         visible={showStickyBar}
         ticketNo={complaint.ticketNo}
@@ -535,7 +535,7 @@ export const OfficerWorkspacePage: React.FC = () => {
         className="civic-hero scroll-mt-[calc(var(--navbar-height,68px)+60px)] space-y-4 p-5 sm:p-7"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2">
+          <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-2.5">
               <h1 className="font-ticket text-2xl font-bold tracking-tight text-ink">
                 {complaint.ticketNo}
@@ -1084,7 +1084,7 @@ export const OfficerWorkspacePage: React.FC = () => {
           </div>
 
           {/* Tidy metadata summary using existing fields only */}
-          <dl className="grid grid-cols-2 gap-3 border-t border-border/70 pt-4 text-xs dark:border-white/[0.08]">
+          <dl className="grid grid-cols-1 gap-3 border-t border-border/70 pt-4 text-xs sm:grid-cols-2 dark:border-white/[0.08]">
             {complaint.priority && (
               <div className="space-y-0.5">
                 <dt className="flex items-center gap-1 text-ink-muted">
@@ -1319,7 +1319,7 @@ export const OfficerWorkspacePage: React.FC = () => {
                     <Send className="h-4 w-4" aria-hidden="true" />
                   )
                 }
-                className="civic-btn-shine shrink-0"
+                className="civic-btn-shine w-full shrink-0 sm:w-auto"
               >
                 {t('detail.postComment', 'Post comment')}
               </Button>

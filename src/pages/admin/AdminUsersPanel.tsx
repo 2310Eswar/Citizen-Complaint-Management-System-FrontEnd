@@ -864,7 +864,7 @@ export const AdminUsersPanel: React.FC = () => {
 
       {/* Server-side pagination */}
       {(usersPage?.totalPages ?? 0) > 1 && (
-        <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
           <span className="font-ticket">
             {(usersPage?.page ?? 0) + 1} / {usersPage?.totalPages ?? 1}
           </span>
