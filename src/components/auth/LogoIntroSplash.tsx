@@ -150,7 +150,8 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
       aria-modal="true"
       aria-label="CivicCare intro animation"
       style={{
-        background: 'linear-gradient(135deg, #e2e5e4 0%, #d9dadb 50%, #d3d3d3 100%)',
+        background:
+          'radial-gradient(ellipse 92% 64% at 50% 48%, #f1f2f2 0%, #e5e6e6 52%, #d6d7d7 100%)',
       }}
       className={`fixed inset-0 z-[9999] h-[100dvh] w-screen overflow-hidden transition-opacity duration-[350ms] ease-out ${
         fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
@@ -168,7 +169,7 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
         onTimeUpdate={handlePlaying}
         onEnded={beginExit}
         onError={beginExit}
-        className="h-full w-full select-none object-contain sm:object-cover"
+        className="civic-intro-video h-full w-full select-none object-contain sm:object-cover"
         aria-label="Citizen Complaint Platform logo animation"
       />
     </div>

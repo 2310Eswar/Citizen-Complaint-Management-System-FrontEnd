@@ -552,6 +552,26 @@
   animation: civic-pin-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s 1 forwards;
 }
 
+@media (max-width: 639px) {
+  .civic-intro-video {
+    transform: scale(1.12);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 22%,
+      #000 78%,
+      transparent 100%
+    );
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .civic-btn-shine::before { display: none; }
   .civic-float-subtle,
