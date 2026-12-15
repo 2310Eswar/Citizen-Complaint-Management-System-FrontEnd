@@ -1,5 +1,5 @@
-import React, { Suspense, lazy, useCallback, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m } from 'motion/react';
 import { AuthProvider, useAuth } from '@/context/AuthContext';
@@ -204,19 +204,16 @@ const AnimatedRoutes: React.FC = () => {
 
 export const AppRoutes: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const initialPathnameRef = useRef(location.pathname);
 
-  const [showIntro, setShowIntro] = useState<boolean>(() => {
-    if (hasSeenLogoIntro()) return false;
-    return location.pathname === '/' || location.pathname === '/login';
-  });
+  const [showIntro, setShowIntro] = useState<boolean>(() => !hasSeenLogoIntro());
 
-  const handleIntroExitStart = useCallback(() => {
-    if (!isAuthenticated && location.pathname !== '/login') {
-      navigate('/login', { replace: true });
+  // Skip intro on route changes after initial mount
+  useEffect(() => {
+    if (location.pathname !== initialPathnameRef.current && showIntro) {
+      setShowIntro(false);
     }
-  }, [isAuthenticated, location.pathname, navigate]);
+  }, [location.pathname, showIntro]);
 
   const handleIntroExitComplete = useCallback(() => {
     setShowIntro(false);
@@ -224,12 +221,7 @@ export const AppRoutes: React.FC = () => {
 
   return (
     <div className="min-h-screen px-0 text-ink sm:px-5 sm:py-6 md:px-7">
-      {showIntro && !isAuthenticated && (
-        <LogoIntroSplash
-          onExitStart={handleIntroExitStart}
-          onExitComplete={handleIntroExitComplete}
-        />
-      )}
+      {showIntro && <LogoIntroSplash onExitComplete={handleIntroExitComplete} />}
       <div className="civic-shell">
         <AppHeader />
         <OfflineBanner />

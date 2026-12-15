@@ -4,10 +4,18 @@ import { ArrowRight } from 'lucide-react';
 export const INTRO_SEEN_STORAGE_KEY = 'civiccare_intro_seen';
 const AUTOPLAY_BLOCKED_FALLBACK_MS = 3000;
 const MAX_PLAYBACK_SAFETY_MS = 12000;
-const FADE_OUT_DURATION_MS = 500;
+const FADE_OUT_DURATION_MS = 350;
+
+export function prefersReducedMotionIntro(): boolean {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false;
+  }
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 export function hasSeenLogoIntro(): boolean {
   if (typeof window === 'undefined') return true;
+  if (prefersReducedMotionIntro()) return true;
   try {
     return window.sessionStorage.getItem(INTRO_SEEN_STORAGE_KEY) === '1';
   } catch {
@@ -25,22 +33,25 @@ export function markLogoIntroSeen(): void {
 }
 
 export interface LogoIntroSplashProps {
-  /** Called immediately when exiting so the parent can navigate to /login beneath the fade */
-  onExitStart: () => void;
-  /** Called after the 500ms CSS fade-out completes so the overlay unmounts */
+  /** Called immediately when exiting starts */
+  onExitStart?: () => void;
+  /** Called after the 350ms CSS fade-out completes so the overlay unmounts */
   onExitComplete: () => void;
   /** Optional src override for tests */
   videoSrc?: string;
+  /** Optional poster override for tests */
+  posterSrc?: string;
 }
 
 /**
- * Full-screen white splash intro playing /assets/logo-intro.mp4 once per browser session,
- * fading cleanly into /login on completion, Skip click, or 3s autoplay-blocked fallback.
+ * Full-screen edge-to-edge intro overlay playing /assets/logo-intro.mp4 once per session,
+ * with scroll lock, Escape/Enter + Skip button dismissal, and 350ms CSS fade-out.
  */
 export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
   onExitStart,
   onExitComplete,
   videoSrc = '/assets/logo-intro.mp4',
+  posterSrc = '/assets/logo-intro-poster.jpg',
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const exitedRef = useRef(false);
@@ -52,13 +63,52 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
     if (exitedRef.current) return;
     exitedRef.current = true;
     markLogoIntroSeen();
-    onExitStart();
+    onExitStart?.();
     setFadingOut(true);
     fadeTimerRef.current = window.setTimeout(() => {
       onExitComplete();
     }, FADE_OUT_DURATION_MS);
   }, [onExitComplete, onExitStart]);
 
+  // Skip immediately on mount if user prefers reduced motion
+  useEffect(() => {
+    if (prefersReducedMotionIntro()) {
+      markLogoIntroSeen();
+      onExitStart?.();
+      onExitComplete();
+      return undefined;
+    }
+    return undefined;
+  }, [onExitComplete, onExitStart]);
+
+  // Lock page scroll while the intro is visible and restore it afterwards
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+
+    return () => {
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+    };
+  }, []);
+
+  // Keyboard shortcuts: Escape or Enter skips the intro
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' || e.key === 'Enter') {
+        e.preventDefault();
+        beginExit();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [beginExit]);
+
+  // Cleanup fade timer on unmount
   useEffect(() => {
     return () => {
       if (fadeTimerRef.current !== null) {
@@ -67,6 +117,7 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
     };
   }, []);
 
+  // Autoplay + 3s blocked/error failsafe
   useEffect(() => {
     const videoEl = videoRef.current;
     if (videoEl) {
@@ -85,14 +136,12 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
       }
     }
 
-    // Fallback timeout of 3 seconds if autoplay is blocked or fails to begin playback
     const blockedTimer = window.setTimeout(() => {
       if (!playingStartedRef.current) {
         beginExit();
       }
     }, AUTOPLAY_BLOCKED_FALLBACK_MS);
 
-    // Absolute safety timeout in case video stalls mid-playback
     const safetyTimer = window.setTimeout(() => {
       beginExit();
     }, MAX_PLAYBACK_SAFETY_MS);
@@ -113,13 +162,17 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="CivicCare intro animation"
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#FFFFFF] p-6 transition-opacity duration-500 ease-out ${
+      style={{
+        background: 'linear-gradient(135deg, #e2e5e4 0%, #d9dadb 50%, #d3d3d3 100%)',
+      }}
+      className={`fixed inset-0 z-[9999] h-[100dvh] w-screen overflow-hidden transition-opacity duration-[350ms] ease-out ${
         fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
     >
       <video
         ref={videoRef}
         src={videoSrc}
+        poster={posterSrc}
         autoPlay
         muted
         playsInline
@@ -128,17 +181,21 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
         onTimeUpdate={handlePlaying}
         onEnded={beginExit}
         onError={beginExit}
-        className="h-auto w-full max-w-xs select-none object-contain md:max-w-md"
+        className="h-full w-full select-none object-contain sm:object-cover"
         aria-label="Citizen Complaint Platform logo animation"
       />
 
       <button
         type="button"
         onClick={beginExit}
-        className="fixed bottom-6 right-6 inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/90 px-4 py-2 text-xs font-semibold text-slate-600 shadow-xs backdrop-blur transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        style={{
+          bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
+          right: 'max(1.25rem, env(safe-area-inset-right))',
+        }}
+        className="fixed z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-slate-900/15 bg-white/60 px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-colors hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
       >
         <span>Skip</span>
-        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
     </div>
   );

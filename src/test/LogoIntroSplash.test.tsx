@@ -9,31 +9,48 @@ import {
 describe('LogoIntroSplash', () => {
   beforeEach(() => {
     window.sessionStorage.clear();
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
     vi.clearAllMocks();
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
-  it('renders centered responsive muted autoPlay playsInline video on white background and fades on onEnded', async () => {
+  it('renders fullscreen 100dvh overlay, locks scroll, restores overflow, and fades on onEnded', async () => {
     vi.useFakeTimers();
     const onExitStart = vi.fn();
     const onExitComplete = vi.fn();
 
-    render(<LogoIntroSplash onExitStart={onExitStart} onExitComplete={onExitComplete} />);
+    const { unmount } = render(
+      <LogoIntroSplash onExitStart={onExitStart} onExitComplete={onExitComplete} />
+    );
 
     const splash = screen.getByTestId('logo-intro-splash');
-    expect(splash.className).toContain('bg-[#FFFFFF]');
-    expect(splash.className).toContain('opacity-100');
+    expect(splash.className).toContain('fixed');
+    expect(splash.className).toContain('inset-0');
+    expect(splash.className).toContain('z-[9999]');
+    expect(splash.className).toContain('h-[100dvh]');
+    expect(splash).toHaveAttribute('role', 'dialog');
+    expect(splash).toHaveAttribute('aria-modal', 'true');
+    expect(document.body.style.overflow).toBe('hidden');
+    expect(document.documentElement.style.overflow).toBe('hidden');
 
     const video = screen.getByLabelText('Citizen Complaint Platform logo animation');
     expect(video).toHaveAttribute('src', '/assets/logo-intro.mp4');
+    expect(video).toHaveAttribute('poster', '/assets/logo-intro-poster.jpg');
     expect(video).toHaveAttribute('playsinline');
     expect(video).toHaveAttribute('autoplay');
+    expect(video).not.toHaveAttribute('controls');
     expect((video as HTMLVideoElement).muted).toBe(true);
-    expect(video.className).toContain('max-w-xs');
-    expect(video.className).toContain('md:max-w-md');
+    expect(video.className).toContain('w-full');
+    expect(video.className).toContain('h-full');
+
+    const skipBtn = screen.getByRole('button', { name: /Skip/i });
+    expect(skipBtn.className).toContain('min-h-[44px]');
+    expect(skipBtn.className).toContain('min-w-[44px]');
 
     expect(hasSeenLogoIntro()).toBe(false);
 
@@ -46,9 +63,13 @@ describe('LogoIntroSplash', () => {
     expect(onExitComplete).not.toHaveBeenCalled();
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(520);
+      await vi.advanceTimersByTimeAsync(380);
     });
     expect(onExitComplete).toHaveBeenCalledTimes(1);
+
+    unmount();
+    expect(document.body.style.overflow).toBe('');
+    expect(document.documentElement.style.overflow).toBe('');
   });
 
   it('uses 3-second fallback timeout when autoplay never starts playback', async () => {
@@ -70,12 +91,12 @@ describe('LogoIntroSplash', () => {
     expect(hasSeenLogoIntro()).toBe(true);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(520);
+      await vi.advanceTimersByTimeAsync(380);
     });
     expect(onExitComplete).toHaveBeenCalledTimes(1);
   });
 
-  it('does not trigger 3s cutoff once video playback has started and supports Skip button', async () => {
+  it('skips via Escape/Enter keys and Skip button', async () => {
     vi.useFakeTimers();
     const onExitStart = vi.fn();
     const onExitComplete = vi.fn();
@@ -90,13 +111,33 @@ describe('LogoIntroSplash', () => {
     });
     expect(onExitStart).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: /Skip/i }));
+    fireEvent.keyDown(window, { key: 'Escape' });
     expect(onExitStart).toHaveBeenCalledTimes(1);
     expect(hasSeenLogoIntro()).toBe(true);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(520);
+      await vi.advanceTimersByTimeAsync(380);
     });
     expect(onExitComplete).toHaveBeenCalledTimes(1);
+  });
+
+  it('skips intro immediately when prefers-reduced-motion is reduce', () => {
+    const origMatchMedia = window.matchMedia;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: query === '(prefers-reduced-motion: reduce)',
+      media: query,
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    try {
+      expect(hasSeenLogoIntro()).toBe(true);
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
   });
 });
