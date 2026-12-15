@@ -430,4 +430,28 @@ describe('Google Maps migration layer', () => {
     const overlay = screen.getByTestId('app-map-all-wards');
     expect(overlay).toHaveAttribute('data-count', '2');
   });
+
+  it('toggles between Map (roadmap) and Satellite (hybrid) view without remounting the map', () => {
+    vi.stubEnv('VITE_GOOGLE_MAPS_API_KEY', 'AIzaTestKeyForMapToggle');
+
+    render(<AppMap center={{ lat: 13.0827, lng: 80.2707 }} />, { wrapper });
+
+    const canvas = screen.getByTestId('app-map-canvas');
+    expect(canvas).toHaveAttribute('data-map-type', 'roadmap');
+    expect(lastMapProps?.mapTypeId).toBe('roadmap');
+    expect(mapMountCount).toBe(1);
+
+    const satBtn = screen.getByRole('button', { name: /Satellite/i });
+    fireEvent.click(satBtn);
+
+    expect(canvas).toHaveAttribute('data-map-type', 'hybrid');
+    expect(lastMapProps?.mapTypeId).toBe('hybrid');
+    expect(satBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(mapMountCount).toBe(1);
+
+    const mapBtn = screen.getByRole('button', { name: /^Map$/i });
+    fireEvent.click(mapBtn);
+    expect(canvas).toHaveAttribute('data-map-type', 'roadmap');
+    expect(lastMapProps?.mapTypeId).toBe('roadmap');
+  });
 });

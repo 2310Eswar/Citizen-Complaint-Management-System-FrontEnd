@@ -20,7 +20,7 @@ import {
   useMapsLibrary,
 } from '@vis.gl/react-google-maps';
 import { MarkerClusterer, SuperClusterAlgorithm } from '@googlemaps/markerclusterer';
-import { AlertTriangle, Crosshair, MapPin, Minus, Plus, RefreshCw, WifiOff } from 'lucide-react';
+import { AlertTriangle, Crosshair, Globe, Map as MapIcon, MapPin, Minus, Plus, RefreshCw, WifiOff } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/context/ThemeContext';
 import { Button } from '@/components/ui/Button';
@@ -103,6 +103,65 @@ const MapCameraSync: React.FC<{ center: LatLngLiteral; zoom: number }> = ({ cent
   return null;
 };
 
+export type AppMapType = 'roadmap' | 'hybrid';
+
+const MapTypeSync: React.FC<{ mapType: AppMapType }> = ({ mapType }) => {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map) return;
+    const typedMap = map as unknown as { setMapTypeId?: (id: string) => void };
+    if (typeof typedMap.setMapTypeId === 'function') {
+      typedMap.setMapTypeId(mapType);
+    }
+  }, [map, mapType]);
+
+  return null;
+};
+
+const MapTypeTogglePill: React.FC<{
+  mapType: AppMapType;
+  onChange: (next: AppMapType) => void;
+}> = ({ mapType, onChange }) => {
+  const { t } = useTranslation();
+
+  return (
+    <div
+      role="group"
+      aria-label={t('map.mapTypeGroup', 'Map view mode')}
+      className="pointer-events-auto absolute left-3 top-3 z-20 inline-flex items-center rounded-full border border-border bg-surface/90 p-0.5 shadow-floating backdrop-blur-md dark:border-white/[0.1]"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        type="button"
+        aria-pressed={mapType === 'roadmap'}
+        onClick={() => onChange('roadmap')}
+        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+          mapType === 'roadmap'
+            ? 'bg-[var(--accent-solid)] text-white shadow-xs'
+            : 'text-ink-muted hover:text-ink'
+        }`}
+      >
+        <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{t('map.roadmapView', 'Map')}</span>
+      </button>
+      <button
+        type="button"
+        aria-pressed={mapType === 'hybrid'}
+        onClick={() => onChange('hybrid')}
+        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors ${
+          mapType === 'hybrid'
+            ? 'bg-[var(--accent-solid)] text-white shadow-xs'
+            : 'text-ink-muted hover:text-ink'
+        }`}
+      >
+        <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+        <span>{t('map.satelliteView', 'Satellite')}</span>
+      </button>
+    </div>
+  );
+};
+
 const ApiFailureObserver: React.FC<{ onFailure: (reason: MapFailureReason) => void }> = ({
   onFailure,
 }) => {
@@ -131,6 +190,8 @@ export interface AppMapProps {
   zoom?: number;
   interactive?: boolean;
   showZoomControls?: boolean;
+  showMapTypeControl?: boolean;
+  defaultMapType?: AppMapType;
   heightClassName?: string;
   className?: string;
   ariaLabel?: string;
@@ -236,6 +297,8 @@ export const AppMap: React.FC<AppMapProps> = ({
   zoom = 15,
   interactive = true,
   showZoomControls = false,
+  showMapTypeControl = true,
+  defaultMapType = 'roadmap',
   heightClassName = 'h-72 sm:h-80',
   className = '',
   ariaLabel,
@@ -260,6 +323,7 @@ export const AppMap: React.FC<AppMapProps> = ({
   const [providerAttempt, setProviderAttempt] = useState(0);
   const [tilesReady, setTilesReady] = useState(false);
   const [mockZoom, setMockZoom] = useState(zoom);
+  const [mapType, setMapType] = useState<AppMapType>(defaultMapType);
 
   // Freeze initial camera props so parent state changes never re-create the Map instance
   const initialCenterRef = useRef<LatLngLiteral>(center);
@@ -314,9 +378,12 @@ export const AppMap: React.FC<AppMapProps> = ({
       <AppMapInternalContext.Provider value={{ mockMode: true, hasMapId: cfg.hasMapId }}>
         <div
           data-testid="app-map-canvas"
+          data-map-type={mapType}
           role="application"
           aria-label={label}
-          className={`relative overflow-hidden rounded-[20px] border border-border bg-surface-muted shadow-card transition-[height] duration-300 ease-out dark:border-white/[0.08] ${heightClassName} ${className}`}
+          className={`relative overflow-hidden rounded-[20px] border border-border shadow-card transition-[height,background-color] duration-300 ease-out dark:border-white/[0.08] ${
+            mapType === 'hybrid' ? 'bg-slate-900 text-white' : 'bg-surface-muted'
+          } ${heightClassName} ${className}`}
           onClick={(e) => {
             if (!interactive || !onClick) return;
             const rect = e.currentTarget.getBoundingClientRect();
@@ -327,6 +394,7 @@ export const AppMap: React.FC<AppMapProps> = ({
           }}
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,77,28,0.08),transparent_70%)]" />
+          {showMapTypeControl && <MapTypeTogglePill mapType={mapType} onChange={setMapType} />}
           {children}
           {overlayTopRight && (
             <div
@@ -385,6 +453,7 @@ export const AppMap: React.FC<AppMapProps> = ({
     <AppMapInternalContext.Provider value={{ mockMode: false, hasMapId: cfg.hasMapId }}>
       <div
         data-testid="app-map-canvas"
+        data-map-type={mapType}
         role="region"
         aria-label={label}
         className={`relative overflow-hidden rounded-[20px] border border-border bg-surface-muted shadow-card transition-[height] duration-300 ease-out dark:border-white/[0.08] ${heightClassName} ${className}`}
@@ -402,10 +471,11 @@ export const AppMap: React.FC<AppMapProps> = ({
           <GoogleMapCanvas
             defaultCenter={initialCenterRef.current}
             defaultZoom={initialZoomRef.current}
+            mapTypeId={mapType}
             mapId={cfg.hasMapId ? cfg.mapId : undefined}
             colorScheme={resolvedTheme === 'dark' ? ColorScheme.DARK : ColorScheme.LIGHT}
             styles={
-              !cfg.hasMapId
+              mapType === 'roadmap' && !cfg.hasMapId
                 ? resolvedTheme === 'dark'
                   ? DARK_GREEN_MAP_STYLE
                   : LIGHT_STONE_MAP_STYLE
@@ -426,10 +496,13 @@ export const AppMap: React.FC<AppMapProps> = ({
             }}
           >
             <MapCameraSync center={center} zoom={zoom} />
+            <MapTypeSync mapType={mapType} />
             {showZoomControls && <AppMapZoomOverlay extraRight={overlayBottomRight} />}
             {children}
           </GoogleMapCanvas>
         </APIProvider>
+
+        {showMapTypeControl && <MapTypeTogglePill mapType={mapType} onChange={setMapType} />}
 
         {/* Tile loading shimmer with map icon until Google tiles finish loading */}
         <div
