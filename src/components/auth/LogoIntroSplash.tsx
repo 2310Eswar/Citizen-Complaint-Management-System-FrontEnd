@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 
 export const INTRO_SEEN_STORAGE_KEY = 'civiccare_intro_seen';
 const AUTOPLAY_BLOCKED_FALLBACK_MS = 3000;
@@ -45,7 +44,7 @@ export interface LogoIntroSplashProps {
 
 /**
  * Full-screen edge-to-edge intro overlay playing /assets/logo-intro.mp4 once per session,
- * with scroll lock, Escape/Enter + Skip button dismissal, and 350ms CSS fade-out.
+ * with scroll lock and 350ms CSS fade-out on completion.
  */
 export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
   onExitStart,
@@ -95,18 +94,6 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
       body.style.overflow = prevBodyOverflow;
     };
   }, []);
-
-  // Keyboard shortcuts: Escape or Enter skips the intro
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' || e.key === 'Enter') {
-        e.preventDefault();
-        beginExit();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [beginExit]);
 
   // Cleanup fade timer on unmount
   useEffect(() => {
@@ -184,19 +171,6 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
         className="h-full w-full select-none object-contain sm:object-cover"
         aria-label="Citizen Complaint Platform logo animation"
       />
-
-      <button
-        type="button"
-        onClick={beginExit}
-        style={{
-          bottom: 'max(1.25rem, env(safe-area-inset-bottom))',
-          right: 'max(1.25rem, env(safe-area-inset-right))',
-        }}
-        className="fixed z-10 inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-full border border-slate-900/15 bg-white/60 px-5 py-2.5 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-colors hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
-      >
-        <span>Skip</span>
-        <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      </button>
     </div>
   );
 };

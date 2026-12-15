@@ -48,9 +48,7 @@ describe('LogoIntroSplash', () => {
     expect(video.className).toContain('w-full');
     expect(video.className).toContain('h-full');
 
-    const skipBtn = screen.getByRole('button', { name: /Skip/i });
-    expect(skipBtn.className).toContain('min-h-[44px]');
-    expect(skipBtn.className).toContain('min-w-[44px]');
+    expect(screen.queryByRole('button', { name: /Skip/i })).not.toBeInTheDocument();
 
     expect(hasSeenLogoIntro()).toBe(false);
 
@@ -96,7 +94,7 @@ describe('LogoIntroSplash', () => {
     expect(onExitComplete).toHaveBeenCalledTimes(1);
   });
 
-  it('skips via Escape/Enter keys and Skip button', async () => {
+  it('continues past 3s once video playback starts and does not exit on Escape/Enter', async () => {
     vi.useFakeTimers();
     const onExitStart = vi.fn();
     const onExitComplete = vi.fn();
@@ -112,6 +110,10 @@ describe('LogoIntroSplash', () => {
     expect(onExitStart).not.toHaveBeenCalled();
 
     fireEvent.keyDown(window, { key: 'Escape' });
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(onExitStart).not.toHaveBeenCalled();
+
+    fireEvent.ended(video);
     expect(onExitStart).toHaveBeenCalledTimes(1);
     expect(hasSeenLogoIntro()).toBe(true);
 
