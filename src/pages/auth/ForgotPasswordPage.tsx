@@ -15,6 +15,7 @@ import {
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { HeroPanel } from '@/components/ui/HeroPanel';
+import { OtpVerify } from '@/components/auth/OtpVerify';
 
 export const ForgotPasswordPage: React.FC = () => {
   const { t } = useTranslation();
@@ -30,9 +31,7 @@ export const ForgotPasswordPage: React.FC = () => {
     setServerError,
     serverMessage,
     setServerMessage,
-    secondsLeft,
     startCooldown,
-    isCoolingDown,
     resendOtp,
   } = useOtpVerificationFlow();
 
@@ -42,6 +41,7 @@ export const ForgotPasswordPage: React.FC = () => {
 
   const resetForm = useForm<ResetPasswordFormValues>({
     resolver: zodResolver(resetPasswordSchema),
+    defaultValues: { otp: '000000', newPassword: '', confirmPassword: '' },
   });
 
   const onRequestSubmit = async (values: ForgotPasswordFormValues) => {
@@ -53,22 +53,6 @@ export const ForgotPasswordPage: React.FC = () => {
       setServerMessage(t('auth.genericOtpSuccess'));
       startCooldown(60);
       setStep('RESET');
-    } catch (err) {
-      setServerError(mapError(err));
-    }
-  };
-
-  const onResetSubmit = async (values: ResetPasswordFormValues) => {
-    setServerError(null);
-    setServerMessage(null);
-    try {
-      await authApi.resetPassword({
-        identifier: targetIdentifier,
-        otp: values.otp,
-        newPassword: values.newPassword,
-      });
-      setResetDone(t('auth.passwordResetSuccess'));
-      window.setTimeout(() => navigate('/login'), 1200);
     } catch (err) {
       setServerError(mapError(err));
     }
@@ -146,70 +130,72 @@ export const ForgotPasswordPage: React.FC = () => {
           </Button>
         </form>
       ) : (
-        <form onSubmit={resetForm.handleSubmit(onResetSubmit)} className="mt-6 space-y-4" noValidate>
-          <Input
-            id="fp-otp"
-            type="text"
-            inputMode="numeric"
-            maxLength={6}
-            label={t('auth.otpLabel')}
-            placeholder={t('auth.otpPlaceholder')}
-            className="font-ticket tracking-widest"
-            error={
-              resetForm.formState.errors.otp?.message
-                ? t(resetForm.formState.errors.otp.message)
-                : undefined
-            }
-            {...resetForm.register('otp')}
+        <div className="mt-6 space-y-5">
+          <div className="space-y-4">
+            <Input
+              id="fp-newPassword"
+              type="password"
+              label={t('auth.newPasswordLabel')}
+              placeholder={t('auth.passwordPlaceholder')}
+              error={
+                resetForm.formState.errors.newPassword?.message
+                  ? t(resetForm.formState.errors.newPassword.message)
+                  : undefined
+              }
+              {...resetForm.register('newPassword')}
+            />
+
+            <Input
+              id="fp-confirmPassword"
+              type="password"
+              label={t('auth.confirmPasswordLabel')}
+              placeholder={t('auth.passwordPlaceholder')}
+              error={
+                resetForm.formState.errors.confirmPassword?.message
+                  ? t(resetForm.formState.errors.confirmPassword.message)
+                  : undefined
+              }
+              {...resetForm.register('confirmPassword')}
+            />
+          </div>
+
+          <OtpVerify
+            embedded
+            autoSubmit={false}
+            length={6}
+            phone={targetIdentifier}
+            brandName="CivicCare"
+            badgeText={t('auth.forgotTitle')}
+            verifyButtonLabel={t('auth.resetPasswordButton')}
+            firstInputId="fp-otp"
+            resendCooldownSeconds={60}
+            errorMessage={serverError}
+            beforeVerify={async () => {
+              setServerError(null);
+              resetForm.setValue('otp', '000000');
+              return resetForm.trigger(['newPassword', 'confirmPassword']);
+            }}
+            onVerify={async (code) => {
+              setServerError(null);
+              setServerMessage(null);
+              try {
+                await authApi.resetPassword({
+                  identifier: targetIdentifier,
+                  otp: code,
+                  newPassword: resetForm.getValues('newPassword'),
+                });
+                setResetDone(t('auth.passwordResetSuccess'));
+                return { ok: true };
+              } catch (err) {
+                const msg = mapError(err);
+                setServerError(msg);
+                return { ok: false };
+              }
+            }}
+            onResend={() => resendOtp(targetIdentifier, 'PASSWORD_RESET')}
+            onSuccess={() => navigate('/login')}
           />
-
-          <Input
-            id="fp-newPassword"
-            type="password"
-            label={t('auth.newPasswordLabel')}
-            placeholder={t('auth.passwordPlaceholder')}
-            error={
-              resetForm.formState.errors.newPassword?.message
-                ? t(resetForm.formState.errors.newPassword.message)
-                : undefined
-            }
-            {...resetForm.register('newPassword')}
-          />
-
-          <Input
-            id="fp-confirmPassword"
-            type="password"
-            label={t('auth.confirmPasswordLabel')}
-            placeholder={t('auth.passwordPlaceholder')}
-            error={
-              resetForm.formState.errors.confirmPassword?.message
-                ? t(resetForm.formState.errors.confirmPassword.message)
-                : undefined
-            }
-            {...resetForm.register('confirmPassword')}
-          />
-
-          <Button
-            type="submit"
-            variant="primary"
-            loading={resetForm.formState.isSubmitting}
-            className="w-full"
-          >
-            {t('auth.resetPasswordButton')}
-          </Button>
-
-          <Button
-            type="button"
-            variant="secondary"
-            disabled={isCoolingDown}
-            onClick={() => resendOtp(targetIdentifier, 'PASSWORD_RESET')}
-            className="w-full"
-          >
-            {isCoolingDown
-              ? t('auth.resendCooldown', { seconds: secondsLeft })
-              : t('auth.resendOtp')}
-          </Button>
-        </form>
+        </div>
       )}
 
       <div className="mt-5 border-t border-border pt-4 text-center text-xs text-ink-muted">

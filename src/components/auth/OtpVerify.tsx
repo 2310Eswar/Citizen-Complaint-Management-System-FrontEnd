@@ -74,6 +74,10 @@ export interface OtpVerifyProps {
   resendButtonTestId?: string;
   /** Optional external error description override */
   errorMessage?: string | null;
+  /** Optional guard run before entering padlock verifying animation; return false to abort */
+  beforeVerify?: () => boolean | Promise<boolean>;
+  /** Automatically submit when all digits are entered (default: true) */
+  autoSubmit?: boolean;
   /** Optional simulated/prefilled autofill trigger { code, nonce } for demos */
   autofillTrigger?: { code: string; nonce: number } | null;
   className?: string;
@@ -121,6 +125,8 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
   firstInputId,
   resendButtonTestId,
   errorMessage,
+  beforeVerify,
+  autoSubmit = true,
   autofillTrigger,
   className = '',
 }) => {
@@ -186,6 +192,10 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
   const submitCode = useCallback(
     async (code: string) => {
       if (verifyingRef.current || code.length !== length) return;
+      if (beforeVerify) {
+        const canProceed = await beforeVerify();
+        if (!canProceed) return;
+      }
       verifyingRef.current = true;
       setShowErrorBoxes(false);
       setLockShattered(false);
@@ -242,7 +252,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
         verifyingRef.current = false;
       }
     },
-    [length, onVerify, reduce, scheduleTimeout]
+    [beforeVerify, length, onVerify, reduce, scheduleTimeout]
   );
 
   // Staggered 60ms notch cutting for paste and SMS autofill
@@ -267,7 +277,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
         const nextIdx = Math.min(length - 1, baseStart + chars.length - 1);
         dispatch({ type: 'SET_DIGITS', digits: working, cutIndex: nextIdx });
         setFocusedIndex(Math.min(length - 1, baseStart + chars.length));
-        if (working.every(Boolean)) {
+        if (autoSubmit && working.every(Boolean)) {
           void submitCode(working.join(''));
         }
         return;
@@ -285,7 +295,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
           });
           setFocusedIndex(Math.min(length - 1, targetIdx + 1));
 
-          if (offset === chars.length - 1 && working.every(Boolean)) {
+          if (autoSubmit && offset === chars.length - 1 && working.every(Boolean)) {
             scheduleTimeout(() => {
               void submitCode(working.join(''));
             }, 90);
@@ -293,7 +303,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
         }, offset * 60);
       });
     },
-    [clearScheduledTimeouts, ctx.digits, length, reduce, scheduleTimeout, submitCode]
+    [autoSubmit, clearScheduledTimeouts, ctx.digits, length, reduce, scheduleTimeout, submitCode]
   );
 
   const handleDigitInput = (idx: number, raw: string) => {
@@ -322,7 +332,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
       inputRefs.current[idx + 1]?.focus();
     }
 
-    if (nextDigits.every(Boolean)) {
+    if (autoSubmit && nextDigits.every(Boolean)) {
       void submitCode(nextDigits.join(''));
     }
   };

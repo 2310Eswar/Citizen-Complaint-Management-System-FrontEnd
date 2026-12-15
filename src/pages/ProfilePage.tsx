@@ -150,12 +150,12 @@ export const ProfilePage: React.FC = () => {
     },
     onSuccess: async () => {
       const updatedChannel = contactChannel;
-      setContactStep('DONE');
       setOtpCode('');
       await refreshProfile();
       void refetch();
       setRecentlyUpdatedField(updatedChannel);
       window.setTimeout(() => setRecentlyUpdatedField(null), 2600);
+      window.setTimeout(() => setContactStep('DONE'), 950);
       toast.success(t('profile.contactUpdated', 'Contact details updated'));
     },
     onError: (err) => {
@@ -315,6 +315,15 @@ export const ProfilePage: React.FC = () => {
           }}
           onRequestOtp={() => requestContactOtpMutation.mutate()}
           onVerifyOtp={(code) => verifyContactOtpMutation.mutate(code)}
+          onVerifyOtpAsync={async (code) => {
+            try {
+              await verifyContactOtpMutation.mutateAsync(code);
+              return true;
+            } catch {
+              return false;
+            }
+          }}
+          onVerifySuccessContinue={() => setContactStep('DONE')}
           onChangeDestination={() => {
             setContactStep('ENTER');
             setOtpCode('');

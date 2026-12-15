@@ -94,6 +94,8 @@ describe('ProfilePage UI upgrade', () => {
       clipboardData: { getData: () => '123456' },
     });
 
-    await waitFor(() => expect(screen.getByText('Email updated')).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText('Email updated')).toBeInTheDocument(), {
+      timeout: 3000,
+    });
   });
 });

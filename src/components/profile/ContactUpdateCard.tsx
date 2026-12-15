@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
-import { CheckCircle2, MailCheck, Phone, RotateCcw } from 'lucide-react';
+import { CheckCircle2, MailCheck, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/Button';
-import { OtpInput } from '@/components/ui/OtpInput';
+import { OtpVerify } from '@/components/auth/OtpVerify';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { MOTION_EASE_OUT } from '@/tokens/motion';
 
@@ -22,6 +22,8 @@ export interface ContactUpdateCardProps {
   onOtpChange: (otp: string) => void;
   onRequestOtp: () => void;
   onVerifyOtp: (codeOverride?: string) => void;
+  onVerifyOtpAsync?: (code: string) => Promise<boolean>;
+  onVerifySuccessContinue?: () => void;
   onChangeDestination: () => void;
   onResetDone: () => void;
   sendingOtp: boolean;
@@ -66,24 +68,21 @@ export const ContactUpdateCard: React.FC<ContactUpdateCardProps> = ({
   currentMobile,
   channel,
   newContact,
-  otpCode,
   step,
   onChannelChange,
   onNewContactChange,
-  onOtpChange,
   onRequestOtp,
   onVerifyOtp,
+  onVerifyOtpAsync,
+  onVerifySuccessContinue,
   onChangeDestination,
   onResetDone,
   sendingOtp,
-  verifyingOtp,
   otpError,
-  otpShakeKey = 0,
 }) => {
   const { t } = useTranslation();
   const reduce = Boolean(useReducedMotion());
   const [contactTouched, setContactTouched] = useState(false);
-  const [resendSeconds, setResendSeconds] = useState(0);
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
 
   const isContactValid = validateContactFormat(channel, newContact);
@@ -91,19 +90,6 @@ export const ContactUpdateCard: React.FC<ContactUpdateCardProps> = ({
 
   const currentValue = channel === 'EMAIL' ? currentEmail : currentMobile;
   const currentMasked = currentValue ? maskDestination(channel, currentValue) : null;
-
-  // Start 30-second cooldown whenever entering VERIFY
-  useEffect(() => {
-    if (step !== 'VERIFY') {
-      setResendSeconds(0);
-      return undefined;
-    }
-    setResendSeconds(30);
-    const interval = window.setInterval(() => {
-      setResendSeconds((prev) => (prev > 0 ? prev - 1 : 0));
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [step]);
 
   // Automatically reset DONE screen back to Step 1 after brief confirmation window
   useEffect(() => {
@@ -124,8 +110,7 @@ export const ContactUpdateCard: React.FC<ContactUpdateCardProps> = ({
   };
 
   const handleResend = () => {
-    if (resendSeconds > 0 || sendingOtp) return;
-    setResendSeconds(30);
+    if (sendingOtp) return;
     onRequestOtp();
   };
 
@@ -266,74 +251,45 @@ export const ContactUpdateCard: React.FC<ContactUpdateCardProps> = ({
             animate={{ opacity: 1, x: 0 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, x: -16 * slideDir }}
             transition={{ duration: 0.28, ease: MOTION_EASE_OUT }}
-            className="space-y-4"
+            className="space-y-3"
           >
-            <div className="rounded-[16px] border border-border bg-surface-muted/70 p-4 dark:border-white/[0.08]">
-              <p className="text-sm text-ink">
-                {t('profile.otpSentToMasked', 'Enter the 6-digit verification code sent to')}{' '}
-                <strong className="font-ticket font-semibold text-ink">
-                  {maskDestination(channel, newContact)}
-                </strong>
-              </p>
+            <OtpVerify
+              embedded
+              length={6}
+              phone={maskDestination(channel, newContact)}
+              brandName="CivicCare"
+              badgeText={t('profile.verifyContactBadge', 'Verify contact change')}
+              verifyButtonLabel={t('profile.verifyOtpBtn', 'Verify & update')}
+              resendCooldownSeconds={30}
+              errorMessage={otpError}
+              onVerify={async (code) => {
+                if (onVerifyOtpAsync) {
+                  const ok = await onVerifyOtpAsync(code);
+                  return { ok };
+                }
+                onVerifyOtp(code);
+                return { ok: true };
+              }}
+              onResend={handleResend}
+              onSuccess={() => {
+                setSlideDir(1);
+                onVerifySuccessContinue?.();
+              }}
+            />
 
-              <div className="mt-4">
-                <OtpInput
-                  value={otpCode}
-                  onChange={onOtpChange}
-                  onComplete={(completed) => onVerifyOtp(completed)}
-                  disabled={verifyingOtp}
-                  error={Boolean(otpError)}
-                  shakeKey={otpShakeKey}
-                  ariaLabelPrefix={t('profile.otpDigitPrefix', 'Digit')}
-                />
-              </div>
-
-              <div aria-live="polite" className="mt-2.5 min-h-[18px]">
-                {otpError && (
-                  <p role="alert" className="text-xs font-medium text-crimson">
-                    {otpError}
-                  </p>
-                )}
-              </div>
-
-              <div className="mt-4 flex flex-wrap items-center gap-3">
-                <Button
-                  type="button"
-                  variant="primary"
-                  disabled={otpCode.trim().length !== 6}
-                  loading={verifyingOtp}
-                  onClick={() => onVerifyOtp()}
-                >
-                  {t('profile.verifyOtpBtn', 'Verify & update')}
-                </Button>
-
-                <button
-                  type="button"
-                  disabled={resendSeconds > 0 || sendingOtp}
-                  onClick={handleResend}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-[var(--accent-solid)] transition-colors hover:bg-[var(--surface-2)] disabled:cursor-not-allowed disabled:opacity-55"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    {resendSeconds > 0
-                      ? t('profile.resendInSeconds', 'Resend code in {{s}}s', { s: resendSeconds })
-                      : t('profile.resendOtp', 'Resend code')}
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSlideDir(-1);
-                    onChangeDestination();
-                  }}
-                  className="inline-flex min-h-[38px] items-center rounded-full px-3 text-xs font-medium text-ink-muted hover:text-ink hover:underline"
-                >
-                  {channel === 'EMAIL'
-                    ? t('profile.changeEmailLink', 'Change email address')
-                    : t('profile.changeMobileLink', 'Change mobile number')}
-                </button>
-              </div>
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={() => {
+                  setSlideDir(-1);
+                  onChangeDestination();
+                }}
+                className="inline-flex min-h-[38px] items-center rounded-full px-3 text-xs font-medium text-ink-muted hover:text-ink hover:underline"
+              >
+                {channel === 'EMAIL'
+                  ? t('profile.changeEmailLink', 'Change email address')
+                  : t('profile.changeMobileLink', 'Change mobile number')}
+              </button>
             </div>
           </m.div>
         )}
