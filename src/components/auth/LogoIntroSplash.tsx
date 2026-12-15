@@ -150,8 +150,7 @@ export const LogoIntroSplash: React.FC<LogoIntroSplashProps> = ({
       aria-modal="true"
       aria-label="CivicCare intro animation"
       style={{
-        background:
-          'radial-gradient(ellipse 92% 64% at 50% 48%, #f1f2f2 0%, #e5e6e6 52%, #d6d7d7 100%)',
+        background: 'linear-gradient(180deg, #dfdfdf 0%, #eaeaea 55%, #ededed 100%)',
       }}
       className={`fixed inset-0 z-[9999] h-[100dvh] w-screen overflow-hidden transition-opacity duration-[350ms] ease-out ${
         fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
