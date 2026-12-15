@@ -13,10 +13,25 @@ import {
 } from '@/validation/authSchemas';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import { AuthModeToggle } from '@/components/auth/AuthModeToggle';
+import { AuthShowcasePanel } from '@/components/auth/AuthShowcasePanel';
 import { OtpVerify } from '@/components/auth/OtpVerify';
-import { AuthSplitHero } from '@/components/auth/AuthSplitHero';
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton';
 import { MOTION_EASE_OUT } from '@/tokens/motion';
+
+function getPasswordStrength(pw: string): { score: number; label: string; colorClass: string } {
+  if (!pw) return { score: 0, label: '', colorClass: 'bg-slate-200' };
+  let score = 0;
+  if (pw.length >= 10) score += 1;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score += 1;
+  if (/\d/.test(pw)) score += 1;
+  if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+
+  if (score <= 1) return { score: 1, label: 'Weak', colorClass: 'bg-rose-500' };
+  if (score === 2) return { score: 2, label: 'Fair', colorClass: 'bg-amber-500' };
+  if (score === 3) return { score: 3, label: 'Good', colorClass: 'bg-indigo-500' };
+  return { score: 4, label: 'Strong', colorClass: 'bg-emerald-500' };
+}
 
 function maskIdentifier(identifier: string): string {
   const trimmed = identifier.trim();
@@ -58,6 +73,12 @@ export const RegisterOtpPage: React.FC = () => {
     resolver: zodResolver(registerSchema),
     defaultValues: { fullName: '', email: '', mobile: '', password: '' },
   });
+
+  const watchedFullName = registerForm.watch('fullName') ?? '';
+  const watchedEmail = registerForm.watch('email') ?? '';
+  const watchedMobile = registerForm.watch('mobile') ?? '';
+  const watchedPassword = registerForm.watch('password') ?? '';
+  const pwStrength = getPasswordStrength(watchedPassword);
 
   const onRegisterSubmit = async (values: RegisterFormValues) => {
     setServerError(null);
@@ -107,19 +128,18 @@ export const RegisterOtpPage: React.FC = () => {
       </div>
 
       <div className="mx-auto grid w-full max-w-5xl items-stretch gap-5 md:grid-cols-12 lg:gap-7">
-        {/* Left Hero Panel (compact top banner <768px, full split hero md+) */}
-        <div className="md:col-span-5">
-          <AuthSplitHero
-            subtitle={t(
-              'landing.heroSubtitle',
-              'Track municipal repairs, transparent SLA deadlines, and field inspections in real time.'
-            )}
-          />
-        </div>
+        {/* Left Glassmorphic Sign-Up Card (swapped side relative to Login just like video) */}
+        <m.div
+          initial={reduce ? false : { opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.28, ease: MOTION_EASE_OUT }}
+          className="flex min-w-0 items-center md:col-span-6"
+        >
+          <div className="w-full min-w-0 rounded-[24px] border border-border/80 bg-[var(--shell)]/90 p-5 shadow-card backdrop-blur-xl dark:border-white/[0.1] sm:p-8">
+            <div className="mb-5">
+              <AuthModeToggle active="register" />
+            </div>
 
-        {/* Right Glassmorphic Auth Card */}
-        <div className="flex min-w-0 items-center md:col-span-7">
-          <div className="w-full min-w-0 rounded-[24px] border border-border/80 bg-[var(--shell)]/90 p-4 shadow-card backdrop-blur-xl dark:border-white/[0.1] sm:p-8">
             {/* Step Progress Indicator (Register -> Verify -> Done) */}
             <nav aria-label="Registration steps" className="mb-5 sm:mb-6">
               <ol className="flex items-center justify-between gap-1.5 sm:gap-2">
@@ -248,6 +268,26 @@ export const RegisterOtpPage: React.FC = () => {
                       {...registerForm.register('password')}
                     />
 
+                    {/* Live Password Strength Bar */}
+                    {watchedPassword.length > 0 && (
+                      <div className="space-y-1 px-1">
+                        <div className="flex items-center justify-between text-[11px] font-medium text-ink-muted">
+                          <span>10+ chars · upper, lower, digit & symbol</span>
+                          <span className="font-semibold text-ink">{pwStrength.label}</span>
+                        </div>
+                        <div className="grid grid-cols-4 gap-1.5">
+                          {[1, 2, 3, 4].map((idx) => (
+                            <span
+                              key={idx}
+                              className={`h-1.5 rounded-full transition-colors duration-200 ${
+                                pwStrength.score >= idx ? pwStrength.colorClass : 'bg-border/60'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     <Button
                       type="submit"
                       variant="primary"
@@ -360,7 +400,27 @@ export const RegisterOtpPage: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </m.div>
+
+        {/* Right Live Citizen Pass Showcase Panel */}
+        <m.div
+          initial={reduce ? false : { opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.28, ease: MOTION_EASE_OUT }}
+          className="md:col-span-6"
+        >
+          <AuthShowcasePanel
+            mode="signup"
+            fullName={watchedFullName}
+            contact={targetIdentifier || watchedEmail || watchedMobile}
+            step={step}
+            verified={Boolean(verifiedNotice)}
+            subtitle={t(
+              'landing.heroSubtitle',
+              'Track municipal repairs, transparent SLA deadlines, and field inspections in real time.'
+            )}
+          />
+        </m.div>
       </div>
     </div>
   );
