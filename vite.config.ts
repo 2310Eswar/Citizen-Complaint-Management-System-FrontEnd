@@ -51,21 +51,27 @@ export default defineConfig(({ mode }) => {
         : []),
       VitePWA({
         registerType: 'prompt',
-        includeAssets: ['icon.svg'],
+        includeAssets: ['icon.svg', 'assets/civiccare-logo.png'],
         manifest: {
           name: 'CivicCare Municipal Grievance Portal',
           short_name: 'CivicCare',
           description: 'Report civic issues and track SLA resolution timelines.',
-          theme_color: '#0F1F17',
-          background_color: '#0F1F17',
+          theme_color: '#1b3152',
+          background_color: '#f4f6f8',
           display: 'standalone',
           start_url: '/',
           icons: [
             {
+              src: '/assets/civiccare-logo.png',
+              sizes: '256x256',
+              type: 'image/png',
+              purpose: 'any maskable',
+            },
+            {
               src: '/icon.svg',
               sizes: '128x128',
               type: 'image/svg+xml',
-              purpose: 'any maskable',
+              purpose: 'any',
             },
           ],
         },

@@ -16,6 +16,7 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { useTheme, type ThemePreference } from '@/context/ThemeContext';
 import { usePublicSettings } from '@/hooks/usePublicSettings';
+import { BrandLogo } from '@/components/BrandLogo';
 import { Button } from '@/components/ui/Button';
 
 const NotificationsDrawer = lazy(() =>
@@ -146,8 +147,8 @@ export const AppHeader: React.FC = () => {
               to="/"
               className="inline-flex min-h-[40px] min-w-0 items-center gap-2 rounded-full px-0.5 font-display text-base font-extrabold tracking-tight text-ink transition-opacity hover:opacity-90 sm:min-h-[44px] sm:gap-2.5 sm:px-1 sm:text-lg"
             >
-              <span className="civic-tile-accent flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] sm:h-10 sm:w-10 sm:rounded-[14px]">
-                <ShieldCheck className="h-4.5 w-4.5 sm:h-5 sm:w-5" aria-hidden="true" />
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-white/90 p-0.5 shadow-xs ring-1 ring-black/[0.06] sm:h-10 sm:w-10 sm:rounded-[14px]">
+                <BrandLogo className="h-full w-full" />
               </span>
               <span className="inline-flex min-w-0 items-baseline truncate">
                 <span className="truncate">{t('app.title')}</span>

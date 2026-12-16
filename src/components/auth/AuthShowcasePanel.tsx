@@ -5,11 +5,11 @@ import {
   Droplets,
   Lightbulb,
   MapPin,
-  ShieldCheck,
   Sparkles,
   Wrench,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { BrandLogo } from '@/components/BrandLogo';
 import { MOTION_EASE_OUT } from '@/tokens/motion';
 
 export interface AuthShowcasePanelProps {
@@ -87,7 +87,9 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
       {/* Top Bar: Brand + Live Pill */}
       <div className="relative z-10 flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-md">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 shadow-xs">
+            <BrandLogo className="h-full w-full" />
+          </span>
           <span>CivicCare Portal</span>
         </span>
 

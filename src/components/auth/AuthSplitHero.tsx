@@ -2,6 +2,7 @@ import React from 'react';
 import { m, useReducedMotion } from 'motion/react';
 import { CheckCircle2, Droplets, Lightbulb, Trash2, Wrench } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { BrandLogo } from '@/components/BrandLogo';
 import { HERO_DRIFT_TRANSITION, MOTION_EASE_OUT } from '@/tokens/motion';
 
 export interface AuthSplitHeroProps {
@@ -97,7 +98,7 @@ export const AuthSplitHero: React.FC<AuthSplitHeroProps> = ({ subtitle }) => {
       {/* Top Brand Copy */}
       <div className="relative z-10 space-y-3 md:space-y-4">
         <span className="civic-tagline inline-flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+          <BrandLogo className="h-4 w-4" />
           {t('app.title', 'CivicCare')}
         </span>
 

@@ -6,7 +6,8 @@ import {
   m,
   useReducedMotion,
 } from 'motion/react';
-import { AlertCircle, ArrowRight, KeyRound, Loader2, ShieldCheck, X } from 'lucide-react';
+import { AlertCircle, ArrowRight, KeyRound, Loader2, X } from 'lucide-react';
+import { BrandLogo } from '@/components/BrandLogo';
 import {
   DefaultGoldKeySvg,
   DefaultGoldPadlockSvg,
@@ -96,13 +97,12 @@ const DEFAULT_COLORS: Required<OtpVerifyColors> = {
   muted: '#64748b',
 };
 
-const DefaultBrandLogo: React.FC<{ color: string }> = ({ color }) => (
+const DefaultBrandLogo: React.FC = () => (
   <span
     aria-hidden="true"
-    style={{ backgroundColor: color }}
-    className="inline-flex h-4 w-4 items-center justify-center rounded-full text-white"
+    className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white p-0.5 shadow-xs ring-1 ring-slate-200/80"
   >
-    <ShieldCheck className="h-2.5 w-2.5" />
+    <BrandLogo className="h-full w-full" />
   </span>
 );
 
@@ -454,7 +454,7 @@ export const OtpVerify: React.FC<OtpVerifyProps> = ({
             {/* Top Pill Badge */}
             <div className="flex justify-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 shadow-xs">
-                {logo ?? <DefaultBrandLogo color={palette.primary} />}
+                {logo ?? <DefaultBrandLogo />}
                 <span>{badgeText}</span>
               </div>
             </div>
