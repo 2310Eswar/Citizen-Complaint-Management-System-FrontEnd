@@ -50,8 +50,8 @@ export default defineConfig(({ mode }) => {
           ]
         : []),
       VitePWA({
-        registerType: 'prompt',
-        includeAssets: ['icon.svg', 'assets/civiccare-logo.png'],
+        registerType: 'autoUpdate',
+        includeAssets: ['favicon.ico', 'favicon-32.png', 'favicon-64.png', 'assets/civiccare-logo.png'],
         manifest: {
           name: 'CivicCare Municipal Grievance Portal',
           short_name: 'CivicCare',
@@ -68,14 +68,17 @@ export default defineConfig(({ mode }) => {
               purpose: 'any maskable',
             },
             {
-              src: '/icon.svg',
-              sizes: '128x128',
-              type: 'image/svg+xml',
+              src: '/favicon-64.png',
+              sizes: '64x64',
+              type: 'image/png',
               purpose: 'any',
             },
           ],
         },
         workbox: {
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
           globPatterns: ['**/*.{js,css,html,svg,woff2}'],
