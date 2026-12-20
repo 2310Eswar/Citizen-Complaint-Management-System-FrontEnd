@@ -1085,22 +1085,23 @@ export const AdminUsersPanel: React.FC = () => {
               <span className="ml-2 text-ink-muted/80">· {usersPage.totalElements} total</span>
             )}
           </span>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1 sm:gap-1.5">
             <Button
               type="button"
               size="sm"
               variant="secondary"
               disabled={usersPage?.first}
               onClick={() => setPage((p) => Math.max(0, p - 1))}
+              className="max-[640px]:!min-h-[40px] max-[640px]:!px-3"
             >
               {t('common.previous', 'Previous')}
             </Button>
-            {Array.from({ length: Math.min(usersPage?.totalPages ?? 1, 7) }, (_, i) => {
+            {Array.from({ length: Math.min(usersPage?.totalPages ?? 1, 3) }, (_, i) => {
               const total = usersPage?.totalPages ?? 1;
               const current = usersPage?.page ?? 0;
               let pageNum = i;
-              if (total > 7) {
-                const start = Math.max(0, Math.min(current - 3, total - 7));
+              if (total > 3) {
+                const start = Math.max(0, Math.min(current - 1, total - 3));
                 pageNum = start + i;
               }
               const active = pageNum === current;
@@ -1110,7 +1111,7 @@ export const AdminUsersPanel: React.FC = () => {
                   type="button"
                   aria-current={active ? 'page' : undefined}
                   onClick={() => setPage(pageNum)}
-                  className={`inline-flex h-10 min-w-[40px] items-center justify-center rounded-full px-3 font-ticket text-xs font-semibold transition-all ${
+                  className={`inline-flex h-10 min-w-[36px] items-center justify-center rounded-full px-2.5 font-ticket text-xs font-semibold transition-all sm:min-w-[40px] sm:px-3 ${
                     active
                       ? 'bg-gradient-to-r from-[#4f8cff] to-[#8b5cf6] text-white shadow-sm'
                       : 'border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink hover:bg-[var(--glass-bg-hover)]'
@@ -1126,6 +1127,7 @@ export const AdminUsersPanel: React.FC = () => {
               variant="secondary"
               disabled={usersPage?.last}
               onClick={() => setPage((p) => p + 1)}
+              className="max-[640px]:!min-h-[40px] max-[640px]:!px-3"
             >
               {t('common.next', 'Next')}
             </Button>
