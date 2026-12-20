@@ -16,11 +16,11 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
     'civic-btn-shine bg-gradient-to-r from-[#4f8cff] via-[#5b6ef5] to-[#8b5cf6] text-white border border-white/25 shadow-[0_6px_22px_rgba(79,140,255,0.34)] hover:shadow-[var(--shadow-accent)] civic-btn-glow',
   secondary:
-    'civic-btn-shine bg-[var(--glass-bg-elevated)] text-ink border border-[var(--glass-border-strong)] backdrop-blur-md shadow-[var(--glass-shadow)] hover:bg-[var(--glass-bg-hover)] hover:border-glow/50',
+    'civic-btn-shine bg-[var(--glass-bg-elevated)] text-ink border border-[var(--glass-border-strong)] shadow-xs hover:bg-[var(--glass-bg-hover)] hover:border-glow/50',
   ghost:
     'bg-transparent text-ink-muted hover:bg-[var(--glass-bg-hover)] hover:text-ink border border-transparent',
   danger:
-    'bg-[var(--glass-bg-muted)] text-crimson border border-crimson/55 backdrop-blur-sm hover:bg-crimson hover:text-white',
+    'bg-[var(--glass-bg-muted)] text-crimson border border-crimson/55 hover:bg-crimson hover:text-white',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

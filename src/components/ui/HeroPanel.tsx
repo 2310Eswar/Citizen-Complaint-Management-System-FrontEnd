@@ -1,7 +1,7 @@
 import React from 'react';
 import { m, useReducedMotion } from 'motion/react';
 import { Droplets, Lightbulb, Trash2, Wrench } from 'lucide-react';
-import { HERO_DRIFT_TRANSITION, MOTION_EASE_OUT } from '@/tokens/motion';
+import { MOTION_EASE_OUT } from '@/tokens/motion';
 
 export interface HeroPanelProps {
   tagline?: string;
@@ -98,29 +98,33 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
             className="relative hidden shrink-0 grid-cols-2 gap-3.5 sm:grid lg:pr-2"
           >
             <m.div
-              animate={reduce ? undefined : { y: [-4, 4] }}
-              transition={HERO_DRIFT_TRANSITION}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, ease: MOTION_EASE_OUT }}
               className="civic-tile-sun flex h-14 w-14 items-center justify-center rounded-[14px]"
             >
               <Lightbulb className="h-6 w-6" />
             </m.div>
             <m.div
-              animate={reduce ? undefined : { y: [4, -4] }}
-              transition={{ ...HERO_DRIFT_TRANSITION, delay: 0.4 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, ease: MOTION_EASE_OUT, delay: 0.05 }}
               className="civic-tile-sky mt-4 flex h-14 w-14 items-center justify-center rounded-[14px]"
             >
               <Droplets className="h-6 w-6" />
             </m.div>
             <m.div
-              animate={reduce ? undefined : { y: [3, -5] }}
-              transition={{ ...HERO_DRIFT_TRANSITION, delay: 0.8 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, ease: MOTION_EASE_OUT, delay: 0.1 }}
               className="civic-tile-coral flex h-14 w-14 items-center justify-center rounded-[14px]"
             >
               <Wrench className="h-6 w-6" />
             </m.div>
             <m.div
-              animate={reduce ? undefined : { y: [-3, 5] }}
-              transition={{ ...HERO_DRIFT_TRANSITION, delay: 1.2 }}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.24, ease: MOTION_EASE_OUT, delay: 0.15 }}
               className="civic-tile-mint mt-4 flex h-14 w-14 items-center justify-center rounded-[14px]"
             >
               <Trash2 className="h-6 w-6" />

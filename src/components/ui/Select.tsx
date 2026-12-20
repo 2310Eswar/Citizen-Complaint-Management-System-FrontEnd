@@ -56,7 +56,7 @@ export const Select: React.FC<SelectProps> = ({
           id={triggerId}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className={`group/select inline-flex min-h-[48px] w-full items-center justify-between gap-2 rounded-full border bg-[var(--glass-bg-muted)] px-4 py-2 text-base text-ink backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-150 sm:text-[15px] ${
+          className={`group/select inline-flex min-h-[48px] w-full items-center justify-between gap-2 rounded-full border bg-[var(--glass-bg-muted)] px-4 py-2 text-base text-ink transition-[border-color,background-color,box-shadow] duration-150 sm:text-[15px] ${
             error
               ? 'border-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/25'
               : 'border-[var(--glass-border-strong)] hover:border-glow/60 focus-visible:border-[var(--accent-solid)] focus-visible:bg-[var(--glass-bg-elevated)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--accent-soft)]'

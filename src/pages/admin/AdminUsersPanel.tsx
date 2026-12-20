@@ -870,7 +870,7 @@ export const AdminUsersPanel: React.FC = () => {
                       e.stopPropagation();
                       handleSelectUser(u.id);
                     }}
-                    className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink backdrop-blur-md transition-colors hover:bg-[var(--glass-bg-hover)] hover:text-[var(--accent-solid)] after:absolute after:-inset-1 after:content-['']"
+                    className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink transition-colors hover:bg-[var(--glass-bg-hover)] hover:text-[var(--accent-solid)] after:absolute after:-inset-1 after:content-['']"
                   >
                     <Eye className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -916,7 +916,7 @@ export const AdminUsersPanel: React.FC = () => {
           </div>
         ) : (
           <table className="w-full text-left text-xs max-sm:block">
-            <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-[0.08em] text-ink-muted backdrop-blur-md max-sm:hidden">
+            <thead className="border-b border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-[11px] uppercase tracking-[0.08em] text-ink-muted max-sm:hidden">
               <tr>
                 <th className="px-5 py-3.5 font-semibold">{t('admin.users.colName', 'Name')}</th>
                 <th className="px-5 py-3.5 font-semibold">

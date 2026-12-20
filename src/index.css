@@ -64,7 +64,7 @@
   --glass-bg-hover: rgba(255, 255, 255, 0.38);
   --glass-bg-modal: rgba(248, 250, 255, 0.82);
   --glass-fallback: rgba(255, 255, 255, 0.90);
-  --glass-blur: blur(16px) saturate(160%);
+  --glass-blur: blur(12px) saturate(145%);
   --glass-border: rgba(255, 255, 255, 0.30);
   --glass-border-strong: rgba(255, 255, 255, 0.58);
   --glass-highlight: rgba(255, 255, 255, 0.40);
@@ -236,7 +236,7 @@
 @media (max-width: 767px) {
   :root,
   .dark {
-    --glass-blur: blur(10px) saturate(145%);
+    --glass-blur: blur(8px) saturate(130%);
   }
 }
 
@@ -312,7 +312,7 @@
 }
 
 /* ==========================================================================
-   Fixed Mesh Gradient Backdrop + 3 Blurred Floating Orbs (20s GPU drift)
+   Fixed Mesh Gradient Backdrop + Static Pre-Feathered Orbs (Zero Scroll Repaint)
    ========================================================================== */
 .civic-mesh-canvas {
   position: fixed;
@@ -329,65 +329,41 @@
 .civic-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(56px);
-  opacity: 0.44;
-  will-change: transform;
+  opacity: 0.42;
   transform: translate3d(0, 0, 0);
 }
 
 .dark .civic-orb {
-  opacity: 0.34;
+  opacity: 0.30;
 }
 
 .civic-orb-blue {
-  top: -12%;
-  left: -8%;
-  width: min(46vw, 560px);
-  height: min(46vw, 560px);
-  background: radial-gradient(circle, rgba(79, 140, 255, 0.85) 0%, rgba(34, 211, 197, 0.35) 65%, transparent 100%);
-  animation: civic-orb-drift-1 20s ease-in-out infinite alternate;
+  top: -14%;
+  left: -10%;
+  width: min(52vw, 640px);
+  height: min(52vw, 640px);
+  background: radial-gradient(circle, rgba(79, 140, 255, 0.55) 0%, rgba(34, 211, 197, 0.22) 45%, transparent 72%);
 }
 
 .civic-orb-violet {
-  top: 22%;
-  right: -10%;
-  width: min(44vw, 520px);
-  height: min(44vw, 520px);
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.78) 0%, rgba(244, 114, 182, 0.42) 65%, transparent 100%);
-  animation: civic-orb-drift-2 22s ease-in-out infinite alternate;
+  top: 18%;
+  right: -12%;
+  width: min(50vw, 600px);
+  height: min(50vw, 600px);
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.50) 0%, rgba(244, 114, 182, 0.24) 45%, transparent 72%);
 }
 
 .civic-orb-teal {
-  bottom: -14%;
-  left: 26%;
-  width: min(48vw, 580px);
-  height: min(48vw, 580px);
-  background: radial-gradient(circle, rgba(34, 211, 197, 0.78) 0%, rgba(79, 140, 255, 0.32) 65%, transparent 100%);
-  animation: civic-orb-drift-3 24s ease-in-out infinite alternate;
-}
-
-@keyframes civic-orb-drift-1 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(6vw, 5vh, 0) scale(1.06); }
-  100% { transform: translate3d(2vw, 9vh, 0) scale(0.96); }
-}
-
-@keyframes civic-orb-drift-2 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-6vw, 4vh, 0) scale(0.95); }
-  100% { transform: translate3d(-3vw, -6vh, 0) scale(1.07); }
-}
-
-@keyframes civic-orb-drift-3 {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(-5vw, -5vh, 0) scale(1.05); }
-  100% { transform: translate3d(5vw, -2vh, 0) scale(0.97); }
+  bottom: -16%;
+  left: 24%;
+  width: min(54vw, 640px);
+  height: min(54vw, 640px);
+  background: radial-gradient(circle, rgba(34, 211, 197, 0.50) 0%, rgba(79, 140, 255, 0.20) 45%, transparent 72%);
 }
 
 @media (max-width: 767px) {
   .civic-orb {
-    filter: blur(60px);
-    opacity: 0.40;
+    opacity: 0.35;
   }
 }
 
@@ -438,8 +414,6 @@
 
   .civic-inner-tile {
     background: var(--glass-bg-muted);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
-    backdrop-filter: blur(10px) saturate(140%);
     border: 1px solid var(--glass-border);
     border-radius: 16px;
   }
@@ -475,8 +449,6 @@
   }
   .civic-float-input {
     @apply min-h-[54px] w-full rounded-[18px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-4 pb-2 pt-5 text-base text-ink placeholder-transparent transition-[border-color,background-color,box-shadow] duration-150;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
   }
   .civic-float-input:hover {
     border-color: var(--accent);
@@ -586,8 +558,6 @@
   overflow: hidden;
   background-color: var(--color-skeleton);
   border: 1px solid var(--glass-border);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 
 .civic-skeleton::after {

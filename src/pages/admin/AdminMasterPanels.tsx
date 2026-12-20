@@ -168,7 +168,7 @@ export const DepartmentsPanel: React.FC = () => {
       ) : (
         <div className="civic-table-wrap">
           <table className="w-full text-left text-xs max-sm:block">
-            <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md max-sm:hidden">
+            <thead className="border-b border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
               <tr>
                 <th className="px-4 py-3 font-semibold">Code</th>
                 <th className="px-4 py-3 font-semibold">Name</th>
@@ -855,7 +855,7 @@ export const WardsPanel: React.FC = () => {
             <>
               <div className="civic-table-wrap">
                 <table className="w-full text-left text-xs max-sm:block">
-                  <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md max-sm:hidden">
+                  <thead className="border-b border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
                     <tr>
                       <th className="px-4 py-3 font-semibold">Ward #</th>
                       <th className="px-4 py-3 font-semibold">Name</th>
@@ -1467,7 +1467,7 @@ export const OfficersPanel: React.FC = () => {
       ) : (
         <div className="civic-table-wrap">
           <table className="w-full text-left text-xs max-sm:block">
-            <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md max-sm:hidden">
+            <thead className="border-b border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
               <tr>
                 <th className="px-4 py-3 font-semibold">Name</th>
                 <th className="px-4 py-3 font-semibold">Level</th>

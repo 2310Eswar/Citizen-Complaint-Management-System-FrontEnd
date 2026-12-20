@@ -98,7 +98,7 @@ export const CategoriesPanel: React.FC = () => {
       ) : (
         <div className="civic-table-wrap">
           <table className="w-full text-left text-xs max-sm:block">
-            <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md max-sm:hidden">
+            <thead className="border-b border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
               <tr>
                 <th className="px-4 py-3 font-semibold">Category</th>
                 <th className="px-4 py-3 font-semibold">Department</th>
@@ -323,7 +323,7 @@ export const SlaPoliciesPanel: React.FC = () => {
           {/* Desktop & Tablet (>=640px) matrix table */}
           <div className="civic-table-wrap hidden sm:block">
             <table className="w-full text-left text-xs">
-              <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md">
+              <thead className="border-b border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-[11px] uppercase tracking-wider text-ink-muted">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Category</th>
                   {priorities.map((pr) => (
@@ -565,7 +565,7 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
           ) : (
             <div className="civic-table-wrap">
               <table className="w-full text-left text-xs max-sm:block">
-                <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md max-sm:hidden">
+                <thead className="border-b border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Time</th>
                     <th className="px-4 py-3 font-semibold">Action</th>

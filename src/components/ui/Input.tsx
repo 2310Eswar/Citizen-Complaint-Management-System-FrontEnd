@@ -63,7 +63,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           placeholder={placeholder}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={`min-h-[48px] w-full rounded-full border bg-[var(--glass-bg-muted)] px-4 py-2 text-base text-ink backdrop-blur-md placeholder:text-ink-muted/70 transition-[border-color,background-color,box-shadow] duration-150 sm:text-[15px] ${
+          className={`min-h-[48px] w-full rounded-full border bg-[var(--glass-bg-muted)] px-4 py-2 text-base text-ink placeholder:text-ink-muted/70 transition-[border-color,background-color,box-shadow] duration-150 sm:text-[15px] ${
             error
               ? 'border-crimson focus-visible:border-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/25'
               : 'border-[var(--glass-border-strong)] hover:border-glow/60 focus-visible:border-[var(--accent-solid)] focus-visible:bg-[var(--glass-bg-elevated)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--accent-soft)]'

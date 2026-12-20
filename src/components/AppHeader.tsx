@@ -147,8 +147,8 @@ export const AppHeader: React.FC = () => {
         ref={headerRef}
         className={`sticky top-0 z-30 -mx-3.5 transition-[border-color,box-shadow,background-color,backdrop-filter] duration-200 sm:mx-0 sm:top-3 sm:rounded-[22px] ${
           scrolled
-            ? 'border-b border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] shadow-[var(--glass-shadow-hover)] backdrop-blur-xl sm:border'
-            : 'border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] shadow-[var(--glass-shadow)] backdrop-blur-md sm:border'
+            ? 'border-b border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] shadow-[var(--glass-shadow-hover)] backdrop-blur-md sm:border'
+            : 'border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] shadow-[var(--glass-shadow)] backdrop-blur-sm sm:border'
         }`}
       >
         <div className="mx-auto flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
@@ -232,7 +232,7 @@ export const AppHeader: React.FC = () => {
               aria-label={`${t('theme.label')}: ${t(`theme.${preference}`)}`}
               title={`${t('theme.label')}: ${t(`theme.${preference}`)}`}
               data-testid="theme-toggle"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink backdrop-blur-md transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:w-10"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:w-10"
             >
               <span className="relative h-4 w-4 shrink-0" aria-hidden="true">
                 <Moon
@@ -256,7 +256,7 @@ export const AppHeader: React.FC = () => {
                 aria-haspopup="menu"
                 onClick={() => setLangMenuOpen((o) => !o)}
                 data-testid="lang-toggle"
-                className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-2.5 text-xs font-semibold text-ink backdrop-blur-md transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:gap-1.5 sm:px-3.5"
+                className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-2.5 text-xs font-semibold text-ink transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:gap-1.5 sm:px-3.5"
               >
                 <Languages className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                 <span className="sm:hidden">{i18n.language?.startsWith('ta') ? 'த' : 'EN'}</span>
@@ -316,7 +316,7 @@ export const AppHeader: React.FC = () => {
                     aria-haspopup="menu"
                     aria-label={t('nav.accountMenu', 'Account menu')}
                     onClick={() => setMenuOpen((o) => !o)}
-                    className="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-[14px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-2.5 text-xs font-medium text-ink backdrop-blur-md transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:min-w-[42px]"
+                    className="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-[14px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-2.5 text-xs font-medium text-ink transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:min-w-[42px]"
                   >
                     <UserIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                     <ChevronDown

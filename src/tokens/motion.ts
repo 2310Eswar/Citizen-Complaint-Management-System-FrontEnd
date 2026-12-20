@@ -3,9 +3,9 @@
  * Rules: animate only `transform` and `opacity`; respect `prefers-reduced-motion`.
  */
 export const MOTION_DURATIONS = {
-  fast: 0.14,   // 140 ms — micro-feedback, button press, focus
-  normal: 0.3,  // 300 ms — page cross-fade, card slide-in
-  slow: 0.34,   // 340 ms — timeline draw, SLA ring sweep, dialog entrance
+  fast: 0.09,   // 90 ms — snappy micro-feedback & route exits
+  normal: 0.2,  // 200 ms — page cross-fade, card slide-in
+  slow: 0.28,   // 280 ms — timeline draw, SLA ring sweep, dialog entrance
 } as const;
 
 export const MOTION_EASE_OUT = [0.22, 1, 0.36, 1] as const;

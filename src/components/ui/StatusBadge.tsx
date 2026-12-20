@@ -27,75 +27,75 @@ const STATUS_META: Record<ComplaintStatus, StatusMeta> = {
   SUBMITTED: {
     icon: Inbox,
     classes:
-      'border-amber-signal/45 bg-amber-bg/75 text-amber-text backdrop-blur-md shadow-xs',
+      'border-amber-signal/45 bg-amber-bg/85 text-amber-text shadow-xs',
     dotClass: 'bg-amber-signal',
   },
   WARD_ASSIGNED: {
     icon: ShieldCheck,
     classes:
-      'border-[rgb(var(--rgb-info)/0.45)] bg-[rgb(var(--rgb-info-bg)/0.78)] text-[rgb(var(--rgb-info))] backdrop-blur-md shadow-xs',
+      'border-[rgb(var(--rgb-info)/0.45)] bg-[rgb(var(--rgb-info-bg)/0.85)] text-[rgb(var(--rgb-info))] shadow-xs',
     dotClass: 'bg-[rgb(var(--rgb-info))]',
   },
   ASSIGNED: {
     icon: UserCheck,
     classes:
-      'border-[rgb(var(--rgb-info)/0.45)] bg-[rgb(var(--rgb-info-bg)/0.78)] text-[rgb(var(--rgb-info))] backdrop-blur-md shadow-xs',
+      'border-[rgb(var(--rgb-info)/0.45)] bg-[rgb(var(--rgb-info-bg)/0.85)] text-[rgb(var(--rgb-info))] shadow-xs',
     dotClass: 'bg-[rgb(var(--rgb-info))]',
   },
   IN_PROGRESS: {
     icon: Wrench,
     classes:
-      'border-[rgb(var(--rgb-info)/0.5)] bg-[rgb(var(--rgb-info-bg)/0.82)] text-[rgb(var(--rgb-info))] backdrop-blur-md shadow-xs',
+      'border-[rgb(var(--rgb-info)/0.5)] bg-[rgb(var(--rgb-info-bg)/0.88)] text-[rgb(var(--rgb-info))] shadow-xs',
     dotClass: 'bg-[rgb(var(--rgb-info))]',
   },
   AWAITING_WARD_REVIEW: {
     icon: ClipboardCheck,
     classes:
-      'border-amber-signal/45 bg-amber-bg/75 text-amber-text backdrop-blur-md shadow-xs',
+      'border-amber-signal/45 bg-amber-bg/85 text-amber-text shadow-xs',
     dotClass: 'bg-amber-signal',
   },
   AWAITING_REVIEW: {
     icon: ClipboardCheck,
     classes:
-      'border-amber-signal/45 bg-amber-bg/75 text-amber-text backdrop-blur-md shadow-xs',
+      'border-amber-signal/45 bg-amber-bg/85 text-amber-text shadow-xs',
     dotClass: 'bg-amber-signal',
   },
   AWAITING_INFO: {
     icon: HelpCircle,
     classes:
-      'border-amber-signal/45 bg-amber-bg/75 text-amber-text backdrop-blur-md shadow-xs',
+      'border-amber-signal/45 bg-amber-bg/85 text-amber-text shadow-xs',
     dotClass: 'bg-amber-signal',
   },
   ESCALATED: {
     icon: ArrowUpRight,
     classes:
-      'border-crimson/45 bg-crimson-bg/80 text-crimson backdrop-blur-md shadow-xs',
+      'border-crimson/45 bg-crimson-bg/88 text-crimson shadow-xs',
     dotClass: 'bg-crimson',
     urgentPulse: true,
   },
   RESOLVED: {
     icon: CheckCircle2,
     classes:
-      'border-success/45 bg-success-bg/80 text-success backdrop-blur-md shadow-xs',
+      'border-success/45 bg-success-bg/88 text-success shadow-xs',
     dotClass: 'bg-success',
   },
   CLOSED: {
     icon: Lock,
     classes:
-      'border-success/35 bg-success-bg/55 text-success backdrop-blur-md shadow-xs',
+      'border-success/35 bg-success-bg/70 text-success shadow-xs',
     dotClass: 'bg-success',
   },
   REOPENED: {
     icon: RotateCcw,
     classes:
-      'border-amber-signal/45 bg-amber-bg/75 text-amber-text backdrop-blur-md shadow-xs',
+      'border-amber-signal/45 bg-amber-bg/85 text-amber-text shadow-xs',
     dotClass: 'bg-amber-signal',
     urgentPulse: true,
   },
   REJECTED: {
     icon: XCircle,
     classes:
-      'border-crimson/45 bg-crimson-bg/80 text-crimson backdrop-blur-md shadow-xs',
+      'border-crimson/45 bg-crimson-bg/88 text-crimson shadow-xs',
     dotClass: 'bg-crimson',
     urgentPulse: true,
   },
