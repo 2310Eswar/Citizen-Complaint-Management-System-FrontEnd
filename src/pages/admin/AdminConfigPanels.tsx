@@ -7,6 +7,7 @@ import { typedApi, type Schemas } from '@/api/typedApi';
 import { parseApiError } from '@/utils/apiError';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
 import { Dialog } from '@/components/ui/Dialog';
 import { Skeleton } from '@/components/ui/Skeleton';
 
@@ -97,7 +98,7 @@ export const CategoriesPanel: React.FC = () => {
       ) : (
         <div className="civic-table-wrap">
           <table className="w-full text-left text-xs max-sm:block">
-            <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
+            <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md max-sm:hidden">
               <tr>
                 <th className="px-4 py-3 font-semibold">Category</th>
                 <th className="px-4 py-3 font-semibold">Department</th>
@@ -161,29 +162,38 @@ export const CategoriesPanel: React.FC = () => {
         }}
         title={editing ? 'Edit category' : 'Add category'}
       >
-        <form onSubmit={(e) => { e.preventDefault(); saveMutation.mutate(); }} className="space-y-3">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (!departmentId) {
+              toast.error('Please select a department');
+              return;
+            }
+            saveMutation.mutate();
+          }}
+          className="space-y-3"
+        >
           <Input id="c-name" label="Category name" required value={name} onChange={(e) => setName(e.target.value)} />
-          <div>
-            <label className="mb-1 block text-xs font-medium">Department</label>
-            <select required value={departmentId} onChange={(e) => setDepartmentId(e.target.value)} className="civic-select text-sm">
-              <option value="">Select...</option>
-              {(deptsPage?.content ?? []).map((d) => (
-                <option key={d.id} value={d.id}>{d.name}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-medium">Default priority</label>
-            <select
-              value={defaultPriority}
-              onChange={(e) => setDefaultPriority(e.target.value as 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL')}
-              className="civic-select text-sm"
-            >
-              {(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const).map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
-          </div>
+          <Select
+            id="c-dept"
+            label="Department"
+            value={departmentId}
+            onValueChange={setDepartmentId}
+            placeholder="Select department…"
+            options={(deptsPage?.content ?? [])
+              .filter((d) => Boolean(d.id))
+              .map((d) => ({ value: d.id!, label: d.name ?? d.code ?? d.id! }))}
+          />
+          <Select
+            id="c-priority"
+            label="Default priority"
+            value={defaultPriority}
+            onValueChange={(v) => setDefaultPriority(v as 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL')}
+            options={(['LOW', 'MEDIUM', 'HIGH', 'CRITICAL'] as const).map((p) => ({
+              value: p,
+              label: p,
+            }))}
+          />
           <div className="flex justify-end gap-2">
             <Button type="button" variant="secondary" onClick={() => { setCreateOpen(false); setEditing(null); }}>Cancel</Button>
             <Button type="submit" variant="primary" loading={saveMutation.isPending}>Save</Button>
@@ -313,7 +323,7 @@ export const SlaPoliciesPanel: React.FC = () => {
           {/* Desktop & Tablet (>=640px) matrix table */}
           <div className="civic-table-wrap hidden sm:block">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted">
+              <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md">
                 <tr>
                   <th className="px-4 py-3 font-semibold">Category</th>
                   {priorities.map((pr) => (
@@ -555,7 +565,7 @@ export const SystemAndAuditPanel: React.FC<{ section?: 'settings' | 'audit' | 'b
           ) : (
             <div className="civic-table-wrap">
               <table className="w-full text-left text-xs max-sm:block">
-                <thead className="border-b border-border bg-surface-muted/45 text-[11px] uppercase tracking-wider text-ink-muted max-sm:hidden">
+                <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-wider text-ink-muted backdrop-blur-md max-sm:hidden">
                   <tr>
                     <th className="px-4 py-3 font-semibold">Time</th>
                     <th className="px-4 py-3 font-semibold">Action</th>

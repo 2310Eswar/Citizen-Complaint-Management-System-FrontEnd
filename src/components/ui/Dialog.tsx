@@ -28,12 +28,12 @@ export const Dialog: React.FC<DialogProps> = ({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal container={portalContainer}>
-        <DialogPrimitive.Overlay className="civic-dialog-overlay fixed inset-0 z-50 bg-black/55 backdrop-blur-sm" />
+        <DialogPrimitive.Overlay className="civic-dialog-overlay fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-md" />
         <DialogPrimitive.Content
-          className={`civic-dialog-content flex flex-col overflow-hidden border border-border bg-[var(--shell)] shadow-floating focus:outline-none dark:border-white/[0.1] ${contentClassName}`}
+          className={`civic-dialog-content flex flex-col overflow-hidden focus:outline-none ${contentClassName}`}
         >
           {/* Fixed dialog header */}
-          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border/80 px-6 py-4 dark:border-white/[0.08]">
+          <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--glass-border)] px-6 py-4">
             <div className="min-w-0 space-y-1">
               <DialogPrimitive.Title className="font-display text-lg font-bold tracking-tight text-ink">
                 {title}
@@ -46,7 +46,7 @@ export const Dialog: React.FC<DialogProps> = ({
             </div>
             <DialogPrimitive.Close
               aria-label={closeLabel}
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-[var(--glass-bg-hover)] hover:text-ink sm:h-10 sm:w-10"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </DialogPrimitive.Close>
@@ -57,7 +57,7 @@ export const Dialog: React.FC<DialogProps> = ({
 
           {/* Sticky footer when explicit footer actions are supplied */}
           {footer && (
-            <div className="flex shrink-0 flex-wrap justify-end gap-3 border-t border-border/80 bg-[var(--shell)] px-6 py-3.5 dark:border-white/[0.08]">
+            <div className="flex shrink-0 flex-wrap justify-end gap-3 border-t border-[var(--glass-border)] bg-[var(--glass-bg-modal)] px-6 py-3.5 backdrop-blur-md">
               {footer}
             </div>
           )}

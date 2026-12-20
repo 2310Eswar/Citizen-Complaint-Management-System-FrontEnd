@@ -91,9 +91,9 @@ export const StatTile: React.FC<StatTileProps> = ({
     </div>
   );
 
-  const baseClass = `civic-card p-4 transition-[transform,border-color,box-shadow,opacity] duration-150 ${
+  const baseClass = `civic-card p-4 transition-[transform,border-color,box-shadow,opacity] duration-200 hover:-translate-y-1 hover:border-[var(--glass-border-strong)] hover:shadow-[var(--glass-shadow-hover)] motion-reduce:hover:translate-y-0 ${
     active ? 'border-[var(--accent)] ring-2 ring-[var(--accent-soft)]' : ''
-  } ${isZero ? 'opacity-70' : ''} ${className}`;
+  } ${isZero ? 'opacity-75' : ''} ${className}`;
 
   if (onClick) {
     return (
@@ -101,7 +101,7 @@ export const StatTile: React.FC<StatTileProps> = ({
         type="button"
         aria-pressed={active}
         onClick={onClick}
-        className={`${baseClass} w-full cursor-pointer text-left hover:-translate-y-0.5 hover:border-border-strong hover:shadow-floating`}
+        className={`${baseClass} w-full cursor-pointer text-left`}
       >
         {content}
       </button>

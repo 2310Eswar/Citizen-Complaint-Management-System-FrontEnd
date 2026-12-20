@@ -989,14 +989,14 @@ export const OfficerQueuePage: React.FC = () => {
               const isFresh = Boolean(item.id && freshItemIds.has(item.id));
               const cardStaggerDelay = reduce
                 ? 0
-                : Math.min(idx, CITIZEN_STAGGER_MAX_CARDS - 1) * 0.04;
+                : Math.min(idx, CITIZEN_STAGGER_MAX_CARDS - 1) * 0.05;
 
               const attachCount = item.attachmentCount ?? 0;
 
               return (
                 <m.li
                   key={item.id}
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
                     duration: MOTION_DURATIONS.normal,
@@ -1017,7 +1017,7 @@ export const OfficerQueuePage: React.FC = () => {
                         navigate(`/officer/complaints/${item.id}`);
                       }
                     }}
-                    className={`group/qcard civic-card cursor-pointer p-5 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/35 hover:shadow-floating ${accentBorder} ${
+                    className={`group/qcard civic-card cursor-pointer p-5 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[var(--glass-border-strong)] hover:shadow-[var(--glass-shadow-hover)] motion-reduce:hover:translate-y-0 ${accentBorder} ${
                       isFresh ? 'border-[var(--accent)]/40 bg-[var(--accent-soft)]/45' : ''
                     }`}
                   >

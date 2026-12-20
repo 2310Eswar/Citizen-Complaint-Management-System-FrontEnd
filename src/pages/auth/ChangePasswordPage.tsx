@@ -82,6 +82,7 @@ export const ChangePasswordPage: React.FC = () => {
         <Input
           id="currentPassword"
           type="password"
+          floating
           label={t('auth.currentPasswordLabel')}
           error={errors.currentPassword?.message ? t(errors.currentPassword.message) : undefined}
           {...register('currentPassword')}
@@ -90,6 +91,7 @@ export const ChangePasswordPage: React.FC = () => {
         <Input
           id="newPassword"
           type="password"
+          floating
           label={t('auth.newPasswordLabel')}
           placeholder={t('auth.passwordPlaceholder')}
           error={errors.newPassword?.message ? t(errors.newPassword.message) : undefined}
@@ -99,6 +101,7 @@ export const ChangePasswordPage: React.FC = () => {
         <Input
           id="confirmPassword"
           type="password"
+          floating
           label={t('auth.confirmPasswordLabel')}
           placeholder={t('auth.passwordPlaceholder')}
           error={errors.confirmPassword?.message ? t(errors.confirmPassword.message) : undefined}

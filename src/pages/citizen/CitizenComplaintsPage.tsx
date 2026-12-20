@@ -33,6 +33,7 @@ import { Select } from '@/components/ui/Select';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { HeroPanel } from '@/components/ui/HeroPanel';
 import { StatTile } from '@/components/ui/StatTile';
+import { AuthBlobImage } from '@/components/ui/AuthBlobImage';
 import {
   ADMIN_SECTION_ENTER,
   MOTION_DURATIONS,
@@ -523,7 +524,7 @@ export const CitizenComplaintsPage: React.FC = () => {
                   // Cards stagger-fade in (40ms apart, max 8) on load, filter, and sort updates
                   <m.li
                     key={`${item.id}-${listEpoch}`}
-                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{
                       duration: MOTION_DURATIONS.normal,
@@ -531,9 +532,30 @@ export const CitizenComplaintsPage: React.FC = () => {
                       delay: reduce ? 0 : citizenCardDelay(idx),
                     }}
                   >
-                    <article className="civic-card group relative p-5 transition-[transform,border-color,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:border-border-strong hover:shadow-floating motion-reduce:hover:translate-y-0">
+                    <article className="civic-card group relative p-5 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-[var(--glass-border-strong)] hover:shadow-[var(--glass-shadow-hover)] motion-reduce:hover:translate-y-0">
                       <div className="flex flex-wrap items-center justify-between gap-4">
-                        <div className="min-w-0 flex-1 space-y-2.5">
+                        <div className="flex min-w-0 flex-1 items-start gap-3.5">
+                          {/* Image thumbnail or category glass preview */}
+                          <div className="hidden shrink-0 xs:block">
+                            {item.id && item.thumbnailAttachmentId ? (
+                              <AuthBlobImage
+                                complaintId={item.id}
+                                attachmentId={item.thumbnailAttachmentId}
+                                alt={item.categoryName ?? item.ticketNo ?? 'Complaint photo'}
+                                allowEnlarge={false}
+                                className="h-16 w-16 aspect-square rounded-2xl border border-[var(--glass-border-strong)] object-cover"
+                              />
+                            ) : (
+                              <div
+                                aria-hidden="true"
+                                className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--glass-border-strong)] bg-gradient-to-br from-[#4f8cff]/18 via-[#22d3c5]/14 to-[#8b5cf6]/18 text-[var(--accent-solid)] backdrop-blur-sm"
+                              >
+                                <FolderOpen className="h-6 w-6" />
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="min-w-0 flex-1 space-y-2.5">
                           <div className="flex flex-wrap items-center gap-2.5">
                             <span className="inline-flex items-center gap-1.5">
                               <Link
@@ -617,6 +639,7 @@ export const CitizenComplaintsPage: React.FC = () => {
                                 </span>
                               </time>
                             )}
+                          </div>
                           </div>
                         </div>
 

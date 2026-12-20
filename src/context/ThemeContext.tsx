@@ -7,8 +7,8 @@ export type ResolvedTheme = 'light' | 'dark';
 const STORAGE_KEY = 'civic_theme';
 
 const THEME_META_COLOR: Record<ResolvedTheme, string> = {
-  light: '#dfe5ec',
-  dark: '#0a0f18',
+  light: '#eef4ff',
+  dark: '#070b17',
 };
 
 interface ThemeContextValue {
@@ -20,7 +20,9 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 function getInitialTheme(): ResolvedTheme {
-  // Light white-shell theme is primary unless user explicitly selects Dark.
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
   return 'light';
 }
 
@@ -36,6 +38,20 @@ function readStoredPreference(): ThemePreference {
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [preference, setPreferenceState] = useState<ThemePreference>(readStoredPreference);
   const resolvedTheme: ResolvedTheme = preference;
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === 'light' || stored === 'dark') return undefined;
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => {
+      if (!window.localStorage.getItem(STORAGE_KEY)) {
+        setPreferenceState(e.matches ? 'dark' : 'light');
+      }
+    };
+    mql.addEventListener?.('change', onChange);
+    return () => mql.removeEventListener?.('change', onChange);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;

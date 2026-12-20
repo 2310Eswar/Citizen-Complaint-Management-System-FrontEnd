@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Sun,
   User as UserIcon,
+  X,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme, type ThemePreference } from '@/context/ThemeContext';
@@ -24,6 +25,7 @@ const NotificationsDrawer = lazy(() =>
     default: mod.NotificationsDrawer,
   }))
 );
+const MobileBottomNav = lazy(() => import('@/components/MobileBottomNav'));
 
 const THEME_CYCLE: ThemePreference[] = ['light', 'dark'];
 
@@ -34,9 +36,11 @@ export const AppHeader: React.FC = () => {
   const { data: publicSettings } = usePublicSettings();
   const navigate = useNavigate();
   const { pathname } = useLocation();
+
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
   const menuRef = useRef<HTMLDivElement | null>(null);
   const langRef = useRef<HTMLDivElement | null>(null);
@@ -65,14 +69,16 @@ export const AppHeader: React.FC = () => {
   useEffect(() => {
     setMenuOpen(false);
     setLangMenuOpen(false);
+    setMobileDrawerOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen && !langMenuOpen) return undefined;
+    if (!menuOpen && !langMenuOpen && !mobileDrawerOpen) return undefined;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMenuOpen(false);
         setLangMenuOpen(false);
+        setMobileDrawerOpen(false);
       }
     };
     const onClickOutside = (e: MouseEvent) => {
@@ -89,16 +95,26 @@ export const AppHeader: React.FC = () => {
       window.removeEventListener('keydown', onKey);
       document.removeEventListener('mousedown', onClickOutside);
     };
-  }, [menuOpen, langMenuOpen]);
+  }, [menuOpen, langMenuOpen, mobileDrawerOpen]);
 
-  const isLinkActive = (path: string) => pathname.startsWith(path);
+  const isLinkActive = (path: string) =>
+    path === '/' ? pathname === '/' : pathname === path || pathname.startsWith(`${path}/`);
 
   const navLinkClass = (path: string) =>
-    `relative inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium leading-snug whitespace-nowrap transition-colors duration-150 ${
+    `relative inline-flex min-h-[42px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium leading-snug whitespace-nowrap transition-colors duration-150 ${
       isLinkActive(path)
         ? 'font-semibold text-ink'
-        : 'text-ink-muted hover:bg-surface-muted hover:text-ink'
+        : 'text-ink-muted hover:bg-[var(--glass-bg-hover)] hover:text-ink'
     }`;
+
+  const renderUnderline = (path: string) => (
+    <span
+      aria-hidden="true"
+      className={`absolute bottom-1 left-3 right-3 h-[2.5px] origin-left rounded-full bg-gradient-to-r from-[#4f8cff] via-[#22d3c5] to-[#8b5cf6] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        isLinkActive(path) ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+      }`}
+    />
+  );
 
   const setLanguage = (lang: 'en' | 'ta') => {
     void i18n.changeLanguage(lang);
@@ -111,18 +127,12 @@ export const AppHeader: React.FC = () => {
   };
 
   const handleLogout = async () => {
+    setMobileDrawerOpen(false);
     await logout();
     navigate('/login');
   };
 
   const isDark = preference === 'dark';
-
-  const activeDot = (
-    <span
-      aria-hidden="true"
-      className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[var(--accent)]"
-    />
-  );
 
   return (
     <>
@@ -135,26 +145,26 @@ export const AppHeader: React.FC = () => {
 
       <header
         ref={headerRef}
-        className={`sticky top-0 z-30 backdrop-blur-md transition-[border-color,box-shadow,background-color] duration-200 sm:rounded-t-[32px] ${
+        className={`sticky top-0 z-30 transition-[border-color,box-shadow,background-color,backdrop-filter] duration-200 md:top-2 md:rounded-[22px] ${
           scrolled
-            ? 'border-b border-border bg-[var(--shell)]/94 shadow-sm backdrop-blur-xl max-sm:bg-[var(--shell)]'
-            : 'border-b border-transparent bg-[var(--shell)]/78 max-sm:bg-[var(--shell)]/95'
+            ? 'border-b border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] shadow-[var(--glass-shadow-hover)] backdrop-blur-xl md:border'
+            : 'border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] shadow-[var(--glass-shadow)] backdrop-blur-md md:border'
         }`}
       >
-        <div className="mx-auto flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-8 sm:py-3">
+        <div className="mx-auto flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
           <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <Link
               to="/"
-              className="inline-flex min-h-[40px] min-w-0 items-center gap-2 rounded-full px-0.5 font-display text-base font-extrabold tracking-tight text-ink transition-opacity hover:opacity-90 sm:min-h-[44px] sm:gap-2.5 sm:px-1 sm:text-lg"
+              className="inline-flex min-h-[44px] min-w-0 items-center gap-2 rounded-full px-0.5 font-display text-base font-extrabold tracking-tight text-ink transition-opacity hover:opacity-90 sm:gap-2.5 sm:px-1 sm:text-lg"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] bg-white/90 p-0.5 shadow-xs ring-1 ring-black/[0.06] sm:h-10 sm:w-10 sm:rounded-[14px]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[12px] border border-[var(--glass-border-strong)] bg-white/85 p-0.5 shadow-sm sm:h-10 sm:w-10 sm:rounded-[14px]">
                 <BrandLogo className="h-full w-full" />
               </span>
               <span className="inline-flex min-w-0 items-baseline truncate">
                 <span className="truncate">{t('app.title')}</span>
                 <span
                   aria-hidden="true"
-                  className="ml-0.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                  className="ml-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-[#4f8cff] to-[#22d3c5]"
                 />
               </span>
             </Link>
@@ -162,7 +172,7 @@ export const AppHeader: React.FC = () => {
             {publicSettings?.demoTimingActive && (
               <span
                 title={t('app.demoTimingTitle')}
-                className="hidden items-center gap-1.5 rounded-full border border-amber-signal/40 bg-amber-bg px-3 py-1 text-xs font-semibold text-amber-text sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-full border border-amber-signal/40 bg-amber-bg/85 px-3 py-1 text-xs font-semibold text-amber-text backdrop-blur-sm sm:inline-flex"
               >
                 <Clock className="h-3.5 w-3.5 text-amber-signal" aria-hidden="true" />
                 <span>{t('app.demoTiming')}</span>
@@ -177,24 +187,24 @@ export const AppHeader: React.FC = () => {
             {isAuthenticated && user && (
               <>
                 {user.role === 'CITIZEN' && (
-                  <Link to="/citizen" className={`hidden sm:inline-flex ${navLinkClass('/citizen')}`}>
+                  <Link to="/citizen" className={`hidden md:inline-flex ${navLinkClass('/citizen')}`}>
                     <span>{t('nav.citizenPortal')}</span>
-                    {isLinkActive('/citizen') && activeDot}
+                    {renderUnderline('/citizen')}
                   </Link>
                 )}
                 {user.role === 'OFFICER' && (
-                  <Link to="/officer" className={`hidden sm:inline-flex ${navLinkClass('/officer')}`}>
+                  <Link to="/officer" className={`hidden md:inline-flex ${navLinkClass('/officer')}`}>
                     <span>{t('nav.officerPortal')}</span>
-                    {isLinkActive('/officer') && activeDot}
+                    {renderUnderline('/officer')}
                   </Link>
                 )}
                 {user.role === 'ADMIN' && (
-                  <Link to="/admin" className={`hidden sm:inline-flex ${navLinkClass('/admin')}`}>
-                    <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-solid)]">
+                  <Link to="/admin" className={`hidden md:inline-flex ${navLinkClass('/admin')}`}>
+                    <span className="rounded-full border border-[var(--accent)]/35 bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-solid)]">
                       {t('nav.superAdmin', 'Super admin')}
                     </span>
                     <span>{t('nav.adminPortal')}</span>
-                    {isLinkActive('/admin') && activeDot}
+                    {renderUnderline('/admin')}
                   </Link>
                 )}
 
@@ -204,14 +214,14 @@ export const AppHeader: React.FC = () => {
                   className={`hidden min-[1100px]:inline-flex ${navLinkClass('/profile')}`}
                 >
                   <span>{t('nav.profile', 'Profile')}</span>
-                  {isLinkActive('/profile') && activeDot}
+                  {renderUnderline('/profile')}
                 </Link>
                 <Link
                   to="/change-password"
                   className={`hidden min-[1100px]:inline-flex ${navLinkClass('/change-password')}`}
                 >
                   <span>{t('nav.changePassword')}</span>
-                  {isLinkActive('/change-password') && activeDot}
+                  {renderUnderline('/change-password')}
                 </Link>
               </>
             )}
@@ -222,16 +232,16 @@ export const AppHeader: React.FC = () => {
               aria-label={`${t('theme.label')}: ${t(`theme.${preference}`)}`}
               title={`${t('theme.label')}: ${t(`theme.${preference}`)}`}
               data-testid="theme-toggle"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-[var(--shell)]/90 text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:h-10 sm:w-10"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink backdrop-blur-md transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:w-10"
             >
               <span className="relative h-4 w-4 shrink-0" aria-hidden="true">
                 <Moon
-                  className={`absolute inset-0 h-4 w-4 text-ink-muted transition-[transform,opacity] duration-200 motion-reduce:transition-none ${
+                  className={`absolute inset-0 h-4 w-4 text-ink transition-[transform,opacity] duration-200 motion-reduce:transition-none ${
                     isDark ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-75 opacity-0'
                   }`}
                 />
                 <Sun
-                  className={`absolute inset-0 h-4 w-4 text-ink-muted transition-[transform,opacity] duration-200 motion-reduce:transition-none ${
+                  className={`absolute inset-0 h-4 w-4 text-ink transition-[transform,opacity] duration-200 motion-reduce:transition-none ${
                     !isDark ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-75 opacity-0'
                   }`}
                 />
@@ -246,7 +256,7 @@ export const AppHeader: React.FC = () => {
                 aria-haspopup="menu"
                 onClick={() => setLangMenuOpen((o) => !o)}
                 data-testid="lang-toggle"
-                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-border bg-[var(--shell)]/90 px-2 text-xs font-semibold text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:gap-1.5 sm:px-3.5"
+                className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-2.5 text-xs font-semibold text-ink backdrop-blur-md transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:gap-1.5 sm:px-3.5"
               >
                 <Languages className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                 <span className="sm:hidden">{i18n.language?.startsWith('ta') ? 'த' : 'EN'}</span>
@@ -262,18 +272,18 @@ export const AppHeader: React.FC = () => {
                 <div
                   role="menu"
                   aria-label={t('app.language', 'Language')}
-                  className="absolute right-0 z-40 mt-2 w-36 rounded-[18px] border border-border bg-[var(--shell)] p-1.5 shadow-floating dark:border-white/[0.1]"
+                  className="absolute right-0 z-40 mt-2 w-36 rounded-[18px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] p-1.5 shadow-[var(--glass-shadow-hover)] backdrop-blur-xl"
                 >
                   <button
                     type="button"
                     role="menuitemradio"
                     aria-checked={!i18n.language?.startsWith('ta')}
                     onClick={() => setLanguage('en')}
-                    className="flex min-h-[38px] w-full items-center justify-between rounded-[12px] px-3 text-left text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                    className="flex min-h-[40px] w-full items-center justify-between rounded-[12px] px-3 text-left text-xs font-semibold text-ink transition-colors hover:bg-[var(--glass-bg-hover)]"
                   >
                     <span>English</span>
                     {!i18n.language?.startsWith('ta') && (
-                      <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-[var(--accent-solid)]" aria-hidden="true" />
                     )}
                   </button>
                   <button
@@ -281,11 +291,11 @@ export const AppHeader: React.FC = () => {
                     role="menuitemradio"
                     aria-checked={Boolean(i18n.language?.startsWith('ta'))}
                     onClick={() => setLanguage('ta')}
-                    className="flex min-h-[38px] w-full items-center justify-between rounded-[12px] px-3 text-left text-xs font-semibold text-ink transition-colors hover:bg-surface-muted"
+                    className="flex min-h-[40px] w-full items-center justify-between rounded-[12px] px-3 text-left text-xs font-semibold text-ink transition-colors hover:bg-[var(--glass-bg-hover)]"
                   >
                     <span>தமிழ்</span>
                     {i18n.language?.startsWith('ta') && (
-                      <Check className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                      <Check className="h-3.5 w-3.5 text-[var(--accent-solid)]" aria-hidden="true" />
                     )}
                   </button>
                 </div>
@@ -298,7 +308,7 @@ export const AppHeader: React.FC = () => {
                   <NotificationsDrawer />
                 </Suspense>
 
-                {/* Narrow viewports (< 1100px): collapse secondary links into an accessible popover menu */}
+                {/* Tablet & mobile popover menu */}
                 <div ref={menuRef} className="relative min-[1100px]:hidden">
                   <button
                     type="button"
@@ -306,7 +316,7 @@ export const AppHeader: React.FC = () => {
                     aria-haspopup="menu"
                     aria-label={t('nav.accountMenu', 'Account menu')}
                     onClick={() => setMenuOpen((o) => !o)}
-                    className="inline-flex h-9 min-w-[38px] shrink-0 items-center justify-center gap-1 rounded-[12px] border border-border bg-[var(--shell)] px-2 text-xs font-medium text-ink shadow-xs transition-[transform,border-color,background-color] duration-150 hover:-translate-y-px hover:border-border-strong hover:bg-surface-muted active:scale-[0.96] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 sm:h-10 sm:min-w-[40px] sm:gap-1.5 sm:rounded-[14px] sm:px-2.5"
+                    className="inline-flex h-11 min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-[14px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-2.5 text-xs font-medium text-ink backdrop-blur-md transition-[transform,border-color,background-color] duration-150 hover:scale-[1.03] hover:bg-[var(--glass-bg-hover)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:min-w-[42px]"
                   >
                     <UserIcon className="h-4 w-4 text-ink-muted" aria-hidden="true" />
                     <ChevronDown
@@ -319,13 +329,13 @@ export const AppHeader: React.FC = () => {
                   {menuOpen && (
                     <div
                       role="menu"
-                      className="absolute right-0 mt-2 w-56 rounded-[20px] border border-border bg-[var(--shell)] p-1.5 shadow-floating dark:border-white/[0.1]"
+                      className="absolute right-0 z-40 mt-2 w-56 rounded-[20px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] p-1.5 shadow-[var(--glass-shadow-hover)] backdrop-blur-xl"
                     >
                       {user.role === 'CITIZEN' && (
                         <Link
                           to="/citizen"
                           role="menuitem"
-                          className="flex min-h-[42px] items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted sm:hidden"
+                          className="flex min-h-[44px] items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-ink transition-colors hover:bg-[var(--glass-bg-hover)] md:hidden"
                         >
                           <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-solid)]" aria-hidden="true" />
                           <span>{t('nav.citizenPortal')}</span>
@@ -335,7 +345,7 @@ export const AppHeader: React.FC = () => {
                         <Link
                           to="/officer"
                           role="menuitem"
-                          className="flex min-h-[42px] items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted sm:hidden"
+                          className="flex min-h-[44px] items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-ink transition-colors hover:bg-[var(--glass-bg-hover)] md:hidden"
                         >
                           <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-solid)]" aria-hidden="true" />
                           <span>{t('nav.officerPortal')}</span>
@@ -345,7 +355,7 @@ export const AppHeader: React.FC = () => {
                         <Link
                           to="/admin"
                           role="menuitem"
-                          className="flex min-h-[42px] items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-ink transition-colors hover:bg-surface-muted sm:hidden"
+                          className="flex min-h-[44px] items-center gap-2 rounded-[14px] px-3 text-xs font-semibold text-ink transition-colors hover:bg-[var(--glass-bg-hover)] md:hidden"
                         >
                           <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-solid)]" aria-hidden="true" />
                           <span>{t('nav.adminPortal')}</span>
@@ -354,7 +364,7 @@ export const AppHeader: React.FC = () => {
                       <Link
                         to="/profile"
                         role="menuitem"
-                        className="flex min-h-[42px] items-center gap-2 rounded-[14px] px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-muted"
+                        className="flex min-h-[44px] items-center gap-2 rounded-[14px] px-3 text-xs font-medium text-ink transition-colors hover:bg-[var(--glass-bg-hover)]"
                       >
                         <UserIcon className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                         <span>{t('nav.profile', 'Profile')}</span>
@@ -362,7 +372,7 @@ export const AppHeader: React.FC = () => {
                       <Link
                         to="/change-password"
                         role="menuitem"
-                        className="flex min-h-[42px] items-center gap-2 rounded-[14px] px-3 text-xs font-medium text-ink transition-colors hover:bg-surface-muted"
+                        className="flex min-h-[44px] items-center gap-2 rounded-[14px] px-3 text-xs font-medium text-ink transition-colors hover:bg-[var(--glass-bg-hover)]"
                       >
                         <KeyRound className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                         <span>{t('nav.changePassword')}</span>
@@ -374,7 +384,7 @@ export const AppHeader: React.FC = () => {
                           setMenuOpen(false);
                           void handleLogout();
                         }}
-                        className="mt-1 flex min-h-[42px] w-full items-center gap-2 rounded-[14px] border-t border-border/70 px-3 pt-1 text-left text-xs font-semibold text-crimson transition-colors hover:bg-crimson-bg sm:hidden"
+                        className="mt-1 flex min-h-[44px] w-full items-center gap-2 rounded-[14px] border-t border-[var(--glass-border)] px-3 pt-1 text-left text-xs font-semibold text-crimson transition-colors hover:bg-crimson-bg/80 md:hidden"
                       >
                         <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>{t('app.logout')}</span>
@@ -391,7 +401,7 @@ export const AppHeader: React.FC = () => {
                   aria-label={t('app.logout')}
                   title={t('app.logout')}
                   leftIcon={<LogOut className="h-4 w-4" aria-hidden="true" />}
-                  className="hidden shrink-0 whitespace-nowrap hover:!bg-crimson-bg hover:!text-crimson sm:inline-flex"
+                  className="hidden shrink-0 whitespace-nowrap hover:!bg-crimson-bg/80 hover:!text-crimson md:inline-flex"
                 >
                   <span>{t('app.logout')}</span>
                 </Button>
@@ -400,21 +410,58 @@ export const AppHeader: React.FC = () => {
               <>
                 <Link
                   to="/login"
-                  className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full px-2.5 text-xs font-semibold text-ink-muted transition-colors duration-150 hover:bg-surface-muted hover:text-ink sm:h-10 sm:px-4"
+                  className="hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full px-4 text-xs font-semibold text-ink-muted transition-colors duration-150 hover:bg-[var(--glass-bg-hover)] hover:text-ink sm:inline-flex"
                 >
                   <span>{t('nav.login')}</span>
                 </Link>
                 <Link
                   to="/register"
-                  className="inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#ff5a28] to-[#d93a0b] px-3 text-xs font-semibold text-white shadow-sm transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[var(--shadow-accent)] active:scale-[0.97] motion-reduce:transform-none sm:h-10 sm:px-5"
+                  className="civic-btn-shine hidden h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-gradient-to-r from-[#4f8cff] via-[#6366f1] to-[#8b5cf6] px-5 text-xs font-semibold text-white shadow-sm transition-[transform,box-shadow] duration-150 ease-out hover:scale-[1.03] hover:shadow-[var(--shadow-accent)] active:scale-[0.97] motion-reduce:transform-none sm:inline-flex"
                 >
                   {t('nav.register')}
                 </Link>
+                <button
+                  type="button"
+                  aria-label={t('nav.menu', 'Open menu')}
+                  aria-expanded={mobileDrawerOpen}
+                  onClick={() => setMobileDrawerOpen((v) => !v)}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink backdrop-blur-md sm:hidden"
+                >
+                  {mobileDrawerOpen ? (
+                    <X className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5" aria-hidden="true" />
+                  )}
+                </button>
               </>
             )}
           </nav>
         </div>
+
+        {/* Mobile glass slide-down drawer for anonymous quick links */}
+        {mobileDrawerOpen && !isAuthenticated && (
+          <div className="border-t border-[var(--glass-border)] px-3 pb-3 pt-2 sm:hidden">
+            <div className="grid grid-cols-2 gap-2">
+              <Link
+                to="/login"
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-4 text-xs font-semibold text-ink"
+              >
+                <span>{t('nav.login')}</span>
+              </Link>
+              <Link
+                to="/register"
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#4f8cff] to-[#8b5cf6] px-4 text-xs font-semibold text-white"
+              >
+                <span>{t('nav.register')}</span>
+              </Link>
+            </div>
+          </div>
+        )}
       </header>
+
+      <Suspense fallback={null}>
+        <MobileBottomNav user={user ?? null} isAuthenticated={isAuthenticated} />
+      </Suspense>
     </>
   );
 };

@@ -48,7 +48,9 @@ export const ReportWizardStepper: React.FC<ReportWizardStepperProps> = ({
               <span
                 key={st.idx}
                 className={`h-1.5 rounded-full transition-colors duration-300 ${
-                  filled ? 'bg-brand' : 'bg-[var(--surface-2)]'
+                  filled
+                    ? 'bg-gradient-to-r from-[#4f8cff] via-[#22d3c5] to-[#8b5cf6]'
+                    : 'bg-[var(--glass-bg-muted)]'
                 }`}
               />
             );
@@ -60,14 +62,14 @@ export const ReportWizardStepper: React.FC<ReportWizardStepperProps> = ({
       <div className="relative hidden sm:block">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-10 right-10 top-1/2 h-[2px] -translate-y-1/2 overflow-hidden rounded-full bg-border dark:bg-white/[0.08]"
+          className="pointer-events-none absolute left-10 right-10 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-[var(--glass-border)]"
         >
           <div
             style={{
               width: `${progressRatio * 100}%`,
               transitionDuration: reduceMotion ? '0ms' : `${WIZARD_STEPPER_FILL_MS}ms`,
             }}
-            className="h-full rounded-full bg-brand transition-[width] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="h-full rounded-full bg-gradient-to-r from-[#4f8cff] via-[#22d3c5] to-[#8b5cf6] transition-[width] ease-[cubic-bezier(0.22,1,0.36,1)]"
           />
         </div>
 
@@ -86,18 +88,18 @@ export const ReportWizardStepper: React.FC<ReportWizardStepperProps> = ({
                   onClick={() => {
                     if (done) onSelectStep(st.idx);
                   }}
-                  className={`relative flex min-h-[48px] w-full items-center gap-2.5 rounded-full border px-3.5 py-2 text-left text-xs font-semibold transition-[border-color,background-color,box-shadow,color] duration-200 ${
+                  className={`relative flex min-h-[48px] w-full items-center gap-2.5 rounded-full border px-3.5 py-2 text-left text-xs font-semibold backdrop-blur-md transition-[border-color,background-color,box-shadow,color] duration-200 ${
                     active
-                      ? 'border-brand bg-[var(--shell)] text-ink shadow-card'
+                      ? 'border-[var(--accent)] bg-[var(--glass-bg-elevated)] text-ink shadow-[var(--glass-shadow)]'
                       : done
-                        ? 'cursor-pointer border-border bg-[var(--shell)] text-ink hover:border-border-strong'
-                        : 'cursor-not-allowed border-border bg-[var(--surface-2)] text-ink-muted opacity-65'
+                        ? 'cursor-pointer border-[var(--glass-border-strong)] bg-[var(--glass-bg-elevated)] text-ink hover:border-[var(--accent)]/60'
+                        : 'cursor-not-allowed border-[var(--glass-border)] bg-[var(--glass-bg-muted)] text-ink-muted opacity-65'
                   }`}
                 >
                   <span
                     className={`relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-stat text-xs font-bold transition-colors duration-200 ${
                       active
-                        ? 'border-brand bg-brand text-white'
+                        ? 'border-transparent bg-gradient-to-r from-[#4f8cff] to-[#8b5cf6] text-white'
                         : done
                           ? 'border-success/40 bg-success-bg text-success'
                           : 'border-current'

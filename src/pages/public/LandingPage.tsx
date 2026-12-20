@@ -83,13 +83,13 @@ export const LandingPage: React.FC = () => {
         actions={
           <>
             <Link to="/citizen/report" className="w-full sm:w-auto">
-              <Button variant="primary" className="w-full sm:w-auto">
+              <Button variant="primary" className="civic-btn-shine w-full sm:w-auto">
                 <FilePlus2 className="h-4 w-4" aria-hidden="true" />
                 {t('citizen.reportIssueCta', 'Report an issue')}
               </Button>
             </Link>
             <Link to="/public/sla-report" className="w-full sm:w-auto">
-              <Button variant="secondary" className="w-full sm:w-auto">
+              <Button variant="secondary" className="civic-btn-shine w-full sm:w-auto">
                 {t('public.viewSlaReport', 'Public SLA report')}
               </Button>
             </Link>
@@ -103,7 +103,7 @@ export const LandingPage: React.FC = () => {
         <m.div {...heroStagger(3)}>
           <form
             onSubmit={handleTrack}
-            className="flex max-w-xl flex-col gap-3 rounded-[22px] border border-border bg-[var(--shell)]/92 p-4 shadow-card backdrop-blur-md sm:flex-row sm:items-end sm:px-5"
+            className="flex max-w-xl flex-col gap-3 rounded-[22px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-elevated)] p-4 shadow-[var(--glass-shadow)] backdrop-blur-md sm:flex-row sm:items-end sm:px-5"
           >
             <div className="min-w-0 flex-1">
               <Input
@@ -114,7 +114,7 @@ export const LandingPage: React.FC = () => {
                 placeholder="demo-track-1"
               />
             </div>
-            <Button type="submit" variant="primary" className="w-full shrink-0 sm:w-auto">
+            <Button type="submit" variant="primary" className="civic-btn-shine w-full shrink-0 sm:w-auto">
               <Search className="h-4 w-4" aria-hidden="true" />
               {t('public.trackButton', 'Track')}
             </Button>
@@ -123,10 +123,10 @@ export const LandingPage: React.FC = () => {
       </HeroPanel>
 
       <section aria-label={t('public.howItWorksTitle', 'How it works')} className="space-y-5">
-        <h2 className="font-display text-xl font-bold tracking-tight text-ink">
+        <h2 className="font-display text-[clamp(1.25rem,1.1rem+0.7vw,1.65rem)] font-bold tracking-tight text-ink">
           {t('public.howItWorksTitle', 'How it works')}
         </h2>
-        <div className="grid gap-5 sm:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {steps.map((step, idx) => (
             <m.div
               key={step.title}
@@ -136,9 +136,9 @@ export const LandingPage: React.FC = () => {
               transition={{
                 duration: MOTION_DURATIONS.normal,
                 ease: MOTION_EASE_OUT,
-                delay: reduce ? 0 : idx * 0.06,
+                delay: reduce ? 0 : idx * 0.05,
               }}
-              className="civic-card space-y-3 p-6 transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-floating"
+              className="civic-card space-y-3 p-6 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[var(--glass-border-strong)] hover:shadow-[var(--glass-shadow-hover)] motion-reduce:hover:translate-y-0"
             >
               <div
                 className={`${step.tileClass} flex h-11 w-11 items-center justify-center rounded-[14px]`}

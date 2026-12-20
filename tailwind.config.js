@@ -6,6 +6,14 @@ export default {
     './src/**/*.{js,ts,jsx,tsx}',
   ],
   theme: {
+    screens: {
+      xs: '360px',
+      sm: '480px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         canvas: 'rgb(var(--rgb-canvas) / <alpha-value>)',
@@ -48,6 +56,7 @@ export default {
       },
       fontFamily: {
         sans: [
+          'Inter',
           'Plus Jakarta Sans Variable',
           'Noto Sans Tamil',
           'Plus Jakarta Fallback',
@@ -55,7 +64,8 @@ export default {
           'sans-serif',
         ],
         display: [
-          'Outfit',
+          'Poppins',
+          'Inter',
           'Plus Jakarta Sans Variable',
           'Noto Sans Tamil',
           'Plus Jakarta Fallback',

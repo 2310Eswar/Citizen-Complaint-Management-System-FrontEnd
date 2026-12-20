@@ -67,9 +67,9 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
           <m.div
             initial={reduce ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.28, ease: MOTION_EASE_OUT }}
+            transition={{ duration: 0.3, ease: MOTION_EASE_OUT }}
           >
-            <h1 className="font-display text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-ink break-words sm:text-4xl lg:text-[44px]">
+            <h1 className="font-display text-[clamp(1.75rem,1.35rem+1.8vw,2.5rem)] font-extrabold leading-[1.15] tracking-[-0.02em] text-ink break-words">
               {title}
             </h1>
           </m.div>
@@ -79,7 +79,7 @@ export const HeroPanel: React.FC<HeroPanelProps> = ({
               initial={reduce ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.24, delay: reduce ? 0 : 0.08 }}
-              className="max-w-[65ch] text-[15px] leading-relaxed text-ink-muted sm:text-base"
+              className="max-w-[65ch] text-[clamp(0.95rem,0.9rem+0.25vw,1.0625rem)] leading-relaxed text-ink-muted"
             >
               {subtitle}
             </m.p>

@@ -706,7 +706,7 @@ export const AdminUsersPanel: React.FC = () => {
           </div>
         ) : (
           <table className="w-full text-left text-xs max-sm:block">
-            <thead className="sticky top-0 z-10 border-b border-border bg-surface-muted/85 text-[11px] uppercase tracking-[0.08em] text-ink-muted backdrop-blur-sm dark:border-white/[0.08] max-sm:hidden">
+            <thead className="sticky top-0 z-10 border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] text-[11px] uppercase tracking-[0.08em] text-ink-muted backdrop-blur-md max-sm:hidden">
               <tr>
                 <th className="px-5 py-3.5 font-semibold">{t('admin.users.colName', 'Name')}</th>
                 <th className="px-5 py-3.5 font-semibold">

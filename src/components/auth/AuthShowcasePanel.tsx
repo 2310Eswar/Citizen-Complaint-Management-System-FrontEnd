@@ -66,12 +66,12 @@ export const AuthShowcasePanel: React.FC<AuthShowcasePanelProps> = ({
   return (
     <section
       aria-label={t('nav.civicCare', 'CivicCare')}
-      className="relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[26px] p-5 text-white shadow-[0_24px_60px_rgba(79,70,229,0.22)] md:min-h-[540px] md:p-7"
+      className="relative flex h-full min-h-[220px] flex-col justify-between overflow-hidden rounded-[26px] border border-white/25 p-5 text-white shadow-[0_24px_60px_rgba(31,38,135,0.28)] backdrop-blur-xl md:min-h-[540px] md:p-7"
       style={{
         background:
           mode === 'login'
-            ? 'linear-gradient(142deg, #4338ca 0%, #7c3aed 44%, #ec4899 82%, #ff5a28 118%)'
-            : 'linear-gradient(142deg, #4f46e5 0%, #9333ea 48%, #f43f5e 94%, #fb923c 124%)',
+            ? 'linear-gradient(142deg, rgba(79,140,255,0.88) 0%, rgba(139,92,246,0.88) 52%, rgba(34,211,197,0.82) 100%)'
+            : 'linear-gradient(142deg, rgba(79,140,255,0.88) 0%, rgba(139,92,246,0.88) 55%, rgba(244,114,182,0.84) 105%)',
       }}
     >
       {/* Ambient radial light blobs */}

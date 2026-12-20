@@ -220,12 +220,22 @@ export const AppRoutes: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen px-0 text-ink sm:px-5 sm:py-6 md:px-7">
+    <div className="relative min-h-[100dvh] px-0 text-ink sm:px-5 sm:py-5 md:px-7">
+      {/* Fixed glassmorphic mesh gradient + 3 slow-drifting blurred orbs */}
+      <div className="civic-mesh-canvas" aria-hidden="true">
+        <div className="civic-orb civic-orb-blue" />
+        <div className="civic-orb civic-orb-violet" />
+        <div className="civic-orb civic-orb-teal" />
+      </div>
+
       {showIntro && <LogoIntroSplash onExitComplete={handleIntroExitComplete} />}
       <div className="civic-shell">
         <AppHeader />
         <OfflineBanner />
-        <main id="main-content" className="flex-1 px-3.5 pb-10 sm:px-8 sm:pb-12">
+        <main
+          id="main-content"
+          className="flex-1 px-3.5 pb-28 pt-2 sm:px-6 sm:pb-24 md:px-8 md:pb-12"
+        >
           <ErrorBoundary>
             <AnimatedRoutes />
           </ErrorBoundary>

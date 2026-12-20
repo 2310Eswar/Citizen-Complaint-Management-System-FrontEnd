@@ -54,10 +54,10 @@ export const Select: React.FC<SelectProps> = ({
           id={triggerId}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className={`group/select inline-flex min-h-[48px] w-full items-center justify-between gap-2 rounded-full border bg-[var(--surface-2)] px-4 py-2 text-[15px] text-ink transition-[border-color,background-color,box-shadow] duration-150 ${
+          className={`group/select inline-flex min-h-[48px] w-full items-center justify-between gap-2 rounded-full border bg-[var(--glass-bg-muted)] px-4 py-2 text-base text-ink backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-150 sm:text-[15px] ${
             error
               ? 'border-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/25'
-              : 'border-border hover:border-border-strong focus-visible:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--accent-soft)]'
+              : 'border-[var(--glass-border-strong)] hover:border-glow/60 focus-visible:border-[var(--accent-solid)] focus-visible:bg-[var(--glass-bg-elevated)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--accent-soft)]'
           } disabled:cursor-not-allowed disabled:opacity-60`}
         >
           <span className="truncate">
@@ -75,7 +75,7 @@ export const Select: React.FC<SelectProps> = ({
           <SelectPrimitive.Content
             position="popper"
             sideOffset={6}
-            className="civic-select-content z-50 max-h-64 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[18px] border border-border bg-[var(--shell)] shadow-floating"
+            className="civic-select-content z-50 max-h-64 min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-[18px] border border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] shadow-[var(--glass-shadow-hover)] backdrop-blur-xl"
           >
             <SelectPrimitive.Viewport className="civic-select-inner p-1.5">
               {options.map((opt) => (
@@ -83,7 +83,7 @@ export const Select: React.FC<SelectProps> = ({
                   key={opt.value}
                   value={opt.value}
                   disabled={opt.disabled}
-                  className="relative flex min-h-[40px] cursor-pointer select-none items-center rounded-full py-1.5 pl-8 pr-3 text-sm text-ink outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-brand-soft data-[disabled]:opacity-50"
+                  className="relative flex min-h-[42px] cursor-pointer select-none items-center rounded-full py-1.5 pl-8 pr-3 text-sm text-ink outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-[var(--accent-soft)] data-[disabled]:opacity-50"
                 >
                   <span className="absolute left-2.5 flex h-4 w-4 items-center justify-center">
                     <SelectPrimitive.ItemIndicator>

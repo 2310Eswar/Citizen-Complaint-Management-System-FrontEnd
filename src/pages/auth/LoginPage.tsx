@@ -107,6 +107,7 @@ export const LoginPage: React.FC = () => {
           <Input
             id="identifier"
             type="text"
+            floating
             autoComplete="username"
             label={t('auth.identifierLabel')}
             placeholder={t('auth.identifierPlaceholder')}
@@ -117,6 +118,7 @@ export const LoginPage: React.FC = () => {
           <Input
             id="password"
             type="password"
+            floating
             autoComplete="current-password"
             label={t('auth.passwordLabel')}
             placeholder={t('auth.passwordPlaceholder')}

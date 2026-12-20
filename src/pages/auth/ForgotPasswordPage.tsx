@@ -110,6 +110,7 @@ export const ForgotPasswordPage: React.FC = () => {
           <Input
             id="fp-identifier"
             type="text"
+            floating
             label={t('auth.identifierLabel')}
             placeholder={t('auth.identifierPlaceholder')}
             error={
@@ -135,6 +136,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <Input
               id="fp-newPassword"
               type="password"
+              floating
               label={t('auth.newPasswordLabel')}
               placeholder={t('auth.passwordPlaceholder')}
               error={
@@ -148,6 +150,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <Input
               id="fp-confirmPassword"
               type="password"
+              floating
               label={t('auth.confirmPasswordLabel')}
               placeholder={t('auth.passwordPlaceholder')}
               error={

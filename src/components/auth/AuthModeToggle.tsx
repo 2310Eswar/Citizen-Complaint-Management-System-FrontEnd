@@ -25,7 +25,7 @@ export const AuthModeToggle: React.FC<AuthModeToggleProps> = ({ active }) => {
     <div
       role="tablist"
       aria-label={t('auth.modeSwitchLabel', 'Authentication mode')}
-      className="grid grid-cols-2 rounded-full border border-border/80 bg-[var(--surface-2)] p-1 shadow-inner dark:border-white/[0.08]"
+      className="grid grid-cols-2 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] p-1 backdrop-blur-md"
     >
       {tabs.map((tab) => {
         const isSelected = active === tab.id;
@@ -38,7 +38,7 @@ export const AuthModeToggle: React.FC<AuthModeToggleProps> = ({ active }) => {
             onClick={() => {
               if (!isSelected) navigate(tab.to);
             }}
-            className={`relative z-10 inline-flex h-9 items-center justify-center rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+            className={`relative z-10 inline-flex min-h-[40px] items-center justify-center rounded-full px-4 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
               isSelected ? 'text-ink' : 'text-ink-muted hover:text-ink'
             }`}
           >
@@ -51,7 +51,7 @@ export const AuthModeToggle: React.FC<AuthModeToggleProps> = ({ active }) => {
                     : { type: 'spring', stiffness: 420, damping: 32 }
                 }
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 rounded-full bg-[var(--shell)] shadow-sm ring-1 ring-black/[0.04] dark:ring-white/[0.08]"
+                className="absolute inset-0 -z-10 rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-elevated)] shadow-sm"
               />
             )}
             <span>{tab.label}</span>

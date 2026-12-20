@@ -257,11 +257,15 @@ export const Timeline: React.FC<TimelineProps> = ({ items, className = '' }) => 
           }}
           className="relative"
         >
-          {/* Status-colored dot with crisp shell ring; latest dot uses vivid orange accent with slow pulse */}
-          <span
+          {/* Animated glass timeline node */}
+          <m.span
             aria-hidden="true"
-            className={`absolute -left-6 top-3 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-[var(--shell)] ${
-              isLatest ? 'border-[var(--accent)]' : 'border-border-strong'
+            initial={reduceMotion ? false : { scale: 0.65, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.24, ease: MOTION_EASE_OUT }}
+            className={`absolute -left-6 top-3 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-[var(--glass-bg-elevated)] backdrop-blur-md shadow-xs ${
+              isLatest ? 'border-[var(--accent)]' : 'border-[var(--glass-border-strong)]'
             }`}
           >
             {isLatest && !reduceMotion && (
@@ -272,17 +276,17 @@ export const Timeline: React.FC<TimelineProps> = ({ items, className = '' }) => 
                 isLatest ? 'border-[var(--accent)] bg-[var(--accent)]' : dotColor
               }`}
             />
-          </span>
+          </m.span>
 
           <div
-            className={`space-y-2 rounded-[18px] border p-3.5 shadow-card transition-[border-color,background-color] duration-[1500ms] ${
+            className={`space-y-2 rounded-[18px] border p-3.5 shadow-[var(--glass-shadow)] backdrop-blur-md transition-[border-color,background-color] duration-[1500ms] ${
               isFresh
                 ? 'border-[var(--accent)]/60 bg-[var(--accent-soft)]'
                 : isRed
-                  ? 'border-crimson/35 bg-crimson-bg/35 dark:border-crimson/30 dark:bg-crimson-bg/15'
+                  ? 'border-crimson/35 bg-crimson-bg/45'
                   : isEscalation
-                    ? 'border-amber-signal/35 bg-amber-bg/45 dark:border-amber-signal/25 dark:bg-amber-bg/20'
-                    : 'border-border bg-[var(--shell)] dark:border-white/[0.08]'
+                    ? 'border-amber-signal/35 bg-amber-bg/50'
+                    : 'border-[var(--glass-border)] bg-[var(--glass-bg-elevated)]'
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -347,10 +351,10 @@ export const Timeline: React.FC<TimelineProps> = ({ items, className = '' }) => 
       )}
 
       <div className="relative pl-6">
-        {/* Neutral vertical gradient track fading cleanly at the bottom */}
+        {/* Glass gradient vertical track */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-[7px] top-2 w-[2px] rounded-full bg-gradient-to-b from-border-strong via-border to-transparent dark:from-white/25 dark:via-white/[0.1]"
+          className="pointer-events-none absolute bottom-0 left-[7px] top-2 w-[2px] rounded-full bg-gradient-to-b from-[#4f8cff]/65 via-[#22d3c5]/40 to-transparent"
         />
 
         <ol className="space-y-4">

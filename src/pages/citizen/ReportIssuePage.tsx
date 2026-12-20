@@ -158,6 +158,7 @@ export const ReportIssuePage: React.FC = () => {
   const [photos, setPhotos] = useState<CompressedPhoto[]>([]);
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
   const [photoError, setPhotoError] = useState<string | null>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<Schemas['GeoSearchResultItem'][]>([]);
@@ -179,6 +180,7 @@ export const ReportIssuePage: React.FC = () => {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isServiceAreaError, setIsServiceAreaError] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
   const [downloadingReceipt, setDownloadingReceipt] = useState(false);
   const [idempotencyKey, setIdempotencyKey] = useState<string>(() => crypto.randomUUID());
   const [aiSessionResetKey, setAiSessionResetKey] = useState<number>(0);
@@ -525,6 +527,7 @@ export const ReportIssuePage: React.FC = () => {
   const handleSubmit = async () => {
     if (!draft.categoryId) return;
     setSubmitting(true);
+    setSubmitSuccess(false);
     setSubmitError(null);
     setIsServiceAreaError(false);
 
@@ -546,7 +549,12 @@ export const ReportIssuePage: React.FC = () => {
       syncServerClock(res.serverDateHeader ?? res.data.serverTime ?? null);
       localStorage.removeItem(DRAFT_STORAGE_KEY);
       setAiSessionResetKey((k) => k + 1);
+      setSubmitSuccess(true);
+      if (!reduce) {
+        await new Promise((resolve) => window.setTimeout(resolve, 360));
+      }
       setSubmittedResult(res.data);
+      setSubmitSuccess(false);
       setIdempotencyKey(crypto.randomUUID());
     } catch (err) {
       const parsed = parseApiError(err, t('errors.generic'));
@@ -1284,32 +1292,59 @@ export const ReportIssuePage: React.FC = () => {
                 {t('report.detailsTitle', 'Photos and description')}
               </h2>
 
-              <div className="space-y-2">
-                <label className="block text-sm font-medium text-ink">
-                  {t('report.photosLabel', 'Photos (up to 3, max 5 MB each)')}
-                </label>
-                <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-border-strong/75 bg-surface-muted px-4 py-2 text-[15px] font-medium text-ink transition-colors hover:border-border-strong">
-                    <Camera className="h-4 w-4 text-brand" aria-hidden="true" />
-                    <span>{t('report.addPhotos', 'Add photos')}</span>
-                    <input
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp"
-                      multiple
-                      disabled={photos.length >= MAX_IMAGE_FILES}
-                      onChange={(e) => void handleFilesSelected(e.target.files)}
-                      className="sr-only"
-                    />
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block text-sm font-medium text-ink">
+                    {t('report.photosLabel', 'Photos (up to 3, max 5 MB each)')}
                   </label>
-                  <span className="font-ticket text-xs text-ink-muted">
+                  <span className="font-ticket text-xs font-semibold text-ink-muted">
                     {photos.length}/{MAX_IMAGE_FILES}
                   </span>
                 </div>
+                <label
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    if (photos.length < MAX_IMAGE_FILES) setIsDragOver(true);
+                  }}
+                  onDragLeave={() => setIsDragOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setIsDragOver(false);
+                    if (photos.length < MAX_IMAGE_FILES) {
+                      void handleFilesSelected(e.dataTransfer.files);
+                    }
+                  }}
+                  className={`flex min-h-[104px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[20px] border-2 border-dashed px-4 py-5 text-center backdrop-blur-md transition-[border-color,background-color,transform] duration-150 ${
+                    photos.length >= MAX_IMAGE_FILES
+                      ? 'cursor-not-allowed border-[var(--glass-border)] bg-[var(--glass-bg-muted)] opacity-60'
+                      : isDragOver
+                        ? 'scale-[1.01] border-[var(--accent-solid)] bg-[var(--accent-soft)]'
+                        : 'border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] hover:border-[var(--accent)] hover:bg-[var(--glass-bg-elevated)]'
+                  }`}
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#4f8cff]/20 to-[#22d3c5]/20 text-[var(--accent-solid)]">
+                    <Camera className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-semibold text-ink">
+                    {t('report.addPhotos', 'Add photos')}
+                  </span>
+                  <span className="text-xs text-ink-muted">
+                    {t('report.dragDropHint', 'Drag & drop images here or tap to browse (JPEG, PNG, WebP)')}
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    disabled={photos.length >= MAX_IMAGE_FILES}
+                    onChange={(e) => void handleFilesSelected(e.target.files)}
+                    className="sr-only"
+                  />
+                </label>
 
                 {uploadProgress !== null && (
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-surface-muted">
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--glass-bg-muted)]">
                     <div
-                      className="h-full bg-brand transition-all"
+                      className="h-full rounded-full bg-gradient-to-r from-[#4f8cff] to-[#22d3c5] transition-all"
                       style={{ width: `${uploadProgress}%` }}
                     />
                   </div>
@@ -1321,18 +1356,18 @@ export const ReportIssuePage: React.FC = () => {
                     {photos.map((p) => (
                       <div
                         key={p.id}
-                        className="relative overflow-hidden rounded-2xl border border-border bg-surface-muted"
+                        className="group/thumb relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] shadow-sm"
                       >
                         <img
                           src={p.previewUrl}
                           alt={p.file.name}
-                          className="h-24 w-full object-cover"
+                          className="h-full w-full object-cover transition-transform duration-200 group-hover/thumb:scale-105"
                         />
                         <button
                           type="button"
                           onClick={() => removePhoto(p.id)}
                           aria-label={t('report.removePhoto', 'Remove photo')}
-                          className="absolute right-1.5 top-1.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#131a2e]/85 text-white"
+                          className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-950/75 text-white backdrop-blur-sm transition-transform hover:scale-105"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -1530,14 +1565,24 @@ export const ReportIssuePage: React.FC = () => {
                 <Button
                   type="button"
                   variant="primary"
-                  loading={submitting}
+                  loading={submitting && !submitSuccess}
                   data-testid="submit-complaint-btn"
+                  hideArrowCircle={submitSuccess}
+                  leftIcon={
+                    submitSuccess ? (
+                      <CheckCircle2 className="h-4 w-4 text-white" aria-hidden="true" />
+                    ) : undefined
+                  }
                   onClick={() => void handleSubmit()}
-                  className="civic-btn-shine"
+                  className={`civic-btn-shine ${
+                    submitSuccess ? '!bg-gradient-to-r !from-emerald-500 !to-teal-500' : ''
+                  }`}
                 >
-                  {submitError
-                    ? t('report.retrySubmit', 'Retry submission')
-                    : t('report.submitButton', 'Submit complaint')}
+                  {submitSuccess
+                    ? t('report.submittedTick', 'Submitted!')
+                    : submitError
+                      ? t('report.retrySubmit', 'Retry submission')
+                      : t('report.submitButton', 'Submit complaint')}
                 </Button>
               </div>
             </m.section>

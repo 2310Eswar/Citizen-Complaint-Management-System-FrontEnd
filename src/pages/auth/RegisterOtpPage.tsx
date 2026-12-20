@@ -135,7 +135,7 @@ export const RegisterOtpPage: React.FC = () => {
           transition={{ duration: 0.28, ease: MOTION_EASE_OUT }}
           className="flex min-w-0 items-center md:col-span-6"
         >
-          <div className="w-full min-w-0 rounded-[24px] border border-border/80 bg-[var(--shell)]/90 p-5 shadow-card backdrop-blur-xl dark:border-white/[0.1] sm:p-8">
+          <div className="civic-card w-full min-w-0 p-5 sm:p-8">
             <div className="mb-5">
               <AuthModeToggle active="register" />
             </div>
@@ -219,6 +219,7 @@ export const RegisterOtpPage: React.FC = () => {
                     <Input
                       id="fullName"
                       type="text"
+                      floating
                       label={t('auth.fullNameLabel')}
                       placeholder={t('auth.fullNamePlaceholder')}
                       error={
@@ -232,6 +233,7 @@ export const RegisterOtpPage: React.FC = () => {
                     <Input
                       id="email"
                       type="email"
+                      floating
                       label={t('auth.emailLabel')}
                       placeholder={t('auth.emailPlaceholder')}
                       error={
@@ -245,6 +247,7 @@ export const RegisterOtpPage: React.FC = () => {
                     <Input
                       id="mobile"
                       type="tel"
+                      floating
                       label={t('auth.mobileLabel')}
                       placeholder={t('auth.mobilePlaceholder')}
                       error={
@@ -258,6 +261,7 @@ export const RegisterOtpPage: React.FC = () => {
                     <Input
                       id="reg-password"
                       type="password"
+                      floating
                       label={t('auth.passwordLabel')}
                       placeholder={t('auth.passwordPlaceholder')}
                       error={
@@ -292,7 +296,7 @@ export const RegisterOtpPage: React.FC = () => {
                       type="submit"
                       variant="primary"
                       loading={registerForm.formState.isSubmitting}
-                      className="w-full bg-gradient-to-r from-[#ff5a28] to-[#d93a0b] hover:from-[#ff4d1c] hover:to-[#c23107]"
+                      className="w-full"
                     >
                       {registerForm.formState.isSubmitting
                         ? t('auth.sendingOtp')
