@@ -265,8 +265,9 @@
     font-family: 'Inter', 'Plus Jakarta Sans Variable', 'Noto Sans Tamil', 'Plus Jakarta Fallback', 'Tamil Fallback', sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
     overflow-x: clip;
-    scroll-padding-top: calc(var(--navbar-height, 72px) + 56px);
+    scroll-padding-top: calc(var(--navbar-height, 72px) + 24px);
     scrollbar-width: thin;
     scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
   }
@@ -280,8 +281,6 @@
     min-height: 100dvh;
     overflow-x: clip;
     background-color: var(--mesh-base);
-    background-image: var(--backdrop);
-    background-attachment: fixed;
     color: var(--text);
     font-size: var(--text-base);
     line-height: 1.6;
@@ -321,6 +320,8 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
+  transform: translate3d(0, 0, 0);
   background-color: var(--mesh-base);
   background-image: var(--backdrop);
 }
@@ -328,8 +329,8 @@
 .civic-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.48;
+  filter: blur(56px);
+  opacity: 0.44;
   will-change: transform;
   transform: translate3d(0, 0, 0);
 }
@@ -393,7 +394,7 @@
 @layer components {
   /* Core transparent glass shell wrapping app content (max-width 1280px) */
   .civic-shell {
-    @apply relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[1280px] flex-col;
+    @apply relative z-10 mx-auto flex min-h-[100dvh] w-full max-w-[1280px] flex-col px-3.5 sm:px-6 md:px-8;
   }
 
   /* Reusable primary glass surface per spec */
@@ -452,17 +453,9 @@
     backdrop-filter: var(--glass-blur);
     box-shadow: var(--glass-shadow);
   }
-  @media (min-width: 640px) {
-    .civic-table-wrap {
-      max-height: 70vh;
-      overflow-y: auto;
-    }
-  }
 
   .civic-select {
     @apply min-h-[48px] w-full rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-4 text-base text-ink transition-[border-color,box-shadow,background-color] duration-150 hover:border-glow/60 focus:border-[var(--accent)] focus:bg-[var(--glass-bg-elevated)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-soft)] disabled:cursor-not-allowed disabled:opacity-60;
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
   }
 
   .civic-tagline {
@@ -622,6 +615,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .civic-skeleton::after {
     animation: none;
     display: none;
@@ -862,6 +858,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .civic-btn-shine::before { display: none; }
   .civic-orb,
   .civic-float-subtle,

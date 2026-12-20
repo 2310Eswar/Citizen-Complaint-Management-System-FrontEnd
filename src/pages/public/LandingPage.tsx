@@ -71,7 +71,7 @@ export const LandingPage: React.FC = () => {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 py-4 sm:space-y-10 sm:py-6">
+    <div className="w-full space-y-8 py-2 sm:space-y-10 sm:py-4">
       <HeroPanel
         tagline={t('public.heroTagline', 'Municipal Civic Resolution')}
         title={t('public.heroTitle', 'Report civic issues and track every SLA deadline.')}

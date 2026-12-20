@@ -551,16 +551,20 @@ export const AdminUsersPanel: React.FC = () => {
         />
       </div>
 
-      {/* Filter card */}
-      <div className="civic-card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-5">
-        <div className="space-y-1.5 lg:col-span-2">
+      {/* Filter card — 12-col aligned grid with zero trailing empty gap */}
+      <div className="civic-card grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+        <div
+          className={`space-y-1.5 sm:col-span-2 ${
+            roleTab === 'OFFICER' ? 'lg:col-span-5' : 'lg:col-span-6'
+          }`}
+        >
           <label
             htmlFor="admin-users-search"
             className="block text-xs font-semibold tracking-wide text-ink-muted"
           >
             {t('admin.users.searchLabel', 'Search users')}
           </label>
-          <div className="relative flex min-h-[48px] items-center rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-4 transition-[border-color,box-shadow,background-color] duration-200 hover:border-border-strong focus-within:border-[var(--accent)] focus-within:bg-[var(--shell)] focus-within:ring-[3px] focus-within:ring-[var(--accent-soft)]">
+          <div className="relative flex min-h-[48px] items-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-4 transition-[border-color,box-shadow,background-color] duration-200 hover:border-glow/60 focus-within:border-[var(--accent-solid)] focus-within:bg-[var(--glass-bg-elevated)] focus-within:ring-[3px] focus-within:ring-[var(--accent-soft)]">
             <Search className="mr-2.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
             <input
               ref={searchInputRef}
@@ -609,39 +613,45 @@ export const AdminUsersPanel: React.FC = () => {
           </div>
         </div>
 
-        <Select
-          id="users-status-filter"
-          label={t('admin.users.statusLabel', 'Account status')}
-          value={statusFilter || ALL_VALUE}
-          onValueChange={(v) => {
-            setPage(0);
-            setStatusFilter(v === ALL_VALUE ? '' : v);
-          }}
-          options={statusOptions}
-        />
-
-        <Select
-          id="users-sort-select"
-          label={t('admin.users.sortLabel', 'Sort by')}
-          value={sortOption}
-          onValueChange={(v) => {
-            setPage(0);
-            setSortOption(v as 'newest' | 'name' | 'lastLogin');
-          }}
-          options={sortOptions}
-        />
-
-        {roleTab === 'OFFICER' && (
+        <div className="min-w-0 lg:col-span-3">
           <Select
-            id="users-level-filter"
-            label={t('admin.users.levelLabel', 'Level')}
-            value={levelFilter || ALL_VALUE}
+            id="users-status-filter"
+            label={t('admin.users.statusLabel', 'Account status')}
+            value={statusFilter || ALL_VALUE}
             onValueChange={(v) => {
               setPage(0);
-              setLevelFilter(v === ALL_VALUE ? '' : v);
+              setStatusFilter(v === ALL_VALUE ? '' : v);
             }}
-            options={levelOptions}
+            options={statusOptions}
           />
+        </div>
+
+        <div className={`min-w-0 ${roleTab === 'OFFICER' ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+          <Select
+            id="users-sort-select"
+            label={t('admin.users.sortLabel', 'Sort by')}
+            value={sortOption}
+            onValueChange={(v) => {
+              setPage(0);
+              setSortOption(v as 'newest' | 'name' | 'lastLogin');
+            }}
+            options={sortOptions}
+          />
+        </div>
+
+        {roleTab === 'OFFICER' && (
+          <div className="min-w-0 lg:col-span-2">
+            <Select
+              id="users-level-filter"
+              label={t('admin.users.levelLabel', 'Level')}
+              value={levelFilter || ALL_VALUE}
+              onValueChange={(v) => {
+                setPage(0);
+                setLevelFilter(v === ALL_VALUE ? '' : v);
+              }}
+              options={levelOptions}
+            />
+          </div>
         )}
       </div>
 

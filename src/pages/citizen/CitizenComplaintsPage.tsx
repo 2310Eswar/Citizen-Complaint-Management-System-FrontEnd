@@ -203,7 +203,7 @@ export const CitizenComplaintsPage: React.FC = () => {
   ).length;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 py-4 sm:space-y-7 sm:py-6">
+    <div className="w-full space-y-6 py-2 sm:space-y-7 sm:py-4">
       {/* Orchestrated step 1: Pale-aqua Hero Panel */}
       <m.div {...ADMIN_SECTION_ENTER(0, reduce)}>
         <HeroPanel

@@ -112,7 +112,7 @@ export const AdminDashboardPage: React.FC = () => {
   const ActiveIcon = activeItem.icon;
 
   return (
-    <div className="mx-auto max-w-[1280px] space-y-6 py-4">
+    <div className="w-full space-y-6 py-2 sm:py-3">
       <m.div {...ADMIN_SECTION_ENTER(0, reduceMotion)}>
         <HeroPanel
           tagline={t('app.title', 'CivicCare')}
@@ -142,7 +142,7 @@ export const AdminDashboardPage: React.FC = () => {
         <m.aside
           {...ADMIN_SECTION_ENTER(1, reduceMotion)}
           aria-label="Admin sections"
-          className="civic-card p-3 lg:sticky lg:top-[calc(var(--navbar-height,72px)+16px)]"
+          className="civic-card p-3 lg:sticky lg:top-[calc(var(--navbar-height,72px)+24px)]"
         >
           {/* Mobile / Tablet collapse button */}
           <div className="flex items-center justify-between gap-2 lg:hidden">

@@ -145,10 +145,10 @@ export const AppHeader: React.FC = () => {
 
       <header
         ref={headerRef}
-        className={`sticky top-0 z-30 transition-[border-color,box-shadow,background-color,backdrop-filter] duration-200 md:top-2 md:rounded-[22px] ${
+        className={`sticky top-0 z-30 -mx-3.5 transition-[border-color,box-shadow,background-color,backdrop-filter] duration-200 sm:mx-0 sm:top-3 sm:rounded-[22px] ${
           scrolled
-            ? 'border-b border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] shadow-[var(--glass-shadow-hover)] backdrop-blur-xl md:border'
-            : 'border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] shadow-[var(--glass-shadow)] backdrop-blur-md md:border'
+            ? 'border-b border-[var(--glass-border-strong)] bg-[var(--glass-bg-modal)] shadow-[var(--glass-shadow-hover)] backdrop-blur-xl sm:border'
+            : 'border-b border-[var(--glass-border)] bg-[var(--glass-bg-elevated)] shadow-[var(--glass-shadow)] backdrop-blur-md sm:border'
         }`}
       >
         <div className="mx-auto flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">

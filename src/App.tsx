@@ -234,7 +234,7 @@ export const AppRoutes: React.FC = () => {
         <OfflineBanner />
         <main
           id="main-content"
-          className="flex-1 px-3.5 pb-28 pt-2 sm:px-6 sm:pb-24 md:px-8 md:pb-12"
+          className="flex-1 pb-28 pt-3 sm:pb-24 sm:pt-4 md:pb-12"
         >
           <ErrorBoundary>
             <AnimatedRoutes />
