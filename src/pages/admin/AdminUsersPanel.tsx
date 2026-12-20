@@ -189,7 +189,7 @@ export const AdminUsersPanel: React.FC = () => {
           wardId: roleTab === 'OFFICER' && wardFilter ? wardFilter : undefined,
           search: search || undefined,
           page,
-          size: 15,
+          size: 5,
           sortBy: sortConfig.sortBy,
           direction: sortConfig.direction,
         },
@@ -872,22 +872,53 @@ export const AdminUsersPanel: React.FC = () => {
         )}
       </div>
 
-      {/* Server-side pagination */}
+      {/* Server-side pagination (5 per page) */}
       {(usersPage?.totalPages ?? 0) > 1 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
-          <span className="font-ticket">
-            {(usersPage?.page ?? 0) + 1} / {usersPage?.totalPages ?? 1}
+        <div className="civic-card flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-ink-muted">
+          <span className="font-ticket font-medium">
+            {t('common.pageOf', 'Page {{page}} of {{total}}', {
+              page: (usersPage?.page ?? 0) + 1,
+              total: usersPage?.totalPages ?? 1,
+            })}
+            {usersPage?.totalElements !== undefined && (
+              <span className="ml-2 text-ink-muted/80">· {usersPage.totalElements} total</span>
+            )}
           </span>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             <Button
               type="button"
               size="sm"
               variant="secondary"
               disabled={usersPage?.first}
-              onClick={() => setPage((p) => p - 1)}
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
             >
-              Previous
+              {t('common.previous', 'Previous')}
             </Button>
+            {Array.from({ length: Math.min(usersPage?.totalPages ?? 1, 7) }, (_, i) => {
+              const total = usersPage?.totalPages ?? 1;
+              const current = usersPage?.page ?? 0;
+              let pageNum = i;
+              if (total > 7) {
+                const start = Math.max(0, Math.min(current - 3, total - 7));
+                pageNum = start + i;
+              }
+              const active = pageNum === current;
+              return (
+                <button
+                  key={pageNum}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => setPage(pageNum)}
+                  className={`inline-flex h-10 min-w-[40px] items-center justify-center rounded-full px-3 font-ticket text-xs font-semibold transition-all ${
+                    active
+                      ? 'bg-gradient-to-r from-[#4f8cff] to-[#8b5cf6] text-white shadow-sm'
+                      : 'border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink hover:bg-[var(--glass-bg-hover)]'
+                  }`}
+                >
+                  {pageNum + 1}
+                </button>
+              );
+            })}
             <Button
               type="button"
               size="sm"
@@ -895,7 +926,7 @@ export const AdminUsersPanel: React.FC = () => {
               disabled={usersPage?.last}
               onClick={() => setPage((p) => p + 1)}
             >
-              Next
+              {t('common.next', 'Next')}
             </Button>
           </div>
         </div>
