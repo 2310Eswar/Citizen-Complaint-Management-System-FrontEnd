@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
+import { m, useReducedMotion } from 'motion/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   AlertTriangle,
@@ -27,9 +28,26 @@ import { Dialog } from '@/components/ui/Dialog';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Skeleton } from '@/components/ui/Skeleton';
-import { tableRowDelayMs } from '@/tokens/motion';
+import { MOTION_EASE_OUT, tableRowDelayMs } from '@/tokens/motion';
 import { parseApiError } from '@/utils/apiError';
 import { AdminTabs, type AdminTabItem } from './AdminTabs';
+
+function useIsMobile640(): boolean {
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 640px)').matches
+      : false
+  );
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined;
+    const mql = window.matchMedia('(max-width: 640px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    setIsMobile(mql.matches);
+    mql.addEventListener?.('change', onChange);
+    return () => mql.removeEventListener?.('change', onChange);
+  }, []);
+  return isMobile;
+}
 
 type UserRoleTab = 'CITIZEN' | 'OFFICER';
 type UserStatus = NonNullable<Schemas['AdminUserSummaryDto']['status']>;
@@ -81,6 +99,8 @@ function formatRelativeTime(iso: string): string {
 export const AdminUsersPanel: React.FC = () => {
   const { t } = useTranslation();
   const qc = useQueryClient();
+  const isMobile = useIsMobile640();
+  const reduceMotion = Boolean(useReducedMotion());
 
   const [roleTab, setRoleTab] = useState<UserRoleTab>('CITIZEN');
   const [searchInput, setSearchInput] = useState('');
@@ -551,105 +571,130 @@ export const AdminUsersPanel: React.FC = () => {
         />
       </div>
 
-      {/* Filter card — 12-col aligned grid with zero trailing empty gap */}
-      <div className="civic-card grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
+      {/* Filter card — compact 12px padding + Search & 40px Sort on one row on mobile (<=640px), 12-col grid on desktop */}
+      <div className="civic-card grid gap-3 p-4 max-[640px]:gap-2.5 max-[640px]:p-3 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
         <div
-          className={`space-y-1.5 sm:col-span-2 ${
+          className={`flex items-end gap-2 sm:col-span-2 ${
             roleTab === 'OFFICER' ? 'lg:col-span-5' : 'lg:col-span-6'
           }`}
         >
-          <label
-            htmlFor="admin-users-search"
-            className="block text-xs font-semibold tracking-wide text-ink-muted"
-          >
-            {t('admin.users.searchLabel', 'Search users')}
-          </label>
-          <div className="relative flex min-h-[48px] items-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-4 transition-[border-color,box-shadow,background-color] duration-200 hover:border-glow/60 focus-within:border-[var(--accent-solid)] focus-within:bg-[var(--glass-bg-elevated)] focus-within:ring-[3px] focus-within:ring-[var(--accent-soft)]">
-            <Search className="mr-2.5 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
-            <input
-              ref={searchInputRef}
-              id="admin-users-search"
-              type="text"
-              value={searchInput}
-              onFocus={() => setSearchFocused(true)}
-              onBlur={() => setSearchFocused(false)}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder={t(
-                'admin.users.searchPlaceholder',
-                'Name or masked contact (e.g. e***@gmail.com)'
-              )}
-              className="w-full bg-transparent py-2 text-sm text-ink placeholder:text-ink-muted/65 focus:outline-none"
-            />
-            {showSearchSpinner && (
-              <Loader2
-                className="ml-2 h-4 w-4 shrink-0 animate-spin text-brand"
-                aria-hidden="true"
+          <div className="min-w-0 flex-1 space-y-1.5 max-[640px]:space-y-0">
+            <label
+              htmlFor="admin-users-search"
+              className="block text-xs font-semibold tracking-wide text-ink-muted max-[640px]:sr-only"
+            >
+              {t('admin.users.searchLabel', 'Search users')}
+            </label>
+            <div className="relative flex min-h-[48px] items-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] px-4 transition-[border-color,box-shadow,background-color] duration-200 hover:border-glow/60 focus-within:border-[var(--accent-solid)] focus-within:bg-[var(--glass-bg-elevated)] focus-within:ring-[3px] focus-within:ring-[var(--accent-soft)] max-[640px]:min-h-[40px] max-[640px]:h-10 max-[640px]:px-3">
+              <Search className="mr-2 h-4 w-4 shrink-0 text-ink-muted" aria-hidden="true" />
+              <input
+                ref={searchInputRef}
+                id="admin-users-search"
+                type="text"
+                value={searchInput}
+                onFocus={() => setSearchFocused(true)}
+                onBlur={() => setSearchFocused(false)}
+                onChange={(e) => setSearchInput(e.target.value)}
+                placeholder={t(
+                  'admin.users.searchPlaceholder',
+                  'Name or masked contact (e.g. e***@gmail.com)'
+                )}
+                className="w-full bg-transparent py-2 text-sm text-ink placeholder:text-ink-muted/65 focus:outline-none max-[640px]:py-1"
               />
-            )}
-            {searchInput.length > 0 ? (
-              <button
-                type="button"
-                aria-label={t('common.clear', 'Clear search')}
-                onClick={() => {
-                  setSearchInput('');
-                  setSearch('');
-                  setPage(0);
-                  searchInputRef.current?.focus();
-                }}
-                className="ml-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            ) : (
-              !searchFocused && (
-                <kbd
+              {showSearchSpinner && (
+                <Loader2
+                  className="ml-2 h-4 w-4 shrink-0 animate-spin text-brand"
                   aria-hidden="true"
-                  className="ml-2 hidden shrink-0 rounded-full border border-border bg-surface-muted/80 px-2 py-0.5 font-ticket text-[10px] font-semibold text-ink-muted sm:inline-block"
+                />
+              )}
+              {searchInput.length > 0 ? (
+                <button
+                  type="button"
+                  aria-label={t('common.clear', 'Clear search')}
+                  onClick={() => {
+                    setSearchInput('');
+                    setSearch('');
+                    setPage(0);
+                    searchInputRef.current?.focus();
+                  }}
+                  className="ml-1.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
                 >
-                  /
-                </kbd>
-              )
-            )}
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              ) : (
+                !searchFocused && (
+                  <kbd
+                    aria-hidden="true"
+                    className="ml-2 hidden shrink-0 rounded-full border border-border bg-surface-muted/80 px-2 py-0.5 font-ticket text-[10px] font-semibold text-ink-muted sm:inline-block"
+                  >
+                    /
+                  </kbd>
+                )
+              )}
+            </div>
           </div>
+
+          {isMobile && (
+            <div className="w-[132px] shrink-0">
+              <Select
+                id="users-sort-select"
+                label={t('admin.users.sortLabel', 'Sort by')}
+                hideLabel
+                value={sortOption}
+                onValueChange={(v) => {
+                  setPage(0);
+                  setSortOption(v as 'newest' | 'name' | 'lastLogin');
+                }}
+                options={sortOptions}
+                triggerClassName="!min-h-[40px] !h-10 !px-3 !text-xs"
+              />
+            </div>
+          )}
         </div>
 
         <div className="min-w-0 lg:col-span-3">
           <Select
             id="users-status-filter"
             label={t('admin.users.statusLabel', 'Account status')}
+            hideLabel={isMobile}
             value={statusFilter || ALL_VALUE}
             onValueChange={(v) => {
               setPage(0);
               setStatusFilter(v === ALL_VALUE ? '' : v);
             }}
             options={statusOptions}
+            triggerClassName="max-[640px]:!min-h-[40px] max-[640px]:!h-10 max-[640px]:!text-xs"
           />
         </div>
 
-        <div className={`min-w-0 ${roleTab === 'OFFICER' ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
-          <Select
-            id="users-sort-select"
-            label={t('admin.users.sortLabel', 'Sort by')}
-            value={sortOption}
-            onValueChange={(v) => {
-              setPage(0);
-              setSortOption(v as 'newest' | 'name' | 'lastLogin');
-            }}
-            options={sortOptions}
-          />
-        </div>
+        {!isMobile && (
+          <div className={`min-w-0 ${roleTab === 'OFFICER' ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+            <Select
+              id="users-sort-select"
+              label={t('admin.users.sortLabel', 'Sort by')}
+              value={sortOption}
+              onValueChange={(v) => {
+                setPage(0);
+                setSortOption(v as 'newest' | 'name' | 'lastLogin');
+              }}
+              options={sortOptions}
+            />
+          </div>
+        )}
 
         {roleTab === 'OFFICER' && (
           <div className="min-w-0 lg:col-span-2">
             <Select
               id="users-level-filter"
               label={t('admin.users.levelLabel', 'Level')}
+              hideLabel={isMobile}
               value={levelFilter || ALL_VALUE}
               onValueChange={(v) => {
                 setPage(0);
                 setLevelFilter(v === ALL_VALUE ? '' : v);
               }}
               options={levelOptions}
+              triggerClassName="max-[640px]:!min-h-[40px] max-[640px]:!h-10 max-[640px]:!text-xs"
             />
           </div>
         )}
@@ -680,8 +725,163 @@ export const AdminUsersPanel: React.FC = () => {
         </div>
       )}
 
-      {/* Modern Data Table (stacks into cards cleanly below 640px) */}
-      <div className="civic-table-wrap">
+      {/* Compact Mobile List-Item View (<=640px) vs Desktop Table (>640px) */}
+      {isMobile ? (
+        listLoading ? (
+          <div className="flex flex-col gap-2 pb-24" aria-busy="true">
+            {[0, 1, 2, 3, 4].map((idx) => (
+              <div
+                key={idx}
+                className="civic-glass grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 rounded-[16px] px-[14px] py-[12px]"
+              >
+                <Skeleton className="h-10 w-10 rounded-full" />
+                <div className="space-y-1.5">
+                  <Skeleton className="h-4 w-32" />
+                  <Skeleton className="h-3 w-44" />
+                  <Skeleton className="h-3 w-28" />
+                </div>
+                <Skeleton className="h-9 w-9 rounded-full" />
+              </div>
+            ))}
+          </div>
+        ) : (usersPage?.content ?? []).length === 0 ? (
+          <div className="civic-card flex flex-col items-center justify-center gap-3 px-6 py-10 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-surface-muted/70 text-ink-muted">
+              <Users className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-sm font-semibold text-ink">
+                {t('admin.users.empty', 'No user accounts match the current filters.')}
+              </p>
+              <p className="text-xs text-ink-muted">
+                {t('admin.users.emptyHint', 'Try clearing filters or switching between Citizens and Officers.')}
+              </p>
+            </div>
+            {hasActiveFilters && (
+              <Button type="button" size="sm" variant="secondary" onClick={resetAllFilters}>
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                {t('common.resetFilters', 'Reset filters')}
+              </Button>
+            )}
+          </div>
+        ) : (
+          <ul className={`flex flex-col gap-2 ${(usersPage?.totalPages ?? 0) > 1 ? 'pb-2' : 'pb-24'}`}>
+            {(usersPage?.content ?? []).map((u, idx) => {
+              const st = u.status ?? 'ACTIVE';
+              const badgeStyle = USER_STATUS_BADGE[st] ?? USER_STATUS_BADGE.ACTIVE;
+              const copyValue = u.maskedEmail || u.maskedMobile || '';
+              const isCopied = copiedId === (u.id ?? copyValue);
+              const fullDate = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : undefined;
+              const initial = (u.fullName?.trim()?.[0] ?? '?').toUpperCase();
+              const lastLoginText = u.lastLoginAt
+                ? formatRelativeTime(u.lastLoginAt)
+                : t('admin.users.neverLoggedIn', 'Never');
+
+              return (
+                <m.li
+                  key={`${u.id ?? idx}-${rowsEpoch}`}
+                  data-testid={`user-row-${u.id}`}
+                  initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.22,
+                    ease: MOTION_EASE_OUT,
+                    delay: reduceMotion ? 0 : Math.min(idx, 9) * 0.04,
+                  }}
+                  onClick={() => handleSelectUser(u.id)}
+                  className="civic-glass grid cursor-pointer grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 !rounded-[16px] px-[14px] py-[12px] transition-transform duration-150 active:scale-[0.98] motion-reduce:transform-none"
+                >
+                  {/* 40px Initial Avatar */}
+                  <span
+                    aria-hidden="true"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#4f8cff] via-[#6366f1] to-[#8b5cf6] text-sm font-bold text-white shadow-sm"
+                  >
+                    {initial}
+                  </span>
+
+                  {/* Middle 3-line Compact Content */}
+                  <div className="min-w-0 space-y-0.5">
+                    {/* Line 1: Name + status dot-chip */}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-[15px] font-semibold leading-tight text-ink">
+                        {u.fullName}
+                      </span>
+                      <span
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-[2px] text-[11px] font-semibold leading-none ${badgeStyle.pill}`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 rounded-full ${badgeStyle.dot} ${
+                            badgeStyle.pulse ? 'animate-pulse motion-reduce:animate-none' : ''
+                          }`}
+                        />
+                        <span>{statusLabel(st)}</span>
+                      </span>
+                    </div>
+
+                    {/* Line 2: Masked email + 28px copy button */}
+                    <div className="flex items-center gap-1">
+                      <span className="truncate font-ticket text-[13px] leading-tight text-ink-muted">
+                        {u.maskedEmail || u.maskedMobile || '-'}
+                      </span>
+                      {copyValue && (
+                        <button
+                          type="button"
+                          aria-label={t('admin.users.copyContactAria', 'Copy masked contact')}
+                          title={t('common.copy', 'Copy')}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void handleCopyMaskedContact(u.id, copyValue);
+                          }}
+                          className="-my-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-[var(--glass-bg-hover)] hover:text-ink"
+                        >
+                          {isCopied ? (
+                            <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          )}
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Line 3: Masked phone · last login (no dotted underline) */}
+                    <div className="truncate text-xs leading-tight text-ink-muted">
+                      {u.maskedEmail && u.maskedMobile ? (
+                        <>
+                          <span className="font-ticket">{u.maskedMobile}</span>
+                          <span aria-hidden="true"> · </span>
+                        </>
+                      ) : null}
+                      {u.lastLoginAt ? (
+                        <time dateTime={u.lastLoginAt} title={fullDate} className="no-underline">
+                          {lastLoginText}
+                        </time>
+                      ) : (
+                        <span>{lastLoginText}</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* 36px Round Glass Eye Action Button with 44px tap area via ::after */}
+                  <button
+                    type="button"
+                    aria-label="Inspect user"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleSelectUser(u.id);
+                    }}
+                    className="relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--glass-border-strong)] bg-[var(--glass-bg-muted)] text-ink backdrop-blur-md transition-colors hover:bg-[var(--glass-bg-hover)] hover:text-[var(--accent-solid)] after:absolute after:-inset-1 after:content-['']"
+                  >
+                    <Eye className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </m.li>
+              );
+            })}
+          </ul>
+        )
+      ) : (
+        /* Modern Desktop Data Table (>640px) — unchanged */
+        <div className="civic-table-wrap">
         {listLoading ? (
           <div className="space-y-3 p-5" aria-busy="true">
             {[0, 1, 2, 3, 4].map((idx) => (
@@ -871,10 +1071,11 @@ export const AdminUsersPanel: React.FC = () => {
           </table>
         )}
       </div>
+      )}
 
       {/* Server-side pagination (5 per page) */}
       {(usersPage?.totalPages ?? 0) > 1 && (
-        <div className="civic-card flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-ink-muted">
+        <div className="civic-card flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-ink-muted max-[640px]:mb-24">
           <span className="font-ticket font-medium">
             {t('common.pageOf', 'Page {{page}} of {{total}}', {
               page: (usersPage?.page ?? 0) + 1,

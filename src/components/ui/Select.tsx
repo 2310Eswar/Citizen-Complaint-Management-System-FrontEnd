@@ -19,6 +19,7 @@ export interface SelectProps {
   error?: string;
   disabled?: boolean;
   className?: string;
+  triggerClassName?: string;
 }
 
 export const Select: React.FC<SelectProps> = ({
@@ -32,6 +33,7 @@ export const Select: React.FC<SelectProps> = ({
   error,
   disabled = false,
   className = '',
+  triggerClassName = '',
 }) => {
   const generatedId = React.useId();
   const triggerId = id ?? generatedId;
@@ -58,7 +60,7 @@ export const Select: React.FC<SelectProps> = ({
             error
               ? 'border-crimson focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-crimson/25'
               : 'border-[var(--glass-border-strong)] hover:border-glow/60 focus-visible:border-[var(--accent-solid)] focus-visible:bg-[var(--glass-bg-elevated)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[var(--accent-soft)]'
-          } disabled:cursor-not-allowed disabled:opacity-60`}
+          } disabled:cursor-not-allowed disabled:opacity-60 ${triggerClassName}`}
         >
           <span className="truncate">
             <SelectPrimitive.Value placeholder={placeholder} />
