@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://citizen-complaint-management-system-b6u8.onrender.com/api/:path*"
+      "destination": "https://8000-agrjfyqedbons4wnkzikckelvq.instabox.tech/api/:path*"
     },
     {
       "source": "/(.*)",
